@@ -11,6 +11,7 @@
 <title>Akan Metin</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html, body { height: 100%; background: #000; color: #fff; overflow: hidden; overscroll-behavior: none; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -22,11 +23,22 @@
   #sahne { position: fixed; inset: 0; overflow: hidden; background: #000; }
   .ayna #sahne { transform: scaleX(-1); }
   #metin { position: absolute; left: 0; top: 0; color: #fff; font-weight: 600; will-change: transform; }
+
+  /* Dikey (teleprompter) */
   #sahne.dikey #metin {
     width: 100%; padding: 0 6vw; text-align: center;
     white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.35;
   }
-  #sahne.yatay #metin { width: max-content; white-space: nowrap; line-height: 1.15; }
+  #sahne.dikey #metin > * { margin-top: .5em; }
+  #sahne.dikey #metin > .sahne { margin-top: 3em; }
+  #sahne.dikey #metin > :first-child { margin-top: 0; }
+  #sahne.dikey .sahne { font-size: .5em; font-weight: 700; color: #b5b5b5; letter-spacing: .02em; }
+  #sahne.dikey .yon { font-size: .45em; font-weight: 400; font-style: italic; color: #8a8a8a; }
+  body.notsuz #metin .yon { display: none; }
+
+  /* Yatay (kayan yazı) */
+  #sahne.yatay #metin { width: max-content; white-space: pre; line-height: 1.15; }
+  #sahne.yatay .sahne { color: #9a9a9a; }
 
   /* ---------- Kontrol paneli ---------- */
   #panel {
@@ -46,7 +58,28 @@
   }
   button:active { background: #333; }
   button.acik { background: #fff; color: #000; border-color: #fff; }
-  button[hidden] { display: none; }
+  #bSahne { min-width: 112px; font-weight: 600; }
+  #bSahneOnce, #bSahneSonra { font-size: 26px; line-height: 1; }
+
+  /* ---------- Sahne listesi ---------- */
+  #liste {
+    position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .94);
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    touch-action: pan-y;
+  }
+  #liste .ic {
+    width: min(720px, 100%); max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; display: flex; flex-direction: column; gap: 10px;
+  }
+  #liste .ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  #liste h2 { font-size: 22px; font-weight: 600; }
+  .sahne-sec {
+    width: 100%; height: auto; min-height: 64px; padding: 12px 18px; flex: none;
+    display: flex; align-items: center; gap: 14px; text-align: left;
+  }
+  .sahne-sec .no { flex: none; min-width: 84px; font-weight: 700; }
+  .sahne-sec .bas { opacity: .85; }
 </style>
 </head>
 <body>
@@ -56,6 +89,11 @@
 <div id="panel">
   <button id="bOynat" aria-label="Oynat / Durdur">▶</button>
   <button id="bBasa" aria-label="Başa sar">⏮</button>
+  <div class="grup" id="sahneGrup" hidden>
+    <button id="bSahneOnce" aria-label="Önceki sahne">‹</button>
+    <button id="bSahne" aria-label="Sahne seç">Sahne 1</button>
+    <button id="bSahneSonra" aria-label="Sonraki sahne">›</button>
+  </div>
   <div class="grup">
     <button id="bHizA" aria-label="Yavaşlat">−</button>
     <span id="hizY" class="deger">Hız 6</span>
@@ -67,34 +105,52 @@
     <button id="bYaziB" aria-label="Yazıyı büyüt">A+</button>
   </div>
   <button id="bYon">Dikey</button>
+  <button id="bNot" hidden>Notlar</button>
   <button id="bDongu">Döngü</button>
   <button id="bAyna">Ayna</button>
   <button id="bTam" aria-label="Tam ekran">⛶</button>
 </div>
 
+<div id="liste" hidden>
+  <div class="ic">
+    <div class="ust"><h2>Sahne seç</h2><button id="bListeKapat">Kapat</button></div>
+    <div id="sahneler" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
 <!--
   Metin, bu klasördeki metin.txt dosyasından gelir. Dosya güncellenince
   sayfayı açık olan herkes en geç ~15 sn içinde yeni metni görür.
-  Hız, yazı boyu, yön, ayna ve döngü ayarları cihaza özeldir.
+
+  metin.txt biçimi:
+    Sahne 1: Başlık        -> sahne başlığı (sahne seçiminde listelenir)
+    (Kamera ...)           -> yönerge, soluk ve küçük yazılır ("Notlar" ile gizlenir)
+    "Konuşma metni"        -> beyaz, büyük; baştaki/sondaki tırnaklar atılır
+  Hiç "Sahne" satırı yoksa sahne seçimi görünmez.
+
+  ?sahne=3 ile açılırsa o sahnede, durmuş olarak başlar.
+  Hız, yazı boyu, yön, notlar, ayna ve döngü ayarları cihaza özeldir.
 -->
 
 <script>
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const sahne = $('sahne'), metin = $('metin');
+  const sahne = $('sahne'), metin = $('metin'), liste = $('liste');
 
   // ---------- Ayarlar (bu cihazda hatırlanır) ----------
   const ANAHTAR = 'akan-metin-v1';
-  const ay = { yon: 'dikey', hiz: 6, fsDikey: 64, fsYatay: 0, ayna: false, dongu: true };
+  const ay = { yon: 'dikey', hiz: 6, fsDikey: 64, fsYatay: 0, ayna: false, dongu: true, notlar: true };
   try {
     const k = JSON.parse(localStorage.getItem(ANAHTAR));
     if (k && typeof k === 'object') Object.assign(ay, k);
     delete ay.metin;   // eski sürümden kalan yerel metin artık kullanılmıyor
   } catch (e) {}
+  let istenen = null;  // ?sahne=N
   try {
     const q = new URLSearchParams(location.search);
     if (q.get('yon') === 'yatay' || q.get('yon') === 'dikey') ay.yon = q.get('yon');
+    if (q.get('sahne')) istenen = q.get('sahne').trim();
   } catch (e) {}
   if (!ay.fsYatay) ay.fsYatay = Math.round(Math.min(innerWidth, innerHeight) * 0.35);
   const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(ay)); } catch (e) {} };
@@ -109,30 +165,78 @@
   let W = 0, H = 0, mW = 0, mH = 0;
   let konum = 0;            // başlangıç noktasından itibaren kat edilen yol (px)
   let oynuyor = false, kirli = true, son = 0;
+  let sahneler = [];        // { el, no, baslik, off }
+  let mevcut = -1;          // ekrandaki sahnenin sırası
+  const OKUMA = 0.3;        // dikeyde okuma çizgisi: ekranın üstten %30'u
 
   const fs = () => ay.yon === 'dikey' ? ay.fsDikey : ay.fsYatay;
   // Hız yazı boyuna göre ölçeklenir: yazı büyüse de satır/harf akış hızı aynı kalır
   const hizPx = () => ay.hiz * fs() * (ay.yon === 'dikey' ? 0.1 : 0.3);
   const bitis = () => ay.yon === 'dikey' ? H + mH : W + mW;
-  const baslangic = () => ay.yon === 'dikey' ? H * 0.5 : W * 0.92;
+  // Metinde "off" konumundaki bir noktayı okuma çizgisine getiren konum
+  const konumFor = off => ay.yon === 'dikey' ? H * (1 - OKUMA) + off : W * 0.92 + off;
+  const baslangic = () => konumFor(0);
+  const sahneBasi = i => (i >= 0 && i < sahneler.length) ? konumFor(sahneler[i].off) : baslangic();
+
+  // ---------- Metni ayrıştır ----------
+  function ayristir(txt) {
+    const out = [];
+    txt.replace(/[​﻿]/g, '').split('\n').forEach(ham => {
+      const s = ham.trim();
+      if (!s) return;
+      const m = s.match(/^sahne\s*(\d+)\s*(?:[:.\-–—]\s*(.*))?$/i);
+      if (m) out.push({ tur: 'sahne', no: m[1], baslik: (m[2] || '').trim() });
+      else if (/^\(.*\)$/.test(s)) out.push({ tur: 'yon', metin: s });
+      else out.push({ tur: 'soz', metin: s.replace(/^["“”«]\s*/, '').replace(/\s*["“”»]$/, '') });
+    });
+    return out;
+  }
 
   function olc() {
     W = sahne.clientWidth; H = sahne.clientHeight;
     mW = metin.offsetWidth; mH = metin.offsetHeight;
+    sahneler.forEach(s => { s.off = ay.yon === 'dikey' ? s.el.offsetTop : s.el.offsetLeft; });
     kirli = true;
+  }
+
+  function sahneHesapla() {
+    if (!sahneler.length) return;
+    let m = 0;
+    for (let i = 0; i < sahneler.length; i++) if (konumFor(sahneler[i].off) <= konum + 2) m = i;
+    if (m !== mevcut) { mevcut = m; $('bSahne').textContent = 'Sahne ' + sahneler[m].no; }
   }
 
   function ciz() {
     if (ay.yon === 'dikey') metin.style.transform = `translate3d(0, ${H - konum}px, 0)`;
     else metin.style.transform = `translate3d(${W - konum}px, ${(H - mH) / 2}px, 0)`;
     kirli = false;
+    sahneHesapla();
   }
 
   function metniUygula() {
-    const t = icerik.trim() ? icerik : 'Metin yükleniyor…';
-    metin.textContent = ay.yon === 'yatay' ? t.trim().replace(/\s*\n+\s*/g, '   •   ') : t;
+    const yatay = ay.yon === 'yatay';
+    let bloklar = ayristir(icerik.trim() ? icerik : 'Metin yükleniyor…');
+    const notVar = bloklar.some(b => b.tur === 'yon');
+    if (yatay) bloklar = bloklar.filter(b => b.tur !== 'yon');
+
+    metin.textContent = '';
+    sahneler = [];
+    mevcut = -1;
+    bloklar.forEach((b, k) => {
+      if (yatay && k > 0) metin.appendChild(document.createTextNode('     •     '));
+      const el = document.createElement(yatay ? 'span' : 'div');
+      el.className = b.tur;
+      el.textContent = b.tur === 'sahne' ? `Sahne ${b.no}${b.baslik ? ' · ' + b.baslik : ''}` : b.metin;
+      metin.appendChild(el);
+      if (b.tur === 'sahne') sahneler.push({ el, no: b.no, baslik: b.baslik, off: 0 });
+    });
+
     sahne.className = ay.yon;
+    document.body.classList.toggle('notsuz', !ay.notlar);
     metin.style.fontSize = fs() + 'px';
+    $('sahneGrup').hidden = sahneler.length === 0;
+    $('bNot').hidden = yatay || !notVar;
+    listeyiDoldur();
     olc();
   }
 
@@ -141,6 +245,7 @@
     $('hizY').textContent = 'Hız ' + ay.hiz;
     $('yaziY').textContent = 'Yazı ' + fs();
     $('bYon').textContent = ay.yon === 'dikey' ? 'Dikey' : 'Yatay';
+    $('bNot').classList.toggle('acik', ay.notlar);
     $('bDongu').classList.toggle('acik', ay.dongu);
     $('bAyna').classList.toggle('acik', ay.ayna);
     document.body.classList.toggle('ayna', ay.ayna);
@@ -197,6 +302,57 @@
     if (kirli) ciz();
   }
 
+  // ---------- Sahne seçimi ----------
+  // Seçilen sahnenin başlığı okuma çizgisine gelir ve akış durur;
+  // dokununca o sahneden devam eder.
+  function sahneyeGit(i, dur = true) {
+    if (!sahneler.length) return;
+    i = Math.max(0, Math.min(sahneler.length - 1, i));
+    konum = konumFor(sahneler[i].off);
+    kirli = true;
+    if (dur && oynuyor) durdur();
+    panelGoster();
+  }
+  function oncekiSahne() {
+    if (!sahneler.length) return;
+    const i = Math.max(0, mevcut);
+    // Sahnenin içine girilmişse önce o sahnenin başına, değilse bir öncekine
+    const geride = konum - konumFor(sahneler[i].off);
+    sahneyeGit(geride > fs() * 1.5 ? i : i - 1);
+  }
+  const sonrakiSahne = () => sahneyeGit(mevcut + 1);
+
+  function listeyiDoldur() {
+    const kap = $('sahneler');
+    kap.textContent = '';
+    sahneler.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'sahne-sec';
+      const no = document.createElement('span'); no.className = 'no'; no.textContent = 'Sahne ' + s.no;
+      const bas = document.createElement('span'); bas.className = 'bas'; bas.textContent = s.baslik;
+      b.append(no, bas);
+      b.onclick = () => { sahneyeGit(i); listeKapat(); };
+      kap.appendChild(b);
+    });
+  }
+  function listeAc() {
+    if (!sahneler.length) return;
+    [...$('sahneler').children].forEach((b, i) => b.classList.toggle('acik', i === mevcut));
+    liste.hidden = false;
+    panelGoster();
+  }
+  function listeKapat() { liste.hidden = true; }
+  liste.addEventListener('click', e => { if (e.target === liste) listeKapat(); });
+
+  function istenenUygula() {
+    if (!istenen) return false;
+    const i = sahneler.findIndex(s => s.no === istenen);
+    if (i < 0) return false;
+    istenen = null;
+    sahneyeGit(i);
+    return true;
+  }
+
   // ---------- Ayar değişiklikleri ----------
   function hizDegis(d) {
     ay.hiz = Math.max(1, Math.min(40, ay.hiz + d));
@@ -213,8 +369,16 @@
     kaydet(); arayuzuGuncelle(); panelGoster();
   }
   function yonDegis() {
+    const i = mevcut;
     ay.yon = ay.yon === 'dikey' ? 'yatay' : 'dikey';
-    metniUygula(); konum = baslangic();
+    metniUygula(); konum = sahneBasi(i);
+    kaydet(); arayuzuGuncelle(); panelGoster();
+  }
+  function notDegis() {
+    const i = mevcut;
+    ay.notlar = !ay.notlar;
+    document.body.classList.toggle('notsuz', !ay.notlar);
+    olc(); konum = sahneBasi(i);
     kaydet(); arayuzuGuncelle(); panelGoster();
   }
 
@@ -228,11 +392,13 @@
       t = (await r.text()).replace(/\r\n?/g, '\n').replace(/\s+$/, '');
     } catch (e) { return; }
     if (t === icerik) return;
+    const i = mevcut;
     icerik = t;
     try { localStorage.setItem(SON_ANAHTAR, t); } catch (e) {}
     metniUygula();
-    konum = baslangic();   // yeni metin baştan başlasın
+    konum = sahneBasi(i);   // aynı sahnenin başından devam
     kirli = true;
+    istenenUygula();
   }
   setInterval(metniGetir, 15000);
   document.addEventListener('visibilitychange', () => {
@@ -273,11 +439,16 @@
   // ---------- Düğmeler ----------
   $('bOynat').onclick = degistir;
   $('bBasa').onclick = basa;
+  $('bSahneOnce').onclick = oncekiSahne;
+  $('bSahne').onclick = listeAc;
+  $('bSahneSonra').onclick = sonrakiSahne;
+  $('bListeKapat').onclick = listeKapat;
   $('bHizA').onclick = () => hizDegis(-1);
   $('bHizB').onclick = () => hizDegis(1);
   $('bYaziA').onclick = () => yaziDegis(-1);
   $('bYaziB').onclick = () => yaziDegis(1);
   $('bYon').onclick = yonDegis;
+  $('bNot').onclick = notDegis;
   $('bDongu').onclick = () => { ay.dongu = !ay.dongu; kaydet(); arayuzuGuncelle(); panelGoster(); };
   $('bAyna').onclick = () => { ay.ayna = !ay.ayna; kaydet(); arayuzuGuncelle(); panelGoster(); };
 
@@ -296,12 +467,19 @@
 
   // ---------- Klavye ----------
   document.addEventListener('keydown', e => {
+    if (!liste.hidden) {
+      if (e.key === 'Escape') listeKapat();
+      return;
+    }
     switch (e.key) {
       case ' ': case 'Enter': degistir(); break;
       case 'ArrowUp': case 'ArrowRight': hizDegis(1); break;
       case 'ArrowDown': case 'ArrowLeft': hizDegis(-1); break;
       case '+': case '=': yaziDegis(1); break;
       case '-': case '_': yaziDegis(-1); break;
+      case 'PageDown': case 'n': case 'N': sonrakiSahne(); break;
+      case 'PageUp': case 'p': case 'P': oncekiSahne(); break;
+      case 's': case 'S': listeAc(); break;
       case 'Home': basa(); break;
       default: return;
     }
@@ -319,8 +497,8 @@
   konum = baslangic();
   arayuzuGuncelle();
   requestAnimationFrame(t => { son = t; kare(t); });
+  if (!istenenUygula()) oynat();   // açılınca kendiliğinden aksın; dokununca durur
   metniGetir();
-  oynat();   // açılınca kendiliğinden aksın; dokununca durur
 })();
 </script>
 </body>
