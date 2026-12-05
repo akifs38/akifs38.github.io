@@ -47,27 +47,6 @@
   button:active { background: #333; }
   button.acik { background: #fff; color: #000; border-color: #fff; }
   button[hidden] { display: none; }
-
-  /* ---------- Metin düzenleyici ---------- */
-  #editor {
-    position: fixed; inset: 0; z-index: 10; background: #000;
-    display: flex; align-items: center; justify-content: center;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
-    touch-action: auto;
-  }
-  #editor[hidden] { display: none; }
-  #editor .ic { width: min(900px, 100%); height: 100%; max-height: 760px; display: flex; flex-direction: column; gap: 14px; }
-  #editor h1 { font-size: 22px; font-weight: 600; color: #fff; }
-  #giris {
-    flex: 1; width: 100%; resize: none; padding: 16px; border-radius: 12px;
-    background: #000; color: #fff; border: 1px solid #444; outline: none;
-    font: inherit; font-size: 20px; line-height: 1.5;
-    user-select: text; -webkit-user-select: text; touch-action: auto;
-  }
-  #giris:focus { border-color: #888; }
-  #editor .satir { display: flex; gap: 10px; flex-wrap: wrap; }
-  #editor .ana { background: #fff; color: #000; border-color: #fff; font-weight: 600; padding: 0 28px; }
-  #editor .ipucu { font-size: 14px; color: #888; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -90,47 +69,41 @@
   <button id="bYon">Dikey</button>
   <button id="bDongu">Döngü</button>
   <button id="bAyna">Ayna</button>
-  <button id="bDuzenle">Metin</button>
   <button id="bTam" aria-label="Tam ekran">⛶</button>
 </div>
 
-<div id="editor" hidden>
-  <div class="ic">
-    <h1>Akan Metin</h1>
-    <textarea id="giris" placeholder="Akacak metni buraya yazın veya yapıştırın…"></textarea>
-    <div class="satir">
-      <button id="bBaslat" class="ana">Başlat ▶</button>
-      <button id="bVazgec">Vazgeç</button>
-    </div>
-    <p class="ipucu">
-      Ekrana dokun: durdur / devam · Parmakla kaydırarak ileri-geri sar ·
-      Dikey: alttan yukarı akar · Yatay: sağdan sola kayan yazı · Ayna: teleprompter camı için ters çevirir.
-      Klavye: Boşluk durdur/devam, ↑ ↓ hız, + − yazı boyu.
-    </p>
-  </div>
-</div>
+<!--
+  Metin, bu klasördeki metin.txt dosyasından gelir. Dosya güncellenince
+  sayfayı açık olan herkes en geç ~15 sn içinde yeni metni görür.
+  Hız, yazı boyu, yön, ayna ve döngü ayarları cihaza özeldir.
+-->
 
 <script>
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const sahne = $('sahne'), metin = $('metin'), editor = $('editor'), giris = $('giris');
+  const sahne = $('sahne'), metin = $('metin');
 
-  // ---------- Ayarlar (bu tarayıcıda hatırlanır) ----------
+  // ---------- Ayarlar (bu cihazda hatırlanır) ----------
   const ANAHTAR = 'akan-metin-v1';
-  const ay = { metin: '', yon: 'dikey', hiz: 6, fsDikey: 64, fsYatay: 0, ayna: false, dongu: true };
+  const ay = { yon: 'dikey', hiz: 6, fsDikey: 64, fsYatay: 0, ayna: false, dongu: true };
   try {
     const k = JSON.parse(localStorage.getItem(ANAHTAR));
     if (k && typeof k === 'object') Object.assign(ay, k);
+    delete ay.metin;   // eski sürümden kalan yerel metin artık kullanılmıyor
   } catch (e) {}
-  // ?metin=... ile hazır metin gönderilebilir
   try {
     const q = new URLSearchParams(location.search);
-    if (q.get('metin')) ay.metin = q.get('metin');
     if (q.get('yon') === 'yatay' || q.get('yon') === 'dikey') ay.yon = q.get('yon');
   } catch (e) {}
   if (!ay.fsYatay) ay.fsYatay = Math.round(Math.min(innerWidth, innerHeight) * 0.35);
   const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(ay)); } catch (e) {} };
+
+  // ---------- Ortak metin (metin.txt) ----------
+  // Son alınan metin, internet yokken de gösterilebilsin diye saklanır.
+  const SON_ANAHTAR = 'akan-metin-son';
+  let icerik = '';
+  try { icerik = localStorage.getItem(SON_ANAHTAR) || ''; } catch (e) {}
 
   // ---------- Durum ----------
   let W = 0, H = 0, mW = 0, mH = 0;
@@ -156,7 +129,7 @@
   }
 
   function metniUygula() {
-    const t = ay.metin.trim() ? ay.metin : 'Metin yok — ekrana dokunup “Metin” düğmesine basın.';
+    const t = icerik.trim() ? icerik : 'Metin yükleniyor…';
     metin.textContent = ay.yon === 'yatay' ? t.trim().replace(/\s*\n+\s*/g, '   •   ') : t;
     sahne.className = ay.yon;
     metin.style.fontSize = fs() + 'px';
@@ -245,26 +218,33 @@
     kaydet(); arayuzuGuncelle(); panelGoster();
   }
 
-  // ---------- Metin düzenleyici ----------
-  function editorAc() {
-    durdur();
-    giris.value = ay.metin;
-    editor.hidden = false;
-    setTimeout(() => giris.focus(), 50);
+  // ---------- metin.txt'yi oku; değiştiyse ekrana uygula ----------
+  async function metniGetir() {
+    let t;
+    try {
+      // Benzersiz sorgu + no-store: tarayıcı ve GitHub önbelleği atlanır
+      const r = await fetch('metin.txt?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      t = (await r.text()).replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+    } catch (e) { return; }
+    if (t === icerik) return;
+    icerik = t;
+    try { localStorage.setItem(SON_ANAHTAR, t); } catch (e) {}
+    metniUygula();
+    konum = baslangic();   // yeni metin baştan başlasın
+    kirli = true;
   }
-  function editorKapat() { editor.hidden = true; giris.blur(); }
-  function baslat() {
-    ay.metin = giris.value;
-    kaydet(); editorKapat();
-    metniUygula(); konum = baslangic();
-    oynat();
-  }
+  setInterval(metniGetir, 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') metniGetir();
+  });
 
   // ---------- Dokunma: tıkla = durdur/devam, sürükle = sar ----------
   let pId = null, p0x = 0, p0y = 0, k0 = 0, hareket = false;
   sahne.addEventListener('pointerdown', e => {
     if (pId !== null) return;
     pId = e.pointerId; p0x = e.clientX; p0y = e.clientY; k0 = konum; hareket = false;
+    uyanikTut();
     try { sahne.setPointerCapture(pId); } catch (err) {}
   });
   sahne.addEventListener('pointermove', e => {
@@ -300,9 +280,6 @@
   $('bYon').onclick = yonDegis;
   $('bDongu').onclick = () => { ay.dongu = !ay.dongu; kaydet(); arayuzuGuncelle(); panelGoster(); };
   $('bAyna').onclick = () => { ay.ayna = !ay.ayna; kaydet(); arayuzuGuncelle(); panelGoster(); };
-  $('bDuzenle').onclick = editorAc;
-  $('bBaslat').onclick = baslat;
-  $('bVazgec').onclick = editorKapat;
 
   const kok = document.documentElement;
   const tamIste = kok.requestFullscreen || kok.webkitRequestFullscreen;
@@ -319,11 +296,6 @@
 
   // ---------- Klavye ----------
   document.addEventListener('keydown', e => {
-    if (!editor.hidden) {
-      if (e.key === 'Escape') editorKapat();
-      else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) baslat();
-      return;
-    }
     switch (e.key) {
       case ' ': case 'Enter': degistir(); break;
       case 'ArrowUp': case 'ArrowRight': hizDegis(1); break;
@@ -331,7 +303,6 @@
       case '+': case '=': yaziDegis(1); break;
       case '-': case '_': yaziDegis(-1); break;
       case 'Home': basa(); break;
-      case 'e': case 'E': editorAc(); break;
       default: return;
     }
     e.preventDefault();
@@ -348,7 +319,8 @@
   konum = baslangic();
   arayuzuGuncelle();
   requestAnimationFrame(t => { son = t; kare(t); });
-  if (!ay.metin.trim()) editorAc();
+  metniGetir();
+  oynat();   // açılınca kendiliğinden aksın; dokununca durur
 })();
 </script>
 </body>
