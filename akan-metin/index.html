@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Akan Metin">
+<title>Akan Metin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: #000; color: #fff; overflow: hidden; overscroll-behavior: none; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  body.gizli { cursor: none; }
+
+  /* ---------- Sahne ---------- */
+  #sahne { position: fixed; inset: 0; overflow: hidden; background: #000; }
+  .ayna #sahne { transform: scaleX(-1); }
+  #metin { position: absolute; left: 0; top: 0; color: #fff; font-weight: 600; will-change: transform; }
+  #sahne.dikey #metin {
+    width: 100%; padding: 0 6vw; text-align: center;
+    white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.35;
+  }
+  #sahne.yatay #metin { width: max-content; white-space: nowrap; line-height: 1.15; }
+
+  /* ---------- Kontrol paneli ---------- */
+  #panel {
+    position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); max-width: calc(100% - 20px);
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+    padding: 10px; background: rgba(18, 18, 18, .92); border: 1px solid #333; border-radius: 16px;
+    transition: opacity .35s ease;
+  }
+  body.gizli #panel { opacity: 0; pointer-events: none; }
+  .grup { display: flex; align-items: center; gap: 4px; }
+  .deger { min-width: 74px; text-align: center; font-size: 16px; color: #ccc; font-variant-numeric: tabular-nums; }
+  button {
+    min-width: 52px; height: 52px; padding: 0 14px; border-radius: 12px;
+    background: #1d1d1d; color: #fff; border: 1px solid #3a3a3a;
+    font: inherit; font-size: 18px; cursor: pointer; touch-action: manipulation;
+  }
+  button:active { background: #333; }
+  button.acik { background: #fff; color: #000; border-color: #fff; }
+  button[hidden] { display: none; }
+
+  /* ---------- Metin düzenleyici ---------- */
+  #editor {
+    position: fixed; inset: 0; z-index: 10; background: #000;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    touch-action: auto;
+  }
+  #editor[hidden] { display: none; }
+  #editor .ic { width: min(900px, 100%); height: 100%; max-height: 760px; display: flex; flex-direction: column; gap: 14px; }
+  #editor h1 { font-size: 22px; font-weight: 600; color: #fff; }
+  #giris {
+    flex: 1; width: 100%; resize: none; padding: 16px; border-radius: 12px;
+    background: #000; color: #fff; border: 1px solid #444; outline: none;
+    font: inherit; font-size: 20px; line-height: 1.5;
+    user-select: text; -webkit-user-select: text; touch-action: auto;
+  }
+  #giris:focus { border-color: #888; }
+  #editor .satir { display: flex; gap: 10px; flex-wrap: wrap; }
+  #editor .ana { background: #fff; color: #000; border-color: #fff; font-weight: 600; padding: 0 28px; }
+  #editor .ipucu { font-size: 14px; color: #888; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div id="sahne" class="dikey"><div id="metin"></div></div>
+
+<div id="panel">
+  <button id="bOynat" aria-label="Oynat / Durdur">▶</button>
+  <button id="bBasa" aria-label="Başa sar">⏮</button>
+  <div class="grup">
+    <button id="bHizA" aria-label="Yavaşlat">−</button>
+    <span id="hizY" class="deger">Hız 6</span>
+    <button id="bHizB" aria-label="Hızlandır">+</button>
+  </div>
+  <div class="grup">
+    <button id="bYaziA" aria-label="Yazıyı küçült">A−</button>
+    <span id="yaziY" class="deger">Yazı 64</span>
+    <button id="bYaziB" aria-label="Yazıyı büyüt">A+</button>
+  </div>
+  <button id="bYon">Dikey</button>
+  <button id="bDongu">Döngü</button>
+  <button id="bAyna">Ayna</button>
+  <button id="bDuzenle">Metin</button>
+  <button id="bTam" aria-label="Tam ekran">⛶</button>
+</div>
+
+<div id="editor" hidden>
+  <div class="ic">
+    <h1>Akan Metin</h1>
+    <textarea id="giris" placeholder="Akacak metni buraya yazın veya yapıştırın…"></textarea>
+    <div class="satir">
+      <button id="bBaslat" class="ana">Başlat ▶</button>
+      <button id="bVazgec">Vazgeç</button>
+    </div>
+    <p class="ipucu">
+      Ekrana dokun: durdur / devam · Parmakla kaydırarak ileri-geri sar ·
+      Dikey: alttan yukarı akar · Yatay: sağdan sola kayan yazı · Ayna: teleprompter camı için ters çevirir.
+      Klavye: Boşluk durdur/devam, ↑ ↓ hız, + − yazı boyu.
+    </p>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const sahne = $('sahne'), metin = $('metin'), editor = $('editor'), giris = $('giris');
+
+  // ---------- Ayarlar (bu tarayıcıda hatırlanır) ----------
+  const ANAHTAR = 'akan-metin-v1';
+  const ay = { metin: '', yon: 'dikey', hiz: 6, fsDikey: 64, fsYatay: 0, ayna: false, dongu: true };
+  try {
+    const k = JSON.parse(localStorage.getItem(ANAHTAR));
+    if (k && typeof k === 'object') Object.assign(ay, k);
+  } catch (e) {}
+  // ?metin=... ile hazır metin gönderilebilir
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('metin')) ay.metin = q.get('metin');
+    if (q.get('yon') === 'yatay' || q.get('yon') === 'dikey') ay.yon = q.get('yon');
+  } catch (e) {}
+  if (!ay.fsYatay) ay.fsYatay = Math.round(Math.min(innerWidth, innerHeight) * 0.35);
+  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(ay)); } catch (e) {} };
+
+  // ---------- Durum ----------
+  let W = 0, H = 0, mW = 0, mH = 0;
+  let konum = 0;            // başlangıç noktasından itibaren kat edilen yol (px)
+  let oynuyor = false, kirli = true, son = 0;
+
+  const fs = () => ay.yon === 'dikey' ? ay.fsDikey : ay.fsYatay;
+  // Hız yazı boyuna göre ölçeklenir: yazı büyüse de satır/harf akış hızı aynı kalır
+  const hizPx = () => ay.hiz * fs() * (ay.yon === 'dikey' ? 0.1 : 0.3);
+  const bitis = () => ay.yon === 'dikey' ? H + mH : W + mW;
+  const baslangic = () => ay.yon === 'dikey' ? H * 0.5 : W * 0.92;
+
+  function olc() {
+    W = sahne.clientWidth; H = sahne.clientHeight;
+    mW = metin.offsetWidth; mH = metin.offsetHeight;
+    kirli = true;
+  }
+
+  function ciz() {
+    if (ay.yon === 'dikey') metin.style.transform = `translate3d(0, ${H - konum}px, 0)`;
+    else metin.style.transform = `translate3d(${W - konum}px, ${(H - mH) / 2}px, 0)`;
+    kirli = false;
+  }
+
+  function metniUygula() {
+    const t = ay.metin.trim() ? ay.metin : 'Metin yok — ekrana dokunup “Metin” düğmesine basın.';
+    metin.textContent = ay.yon === 'yatay' ? t.trim().replace(/\s*\n+\s*/g, '   •   ') : t;
+    sahne.className = ay.yon;
+    metin.style.fontSize = fs() + 'px';
+    olc();
+  }
+
+  function arayuzuGuncelle() {
+    $('bOynat').textContent = oynuyor ? '⏸' : '▶';
+    $('hizY').textContent = 'Hız ' + ay.hiz;
+    $('yaziY').textContent = 'Yazı ' + fs();
+    $('bYon').textContent = ay.yon === 'dikey' ? 'Dikey' : 'Yatay';
+    $('bDongu').classList.toggle('acik', ay.dongu);
+    $('bAyna').classList.toggle('acik', ay.ayna);
+    document.body.classList.toggle('ayna', ay.ayna);
+  }
+
+  // ---------- Panel otomatik gizleme ----------
+  let gizleZ = 0;
+  function panelGoster() {
+    document.body.classList.remove('gizli');
+    clearTimeout(gizleZ);
+    if (oynuyor) gizleZ = setTimeout(() => document.body.classList.add('gizli'), 2500);
+  }
+
+  // ---------- Ekranı açık tut ----------
+  let kilit = null;
+  async function uyanikTut() {
+    try {
+      if ('wakeLock' in navigator && !kilit) {
+        kilit = await navigator.wakeLock.request('screen');
+        kilit.addEventListener('release', () => { kilit = null; });
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') uyanikTut();
+  });
+
+  // ---------- Oynatma ----------
+  function oynat() {
+    if (konum >= bitis()) konum = ay.dongu ? 0 : baslangic();
+    oynuyor = true; son = performance.now();
+    uyanikTut(); arayuzuGuncelle(); panelGoster();
+  }
+  function durdur() {
+    oynuyor = false; clearTimeout(gizleZ);
+    document.body.classList.remove('gizli');
+    arayuzuGuncelle();
+  }
+  const degistir = () => oynuyor ? durdur() : oynat();
+  function basa() { konum = baslangic(); kirli = true; panelGoster(); }
+
+  let surukle = false;
+  function kare(t) {
+    requestAnimationFrame(kare);
+    const dt = Math.min(0.1, Math.max(0, (t - son) / 1000)); son = t;
+    if (oynuyor && !surukle) {
+      konum += hizPx() * dt;
+      if (konum > bitis()) {
+        if (ay.dongu) konum = 0;
+        else { konum = bitis(); durdur(); }
+      }
+      kirli = true;
+    }
+    if (kirli) ciz();
+  }
+
+  // ---------- Ayar değişiklikleri ----------
+  function hizDegis(d) {
+    ay.hiz = Math.max(1, Math.min(40, ay.hiz + d));
+    kaydet(); arayuzuGuncelle(); panelGoster();
+  }
+  function yaziDegis(yon) {
+    const oran = bitis() ? konum / bitis() : 0;
+    const adim = Math.max(2, Math.round(fs() * 0.1));
+    const yeni = Math.max(16, Math.min(800, fs() + yon * adim));
+    if (ay.yon === 'dikey') ay.fsDikey = yeni; else ay.fsYatay = yeni;
+    metin.style.fontSize = yeni + 'px';
+    olc();
+    konum = oran * bitis();   // ekrandaki yer kaymasın
+    kaydet(); arayuzuGuncelle(); panelGoster();
+  }
+  function yonDegis() {
+    ay.yon = ay.yon === 'dikey' ? 'yatay' : 'dikey';
+    metniUygula(); konum = baslangic();
+    kaydet(); arayuzuGuncelle(); panelGoster();
+  }
+
+  // ---------- Metin düzenleyici ----------
+  function editorAc() {
+    durdur();
+    giris.value = ay.metin;
+    editor.hidden = false;
+    setTimeout(() => giris.focus(), 50);
+  }
+  function editorKapat() { editor.hidden = true; giris.blur(); }
+  function baslat() {
+    ay.metin = giris.value;
+    kaydet(); editorKapat();
+    metniUygula(); konum = baslangic();
+    oynat();
+  }
+
+  // ---------- Dokunma: tıkla = durdur/devam, sürükle = sar ----------
+  let pId = null, p0x = 0, p0y = 0, k0 = 0, hareket = false;
+  sahne.addEventListener('pointerdown', e => {
+    if (pId !== null) return;
+    pId = e.pointerId; p0x = e.clientX; p0y = e.clientY; k0 = konum; hareket = false;
+    try { sahne.setPointerCapture(pId); } catch (err) {}
+  });
+  sahne.addEventListener('pointermove', e => {
+    if (e.pointerId !== pId) {
+      if (e.pointerType === 'mouse') panelGoster();
+      return;
+    }
+    let d = ay.yon === 'dikey' ? e.clientY - p0y : e.clientX - p0x;
+    if (ay.yon === 'yatay' && ay.ayna) d = -d;
+    if (!hareket && Math.abs(d) > 10) { hareket = true; surukle = true; }
+    if (hareket) {
+      konum = Math.max(0, Math.min(bitis(), k0 - d));
+      kirli = true;
+    }
+  });
+  function birak(e) {
+    if (e.pointerId !== pId) return;
+    pId = null; surukle = false;
+    if (!hareket && e.type === 'pointerup') degistir();
+    else panelGoster();
+  }
+  sahne.addEventListener('pointerup', birak);
+  sahne.addEventListener('pointercancel', birak);
+  $('panel').addEventListener('pointerdown', panelGoster);
+
+  // ---------- Düğmeler ----------
+  $('bOynat').onclick = degistir;
+  $('bBasa').onclick = basa;
+  $('bHizA').onclick = () => hizDegis(-1);
+  $('bHizB').onclick = () => hizDegis(1);
+  $('bYaziA').onclick = () => yaziDegis(-1);
+  $('bYaziB').onclick = () => yaziDegis(1);
+  $('bYon').onclick = yonDegis;
+  $('bDongu').onclick = () => { ay.dongu = !ay.dongu; kaydet(); arayuzuGuncelle(); panelGoster(); };
+  $('bAyna').onclick = () => { ay.ayna = !ay.ayna; kaydet(); arayuzuGuncelle(); panelGoster(); };
+  $('bDuzenle').onclick = editorAc;
+  $('bBaslat').onclick = baslat;
+  $('bVazgec').onclick = editorKapat;
+
+  const kok = document.documentElement;
+  const tamIste = kok.requestFullscreen || kok.webkitRequestFullscreen;
+  if (!tamIste) $('bTam').hidden = true;
+  $('bTam').onclick = () => {
+    const d = document;
+    try {
+      const p = (d.fullscreenElement || d.webkitFullscreenElement)
+        ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+        : tamIste.call(kok);
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+  };
+
+  // ---------- Klavye ----------
+  document.addEventListener('keydown', e => {
+    if (!editor.hidden) {
+      if (e.key === 'Escape') editorKapat();
+      else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) baslat();
+      return;
+    }
+    switch (e.key) {
+      case ' ': case 'Enter': degistir(); break;
+      case 'ArrowUp': case 'ArrowRight': hizDegis(1); break;
+      case 'ArrowDown': case 'ArrowLeft': hizDegis(-1); break;
+      case '+': case '=': yaziDegis(1); break;
+      case '-': case '_': yaziDegis(-1); break;
+      case 'Home': basa(); break;
+      case 'e': case 'E': editorAc(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  // ---------- Ekran boyutu değişince ----------
+  addEventListener('resize', () => {
+    const oran = bitis() ? konum / bitis() : 0;
+    olc(); konum = oran * bitis();
+  });
+
+  // ---------- Başlangıç ----------
+  metniUygula();
+  konum = baslangic();
+  arayuzuGuncelle();
+  requestAnimationFrame(t => { son = t; kare(t); });
+  if (!ay.metin.trim()) editorAc();
+})();
+</script>
+</body>
+</html>
