@@ -1,27 +1,65 @@
-Sahne 1: Açılış ve Genel Tanıtım
-(Kamera geniş planda tüm sahneyi ve arkadaki "MyEvent 2027 LANSMANI" başlığını görürken yavaşça sunucuya yaklaşır.)
-"Merhaba! Etkinlik ve organizasyon dünyasında standartları baştan yazacak MyEvent 2027 Lansmanı’na hoş geldiniz! Bugün burada; düğünlerden kurumsal lansmanlara, festivallerden VIP davetlere kadar her organizasyonu unutulmaz bir şova dönüştürecek beş yeni nesil etkinlik teknolojimizi ilk kez bir arada sunuyoruz. Gelin, 2027 sezonuna damga vuracak ürün ailemizi yakından tanıyalım!"
+SAHNE 1 – AÇILIŞ
 
-Sahne 2: Screen Booth
-(Sunucu sol baştaki dev ekranlı kabinin yanında durur, eliyle ekranı işaret eder. Araya dokunmatik ekran ve arayüz detayları girer.)
-"İlk durağımız, sahnenin en dikkat çekici üyesi: Screen Booth! Dev dokunmatik ekranı sayesinde sadece bir fotoğraf kabini değil, aynı zamanda markalar için yürüyen bir dijital reklam panosu. Etkinlik başlamadan önce tam ekran kurumsal videolarınızı ve karşılama animasyonlarınızı oynatır; misafirler karşısına geçtiğinde ise yapay zeka destekli filtreler ve anında paylaşım özellikleriyle interaktif bir eğlence merkezine dönüşür."
+Merhaba!
 
-Sahne 3: Selfie Booth
-(Sunucu sol-ortadaki kompakt standlı ünitenin yanına geçer. Araya flaş/ışık ve anında fotoğraf baskısı/QR kod detayları girer.)
-"Hemen yanında, zarafeti ve pratikliği bir araya getiren Selfie Booth yer alıyor. Dakikalar içinde kurulabilen kompakt yapısı, entegre stüdyo aydınlatması ve yüksek çözünürlüklü kamerasıyla her ortamda kusursuz kareler yakalar. Misafirleriniz çekimden sadece saniyeler sonra ister yüksek kaliteli baskılarını eline alır, ister QR kod ile fotoğraflarını anında telefonlarına indirip sosyal medyada paylaşır."
+Etkinlik ve organizasyon dünyasında standartları baştan yazacak MyEvent 2027 Lansmanı’na hoş geldiniz!
 
-Sahne 4: Infinity MyFloor
-(Sunucu merkezdeki sonsuz aynalı zeminin üzerine adım atar. Kamera yukarıdan zemine doğru eğilerek 3 boyutlu ışık tünelini gösterir.)
-"Şimdi üzerinde durduğum bu büyüleyici alana dikkat edin: Karşınızda Infinity MyFloor! Düğün salonları, ilk dans seremonileri ve özel sahneler için tasarladığımız bu sonsuz aynalı zemin, 3 boyutlu optik derinlik algısıyla adeta yıldızların ve ışık tünellerinin üzerinde yürüyormuşsunuz hissi veriyor. Yüksek taşıma kapasiteli dayanıklı yüzeyi ve müziğe duyarlı renk animasyonlarıyla mekanın tüm ambiyansını tek tuşla değiştiriyor."
+Bugün burada; düğünlerden kurumsal lansmanlara, festivallerden VIP davetlere kadar her organizasyonu unutulmaz bir şova dönüştürecek BEŞ YENİ NESİL ETKİNLİK TEKNOLOJİSİNİ ilk kez bir arada sunuyoruz.
 
-Sahne 5: 360 Video Booth
-(Sunucu 360 platformun yanında durur, döner kol çalışırken kamera da dinamik bir açıyla hareket eder.)
-"Etkinliklerin vazgeçilmez yıldızı 360 Video Booth, 2027 serimizde çok daha sarsıntısız, çok daha sessiz ve çok daha akıllı! Güçlendirilmiş mekanik kol yapısı sayesinde en hareketli anlarda bile sinematik netlikte ağır çekim videolar kaydeder. Özel efektler, müzik ve etkinlik logosunu videoya otomatik olarak işleyip saniyeler içinde Reels ve TikTok’ta paylaşılmaya hazır hale getirir."
+Gelin, 2027 sezonuna damga vuracak ürün ailemizi yakından tanıyalım!
 
-Sahne 6: Sketch Booth
-(Sunucu sağdaki 3 eksenli robotik çizim ünitesinin yanına geçer. Kamera kalemin kağıt üzerinde hızla portre çizdiği ana yakınlaşır.)
-"Ve lansmanımızın en yenilikçi sürprizi: Sketch Booth! Mühendisliği sanatla buluşturan bu 3 eksenli robotik kol, çekilen fotoğrafı yapay zeka ile saniyeler içinde analiz edip çizgisel bir eskize dönüştürüyor ve gerçek bir kalemle kağıda canlı olarak çiziyor. Hem çizim anını izlemek başlı başına bir görsel şov yaratıyor hem de misafirlerinize ömür boyu saklayacakları imzalı, sanatsal bir portre hediye ediyor."
+SAHNE 2 – SCREEN BOOTH
 
-Sahne 7: Kapanış ve İletişim Çağrısı
-(Sunucu tekrar merkeze geçer. Kamera geriye doğru açılarak tüm ürünleri ve "MyEvent 2027 LANSMANI" yazısını tek kadraja alır.)
-"Screen Booth, Selfie Booth, Infinity MyFloor, 360 Video Booth ve Sketch Booth... Tamamı yüksek mühendislik kalitesi, güçlü yazılım altyapısı ve kesintisiz teknik destek güvencesiyle 2027 sezonuna hazır! İşletmenize değer katmak, organizasyonlarınızda fark yaratmak veya ürünleri yakından deneyimlemek için bizimle hemen iletişime geçebilirsiniz. MyEvent ile geleceğin etkinlik teknolojilerine bugünden sahip olun!"
+İlk durağımız… sahnenin en dikkat çekici üyesi: SCREEN BOOTH!
+
+Dev dokunmatik ekranı sayesinde sadece bir fotoğraf kabini değil, aynı zamanda markalar için yürüyen bir dijital reklam panosu.
+
+Etkinlik başlamadan önce tam ekran kurumsal videolarınızı ve karşılama animasyonlarınızı oynatır; misafirler karşısına geçtiğinde ise yapay zekâ destekli filtreler ve anında paylaşım özellikleriyle interaktif bir eğlence merkezine dönüşür.
+
+SAHNE 3 – SELFIE BOOTH
+
+Hemen yanında, zarafeti ve pratikliği bir araya getiren SELFIE BOOTH yer alıyor.
+
+Dakikalar içinde kurulabilen kompakt yapısı, entegre stüdyo aydınlatması ve yüksek çözünürlüklü kamerasıyla her ortamda kusursuz kareler yakalar.
+
+Misafirleriniz çekimden sadece saniyeler sonra ister yüksek kaliteli baskılarını eline alır, ister QR kod ile fotoğraflarını anında telefonlarına indirip sosyal medyada paylaşır.
+
+SAHNE 4 – INFINITY MYFLOOR
+
+Şimdi üzerinde durduğum bu büyüleyici alana dikkat edin!
+
+Karşınızda… INFINITY MYFLOOR!
+
+Düğün salonları, ilk dans seremonileri ve özel sahneler için tasarladığımız bu sonsuz aynalı zemin, 3 boyutlu optik derinlik algısıyla adeta yıldızların ve ışık tünellerinin üzerinde yürüyormuşsunuz hissi veriyor.
+
+Yüksek taşıma kapasiteli dayanıklı yüzeyi ve müziğe duyarlı renk animasyonlarıyla mekânın tüm ambiyansını tek tuşla değiştiriyor.
+
+SAHNE 5 – 360 VIDEO BOOTH
+
+Etkinliklerin vazgeçilmez yıldızı… 360 VIDEO BOOTH!
+
+2027 serimizde çok daha sarsıntısız, çok daha sessiz ve çok daha akıllı!
+
+Güçlendirilmiş mekanik kol yapısı sayesinde en hareketli anlarda bile sinematik netlikte ağır çekim videolar kaydeder.
+
+Özel efektler, müzik ve etkinlik logosunu videoya otomatik olarak işleyip saniyeler içinde Reels ve TikTok’ta paylaşılmaya hazır hâle getirir.
+
+SAHNE 6 – SKETCH BOOTH
+
+Ve lansmanımızın en yenilikçi sürprizi!
+
+SKETCH BOOTH!
+
+Mühendisliği sanatla buluşturan bu 3 eksenli robotik kol, çekilen fotoğrafı yapay zekâ ile saniyeler içinde analiz edip çizgisel bir eskize dönüştürüyor ve gerçek bir kalemle kâğıda canlı olarak çiziyor.
+
+Hem çizim anını izlemek başlı başına bir görsel şov yaratıyor hem de misafirlerinize ömür boyu saklayacakları imzalı, sanatsal bir portre hediye ediyor.
+
+SAHNE 7 – KAPANIŞ
+
+Screen Booth, Selfie Booth, Infinity MyFloor, 360 Video Booth ve Sketch Booth…
+
+Tamamı yüksek mühendislik kalitesi, güçlü yazılım altyapısı ve kesintisiz teknik destek güvencesiyle 2027 sezonuna hazır!
+
+İşletmenize değer katmak, organizasyonlarınızda fark yaratmak veya ürünleri yakından deneyimlemek için bizimle hemen iletişime geçebilirsiniz.
+
+MyEvent ile geleceğin etkinlik teknolojilerine bugünden sahip olun!
