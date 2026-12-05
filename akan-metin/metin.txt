@@ -16,6 +16,8 @@ Dev dokunmatik ekranı sayesinde sadece bir fotoğraf kabini değil, aynı zaman
 
 Etkinlik başlamadan önce tam ekran kurumsal videolarınızı ve karşılama animasyonlarınızı oynatır; misafirler karşısına geçtiğinde ise yapay zekâ destekli filtreler ve anında paylaşım özellikleriyle interaktif bir eğlence merkezine dönüşür.
 
+Misafirleriniz çekimden sadece saniyeler sonra ister yüksek kaliteli baskılarını eline alır, ister QR kod ile fotoğraflarını anında telefonlarına indirip sosyal medyada paylaşır.
+
 SAHNE 3 – SELFIE BOOTH
 
 Hemen yanında, zarafeti ve pratikliği bir araya getiren SELFIE BOOTH yer alıyor.
