@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gölge lambası STL</title>
+<meta name="claude:search" content="Bir silüet görselini, duvara asılan kutu biçimli bir gölge lambasının 3B baskı parçalarına çeviren araç. Kutunun yan duvarlarının kenarları, öndeki LED'in ışığıyla silüeti kutunun çevresine düşürür. Lambayı duvarda, düşen gölge ve ışık yollarıyla 3B gösterir, montajı adım adım canlandırır; tüm STL'ler ve poster tek ZIP olarak indirilir; silüeti hazırlamak için kopyalanabilir bir Gemini promptu da var. Karanlık oda temalı. Gölge lambası, shadow box lamp, silüet aplik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101217;--wall:#16181e;--panel:#1b1e25;--line:#2c3039;--ink:#eceae4;--dim:#a3a7b0;--light:#f6f3ea;--red:#ff4d3d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:8px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:18px}
+header p{color:var(--dim);max-width:66ch;margin-top:12px}
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px}
+.facts.mfacts{display:none}
+#wall{display:block;width:100%;aspect-ratio:4/5;background:#08090b;border-radius:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{background:var(--panel);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:600 19px/1.2 Outfit,sans-serif;color:var(--light);white-space:nowrap}
+.fact span{display:block;font-size:13px;line-height:1.3;color:var(--dim)}
+.panel .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.warn{margin-top:10px;color:var(--red);font-size:15px}
+.warn:empty{display:none}
+.mwarn{display:none}
+.panel{display:grid;gap:14px}
+details{background:var(--panel);border-radius:12px;padding:4px 16px 14px}
+summary{cursor:pointer;font:600 17px Outfit,sans-serif;padding:12px 0 10px;min-height:44px}
+summary small{font:400 13px Inter,sans-serif;color:var(--dim)}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.pic{display:grid;gap:8px;align-content:start;border-radius:10px;padding:4px;border:1.5px dashed transparent}
+.pic.over{border-color:var(--light)}
+.pic h3{margin:0;font-size:16px}
+.pic .btns{gap:8px}
+.pic .btns>*{flex:1 1 0;justify-content:center;padding:10px 8px}
+.full{grid-column:1/-1;margin:0}
+.full:empty{display:none}
+.dl{display:grid;gap:8px}
+.dl button{justify-content:center;width:100%}
+#dlNote{margin:0}
+.thumb{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:8px;background:#fff;display:block}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;min-height:44px}
+.row span{font-size:15px;color:var(--dim)}
+.row output{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end;margin-bottom:6px}
+.nums label{display:grid;gap:5px;font-size:14px;line-height:1.3;color:var(--dim)}
+input[type=number],select{font:16px Inter,sans-serif;background:#12141a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--light);min-height:32px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--light)}
+button,.btn{font:600 16px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:#23262e;color:var(--ink);padding:11px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,.btn:hover{border-color:var(--dim)}
+button.main{background:var(--light);color:#121316;border-color:var(--light)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.btn:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hint{font-size:14px;color:var(--dim)}
+.rst{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
+.rst button{font-size:14px;padding:7px 12px;min-height:36px;background:transparent;color:var(--dim)}
+.rst button:hover{color:var(--ink)}
+#dlNote{font-size:14px;color:var(--dim);margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button[aria-selected=true]{background:var(--light);color:#121316}
+pre{white-space:pre-wrap;background:#0c0d11;border:1px solid var(--line);border-radius:12px;padding:16px;font:15px/1.55 Inter,sans-serif;margin:0 0 12px;max-height:460px;overflow:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:12px}
+ol.steps li::before{content:counter(s);font:600 18px Outfit,sans-serif;color:#121316;background:var(--light);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.why p{color:var(--dim)}
+.why b{color:var(--ink)}
+#v3d{display:block;width:100%;aspect-ratio:16/10;background:#0c0d11;border-radius:14px;touch-action:none}
+@media(max-width:600px){#v3d{aspect-ratio:1}}
+.v3bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stepbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 14px}
+.stepbar[hidden]{display:none}
+.stepbar p{margin:0;min-height:4.7em;align-content:center}
+.stepbar b{display:block;font:600 17px/1.3 Outfit,sans-serif}
+button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.stepbar{grid-template-columns:1fr 1fr}.stepbar p{grid-column:1/-1;grid-row:1;min-height:6.2em}.stepbar button{justify-content:center}}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:900px){
+  .stage{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:calc(-1 * max(4vw,16px));padding:6px max(4vw,16px) 8px;box-shadow:0 8px 12px -10px #000}
+  #wall{width:100%;height:min(36vh,380px);aspect-ratio:auto;border-radius:10px}
+  .stage .facts{display:none}
+  .panel .mfacts{display:grid;margin-top:0}
+  .stage .warn{display:none}
+  .panel .mwarn{display:block;margin-top:0}
+  .panel .mwarn:empty{display:none}
+}
+@media(max-width:480px){.thumb{max-height:170px}.row{grid-template-columns:6.6em minmax(0,1fr) 3.8em;gap:8px}.row span{font-size:14px}details{padding:2px 14px 12px}.card{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Gölge lambası STL</h1>
+<p>Duvara asılan bir kutu: önündeki küçük LED duvara bakar, kutunun yan duvarlarının kenarları silüetin gölgesini kutunun çevresine düşürür, içteki poster aydınlanır. Silüetini yükle, duvardaki sonucu gör, tüm parçaları indir. Her şey tarayıcında hesaplanır.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap studio">
+  <section class="stage" aria-label="Duvar önizlemesi">
+    <canvas id="wall" width="800" height="1000" aria-label="Karanlıkta duvara düşen silüet gölgesi ve ortada aydınlık kutu"></canvas>
+    <div class="facts">
+      <div class="fact"><b data-f="sil">–</b><span>duvardaki silüet</span></div>
+      <div class="fact"><b data-f="box">–</b><span>kutu (en × boy × derinlik)</span></div>
+      <div class="fact"><b data-f="rod">–</b><span>LED çubuğu</span></div>
+      <div class="fact"><b data-f="ang">–</b><span>LED ışık açısı en az</span></div>
+    </div>
+    <div class="warn" data-f="warn"></div>
+  </section>
+
+  <section class="panel" aria-label="Ayarlar">
+    <div class="warn mwarn" data-f="warn"></div>
+    <div class="facts mfacts">
+      <div class="fact"><b data-f="sil">–</b><span>duvardaki silüet</span></div>
+      <div class="fact"><b data-f="box">–</b><span>kutu (en×boy×derinlik)</span></div>
+      <div class="fact"><b data-f="rod">–</b><span>LED'in duvara uzaklığı</span></div>
+      <div class="fact"><b data-f="ang">–</b><span>gereken LED açısı</span></div>
+    </div>
+
+    <div class="card pics">
+      <div class="pic" id="drop">
+        <h3>Silüet</h3>
+        <canvas id="thumb" class="thumb" width="220" height="292" aria-label="Hedef silüet; kırmızı çerçeve kutunun yeri"></canvas>
+        <div class="btns">
+          <label class="btn">Seç<input type="file" id="file" accept="image/*" hidden></label>
+          <button type="button" id="sample">Örnek</button>
+        </div>
+      </div>
+      <div class="pic" id="pdrop">
+        <h3>İç poster</h3>
+        <canvas id="pthumb" class="thumb" width="220" height="292" aria-label="Kutunun içinde aydınlanan poster"></canvas>
+        <div class="btns">
+          <label class="btn">Seç<input type="file" id="pfile" accept="image/*" hidden></label>
+          <button type="button" id="pclear">Kaldır</button>
+        </div>
+      </div>
+      <p class="hint full">Siyah yerler duvarda gölge olur, kırmızı çerçeve kutunun yeri. Poster kutunun içinde aydınlanır; seçmezsen silüet kullanılır.</p>
+      <p class="hint full" id="info"></p>
+    </div>
+
+    <details open><summary>Silüet</summary>
+      <div class="btns" role="group" aria-label="Hazır boy" style="margin:0 0 12px">
+        <button type="button" id="szS">Standart, 50 cm</button>
+        <button type="button" id="szL">Büyük, 1 metre</button>
+      </div>
+      <div class="nums">
+        <label>Boyu (cm)<input type="number" id="sil" min="20" max="200" step="1" value="50" inputmode="decimal"></label>
+        <label>Kopuk parçalar<select id="islands"><option value="bridge">Köprüyle bağla</option><option value="remove">Sil</option></select></label>
+      </div>
+      <div id="imgCtl"></div>
+      <label class="check"><input type="checkbox" id="thrAuto" checked> Eşiği otomatik seç</label>
+      <label class="check"><input type="checkbox" id="invert"> Ters çevir</label>
+      <label class="check"><input type="checkbox" id="flat" checked> Duvarların üst kenarı düz olsun</label>
+      <p class="hint" style="margin:0">Siyah fonlu görselde fark edilmez. Beyaz fonlu görselde duvarda koyu bir çerçeve ve köşelere giden ince çizgiler oluşur; istemezsen kapat.</p>
+      <p class="hint" style="margin:6px 0 0">Kutunun çevresindeki ince şerit her zaman gölgededir, bu yüzden kutu silüetin dolu koyu bir yerine denk gelmeli. “Kutuyu yerleştir” en uygun noktayı arar; yeni görsel yüklediğinde kendiliğinden çalışır.</p>
+    </details>
+
+    <details><summary>Kutu ve LED <small>(ölçüler mm)</small></summary>
+      <div class="nums">
+        <label>Kutu iç eni<input type="number" id="W" min="50" max="200" step="1" value="90" inputmode="decimal"></label>
+        <label>Kutu iç boyu<input type="number" id="H" min="50" max="220" step="1" value="120" inputmode="decimal"></label>
+        <label>En yüksek duvar<input type="number" id="Zmax" min="20" max="200" step="1" value="60" inputmode="decimal"></label>
+        <label>LED uzaklığı<input type="number" id="L" min="30" max="400" step="1" value="70" inputmode="decimal"></label>
+        <label>LED çapı<input type="number" id="led" min="1" max="30" step="0.5" value="5" inputmode="decimal"></label>
+        <label>Duvar kalınlığı<input type="number" id="t" min="1.2" max="4" step="0.1" value="1.6" inputmode="decimal"></label>
+        <label>Çözünürlük<select id="res"><option value="0.3">0,3 ince</option><option value="0.4" selected>0,4</option><option value="0.5">0,5 hızlı</option></select></label>
+        <label>Işık rengi<select id="tint"><option value="n">Doğal beyaz</option><option value="w">Sıcak beyaz</option><option value="y">Sarı</option><option value="r">Kırmızı</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="Lauto" checked> LED uzaklığını otomatik ayarla</label>
+      <div id="boxCtl"></div>
+      <p class="hint">Gölge kutudan L/(L−h) kat uzağa düşer (h: duvar yüksekliği, L: LED uzaklığı). Duvarı alçaltırsan LED duvara yaklaşır.</p>
+    </details>
+
+    <details><summary>Pil ve düğme <small>(ölçüler mm)</small></summary>
+      <div class="nums">
+        <label>Besleme<select id="power"><option value="pil">3 × AAA pil</option><option value="usb">5 V kablo</option></select></label>
+        <label>Pil yuvası boyu<input type="number" id="batW" min="10" max="150" step="0.5" value="52.5" inputmode="decimal"></label>
+        <label>Pil yuvası eni<input type="number" id="batL" min="10" max="150" step="0.5" value="37.5" inputmode="decimal"></label>
+        <label>Pil yuvası yüksekliği<input type="number" id="batH" min="4" max="40" step="0.5" value="13" inputmode="decimal"></label>
+        <label>Düğme deliği eni<input type="number" id="swW" min="4" max="30" step="0.1" value="13.5" inputmode="decimal"></label>
+        <label>Düğme deliği yüksekliği<input type="number" id="swH" min="3" max="20" step="0.1" value="8.5" inputmode="decimal"></label>
+      </div>
+      <p class="hint">Pil yuvası ölçüsü kablolu, kapaksız 3 × AAA yuva içindir. Düğme deliği küçük (10 × 15 mm yüzlü) anahtara göre. Aldığın düğmeyi basmadan önce ölç, farklıysa buraya yaz. Kutunun derinliği bunlara göre ayarlanır.</p>
+    </details>
+
+    <details><summary>Önizleme</summary>
+      <div class="nums">
+        <label>Odadaki ışık<select id="amb"><option value="0">Tam karanlık</option><option value="1" selected>Loş</option><option value="2">Az ışıklı</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="showTarget"> Hedef silüeti üstüne çiz</label>
+    </details>
+
+    <div class="card dl">
+      <button type="button" class="main" id="dlZip">Tüm parçaları indir (ZIP)</button>
+      <p id="dlNote">8 STL, %100 ölçekte poster ve kurulum notu.</p>
+      <p id="dlEst" class="hint" style="margin:0"></p>
+    </div>
+  </section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>3B görünüm</h2>
+  <div class="v3bar">
+    <div class="tabs" role="tablist" style="margin:0">
+      <button type="button" role="tab" id="vWall" aria-selected="true">Duvarda</button>
+      <button type="button" role="tab" id="vBuild" aria-selected="false">Montaj</button>
+      <button type="button" role="tab" id="vParts" aria-selected="false">Baskı parçaları</button>
+    </div>
+    <button type="button" id="vReset">Görünümü sıfırla</button>
+  </div>
+  <canvas id="v3d" aria-label="Lambanın döndürülebilir 3B görünümü"></canvas>
+  <label class="check" id="raysRow"><input type="checkbox" id="rays" checked> Işık yollarını göster</label>
+  <div class="stepbar" id="stepbar" hidden>
+    <button type="button" id="sPrev">Geri</button>
+    <p id="sText" aria-live="polite"></p>
+    <button type="button" class="main" id="sNext">İleri</button>
+  </div>
+  <p id="v3info" class="hint" style="margin-top:8px">3B görünüm yükleniyor…</p>
+  <p class="hint">Bir parmakla ya da fareyle döndür, iki parmakla ya da tekerlekle yakınlaştır, iki parmakla kaydır.</p>
+</div></section>
+
+<section class="band" id="gemini" style="background:var(--wall)"><div class="wrap">
+  <h2>Silüeti Gemini ile hazırla</h2>
+  <p class="hint" style="max-width:70ch">Gemini'de karakterin ya da kişinin görselini ekle, bu metni yapıştır ve görsel oluşturmasını iste. Çıkan siyah beyaz silüeti yukarıya yükle. Türkçe sonuç zayıf kalırsa İngilizcesini dene.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tTr" aria-selected="true">Türkçe</button>
+    <button type="button" role="tab" id="tEn" aria-selected="false">English</button>
+  </div>
+<pre id="pTr">Bu görseldeki karakteri (ya da kişiyi) bir gölge lambası için silüete dönüştür. Lamba duvara asılan küçük bir kutu; kutunun kenarları bu silüetin gölgesini kutunun çevresine, duvara düşürecek. Kurallar:
+
+1. Yalnızca iki renk kullan: saf siyah (#000000) silüet ve saf beyaz (#FFFFFF) arka plan. Gri ton, geçiş, gölgelendirme ya da doku olmasın.
+2. Karakter tek parça, içi dolu, siyah bir silüet olsun. Silüetin içine yalnızca birkaç kalın beyaz çizgi koy: saç telleri, gözler, kıyafet kıvrımları gibi. Bu çizgiler duvarda ışık çizgisi olarak görünecek.
+3. Kompozisyon: silüetin tam ortasında, görsel yüksekliğinin yaklaşık beşte biri boyunda dikey bir dikdörtgen alan kutunun arkasında kalacak. Bu alan ve çevresi kesintisiz siyah olsun: karakterin gövdesi ya da göğsü burayı doldursun, yüzü bu alanın üstünde kalsın.
+4. Silüet ortadan dışa doğru açılsın. Kollar, saç, pelerin, kılıç gibi uzantılar kenarlara uzanabilir ama hepsi ana gövdeye bağlı kalsın. Havada duran, kopuk siyah parça olmasın.
+5. Beyaz çizgiler ve boşluklar en az görsel genişliğinin %1'i kalınlığında olsun. Çok ince çizgi ve minik benek olmasın.
+6. Silüet görselin kenarlarına değmesin, çevresinde beyaz boşluk kalsın. Dikey kadraj (3:4) kullan.
+7. Yazı, logo, imza ya da çerçeve ekleme.
+
+Çıktı: keskin kenarlı, yalnızca siyah ve beyazdan oluşan tek bir görsel.</pre>
+<pre id="pEn" hidden>Turn the character (or person) in this image into a silhouette for a shadow lamp. The lamp is a small box hung on a wall; the edges of the box cast this silhouette as a shadow on the wall around the box. Rules:
+
+1. Use only two colors: a pure black (#000000) silhouette on a pure white (#FFFFFF) background. No gray, no gradients, no shading, no texture.
+2. The character must be one solid black silhouette. Inside it, add only a few bold white lines, such as hair strands, eyes and clothing folds. These lines will show up as lines of light on the wall.
+3. Composition: a vertical rectangle at the exact center of the silhouette, about one fifth of the image height, will be hidden behind the box. Keep this area and its surroundings solid black: the character's torso or chest fills it, and the face sits above it.
+4. The silhouette should open outward from the center. Arms, hair, a cape or a sword may reach toward the edges, but everything must stay connected to the main body. No floating, disconnected black pieces.
+5. White lines and gaps must be at least 1% of the image width thick. No hairlines or tiny specks.
+6. Keep the silhouette away from the image edges with white space around it. Use a vertical 3:4 frame.
+7. Do not add text, logos, signatures or borders.
+
+Output: one sharp-edged image made only of black and white.</pre>
+  <div class="btns"><button type="button" class="main" id="copy">Promptu kopyala</button><span class="hint" id="copied" style="align-self:center"></span></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Bas ve kur</h2>
+    <ol class="steps">
+      <li><div><b>Al:</b> 5 mm hasır şapka beyaz LED, kablolu 3 × AAA pil yuvası, küçük aç-kapa düğmesi, <span class="ohm"></span> direnç, ince kablo ve makaron.</div></li>
+      <li><div><b>Bas:</b> 4 yan duvar, taban, direkli kapak, LED başlığı ve ara parça. Hiçbirine destek gerekmez, hepsi dosyadaki duruşuyla basılır. <b>Ara parça şeffaf olmalı</b> (şeffaf PETG ya da reçine), başlık koyu renk. Kapakta tablaya tutunma payı (brim) aç.</div></li>
+      <li><div><b>Uyumu dene:</b> önce tabanı ve tek bir duvarı bas. Duvar elle bastırınca oluğa oturmalı. Çok sıkıysa dilimleyicide yatay genleşmeyi −0,1 mm yap.</div></li>
+      <li><div><b>Pil ve düğme:</b> düğmeyi alt kenardaki deliğe dışarıdan tak. Pil yuvasını dört köşenin arasına koy, altına çift taraflı bant yapıştır.</div></li>
+      <li><div><b>Duvarlar:</b> tırnakları yuvalara gelecek şekilde bastır. Her duvar yalnız kendi yuvasına ve doğru yönde girer. Yarıklar hangisi olduğunu söyler: 1 sağ, 2 sol, 3 üst, 4 alt (duvara bakarken). Gevşek kalana bir damla yapıştırıcı yeter.</div></li>
+      <li><div><b>Poster:</b> PNG'yi kalın kâğıda %100 ölçekte bas (<span id="posterSize"></span>), ortadaki daireyi kes, direkten geçirip kapağa yapıştır.</div></li>
+      <li><div><b>LED:</b> LED'i ara parçanın üst ağzına, kubbesi duvara bakacak şekilde oturt. Bacaklarını geri katlayıp iki yandaki oluklardan indir, birine makaron geçir. Kabloları direğin içinden geçir, ara parçayı direğin ağzına, başlığı LED'in üstüne tak. İkisini birer damla yapıştırıcıyla sabitle.</div></li>
+      <li><div><b>Bağla:</b> artı uç → düğme → direnç → LED'in uzun bacağı; kısa bacak → eksi uç. <b>Direnci atlama,</b> LED yanar. Kapağı kapatmadan önce dene.</div></li>
+      <li><div><b>Kapat ve as:</b> kapağı iç çerçeveye bastır. Duvara iki vida tak (aralığı <span id="screwGap"></span>), kutuyu as, odayı karart. Pil değiştirmek için kapağı direğin dibinden tutup çek.</div></li>
+    </ol>
+  </div>
+  <div class="why">
+    <h2>Nasıl çalışıyor?</h2>
+    <p><b>Gölge:</b> LED kutunun önünde durup duvara bakar, ışığı altındaki şeffaf parçadan geçer. Işık yan duvarların kenarını sıyırarak duvara düşer. Kenarın her noktası duvarda belli bir noktanın gölgesini yapar, site bu izdüşümü tersine çevirip silüeti dört duvarın kenar profiline ve yarıklarına dönüştürür.</p>
+    <p><b>Erişim sınırı:</b> gölge kutudan L/(L−h) kat uzağa düşer: h duvar yüksekliği, L LED'in duvara uzaklığı. Aynı silüet için LED duvara yaklaştıkça duvarlar alçalır. Kutunun hemen çevresi, duvarların tabana giren dolu şeridi yüzünden hep gölgede kalır, bu yüzden silüetin ortası siyah olmalı.</p>
+    <p><b>Köprüler:</b> duvarda havada kalan bir parça olursa site onu en yakın yerden ince bir köprüyle bağlar. Köprü duvarda ince bir ışık kesintisi olarak görünür.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">STL'ler kapalı, tek parça katı modellerdir. Ölçüler milimetredir.</div></footer>
+
+<script src="earcut.js"></script>
+<script src="core.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const sliders = [
+  ['thr', 'Eşik', 0.05, 0.95, 0.01, 0.5, '', 'imgCtl'],
+  ['contrast', 'Kontrast', 0.5, 3, 0.05, 1.2, '×', 'imgCtl'],
+  ['bright', 'Parlaklık', -0.4, 0.4, 0.01, 0, '', 'imgCtl'],
+  ['soft', 'Yumuşatma', 0, 10, 0.5, 2, 'mm', 'imgCtl'],
+  ['ox', 'Sağa / sola', -1, 1, 0.01, 0, '', 'imgCtl'],
+  ['oy', 'Yukarı / aşağı', -1, 1, 0.01, 0, '', 'imgCtl'],
+  ['detail', 'En ince detay', 0, 2, 0.05, 0.8, 'mm', 'boxCtl'],
+  ['minA', 'En küçük parça', 0, 10, 0.1, 2, 'mm²', 'boxCtl'],
+  ['bridgeW', 'Köprü kalınlığı', 0.8, 3, 0.1, 1.2, 'mm', 'boxCtl']
+];
+for (const g of ['imgCtl', 'boxCtl'])
+  $(g).innerHTML = sliders.filter(s => s[7] === g).map(([id, l, mn, mx, st, v]) =>
+    `<label class="row"><span>${l}</span><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output id="${id}_o"></output></label>`).join('')
+    + `<div class="rst">${g === 'imgCtl' ? '<button type="button" id="place">Kutuyu yerleştir</button>' : ''}<button type="button" id="${g}_rst">Her şeyi sıfırla</button></div>`;
+$('place').onclick = () => { if (state) { autoPlace(); schedule(); } };
+/* Her iki düğme de bütün ayarları varsayılana döndürür: kaydırıcılar, sayı kutuları,
+   seçimler ve onay kutuları — hangi panelden basıldığı fark etmez. Yüklenen görsel
+   olduğu yerde kalır. defaultValue / defaultChecked, HTML'de yazılı olan değerdir;
+   koddan sonradan atanan değerler (otomatik eşik, otomatik LED uzaklığı) onu
+   değiştirmediği için varsayılanlar ayrı bir listede tutulmak zorunda değil. */
+function resetAll() {
+  for (const e of document.querySelectorAll('input:not([type=file]),select')) {
+    if (!e.id) continue;
+    if (e.tagName === 'SELECT') for (const o of e.options) o.selected = o.defaultSelected;
+    else if (e.type === 'checkbox' || e.type === 'radio') e.checked = e.defaultChecked;
+    else e.value = e.defaultValue;
+  }
+  schedule();
+}
+for (const g of ['imgCtl', 'boxCtl']) $(g + '_rst').onclick = resetAll;
+
+const num = id => parseFloat($(id).value) || 0;
+const fmt = (v, d = 1) => v.toLocaleString('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+function outputs() {
+  for (const [id, , , , st, , u] of sliders) $(id + '_o').textContent = fmt(num(id), st < 0.1 ? 2 : 1) + (u ? ' ' + u : '');
+  $('thr').disabled = $('thrAuto').checked;
+}
+
+/* ---------- örnek görseller (özgün çizim) ---------- */
+function catPath(x) {
+  x.beginPath(); x.ellipse(450, 700, 260, 330, 0, 0, 7); x.fill();
+  x.beginPath(); x.arc(450, 330, 170, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(300, 260); x.lineTo(320, 90); x.lineTo(420, 200); x.fill();
+  x.beginPath(); x.moveTo(600, 260); x.lineTo(580, 90); x.lineTo(480, 200); x.fill();
+  x.lineWidth = 60; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(660, 950); x.quadraticCurveTo(860, 900, 840, 640); x.quadraticCurveTo(830, 560, 770, 520); x.stroke();
+}
+function sampleSil() {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1200;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 1200);
+  x.fillStyle = '#000'; x.strokeStyle = '#000'; catPath(x);
+  x.fillStyle = '#fff'; x.strokeStyle = '#fff';
+  x.beginPath(); x.ellipse(385, 315, 26, 15, 0, 0, 7); x.fill();
+  x.beginPath(); x.ellipse(515, 315, 26, 15, 0, 0, 7); x.fill();
+  x.lineWidth = 9; x.lineCap = 'round';
+  for (const y of [385, 410]) { x.beginPath(); x.moveTo(440, y); x.lineTo(250, y - 35); x.stroke(); x.beginPath(); x.moveTo(460, y); x.lineTo(650, y - 35); x.stroke(); }
+  x.lineWidth = 16;
+  x.beginPath(); x.moveTo(300, 790); x.quadraticCurveTo(290, 900, 330, 990); x.stroke();
+  x.beginPath(); x.moveTo(600, 790); x.quadraticCurveTo(610, 900, 570, 990); x.stroke();
+  return c;
+}
+function samplePoster() {
+  const c = document.createElement('canvas'); c.width = 600; c.height = 800;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#b3202a'); g.addColorStop(1, '#3a0d16');
+  x.fillStyle = g; x.fillRect(0, 0, 600, 800);
+  x.fillStyle = '#f6ecd8'; x.beginPath(); x.arc(300, 300, 190, 0, 7); x.fill();
+  x.save(); x.translate(80, 230); x.scale(0.5, 0.5); x.fillStyle = '#111'; x.strokeStyle = '#111'; catPath(x); x.restore();
+  x.fillStyle = '#111'; x.fillRect(0, 700, 600, 100);
+  return c;
+}
+
+let src = sampleSil(), srcName = 'Örnek: oturan kedi silüeti';
+let poster = null;
+let state = null;
+
+const TINT = { n: [255, 248, 236], w: [255, 214, 160], y: [240, 230, 90], r: [255, 60, 50] };
+
+/* ---------- hedef silüet ---------- */
+function params() {
+  const res = parseFloat($('res').value);
+  const lim = (id, a, b) => Math.min(b, Math.max(a, num(id)));
+  const p = { W: Math.max(50, num('W')), H: Math.max(50, num('H')), t: Math.max(1.2, num('t')), hr: 5, rt: 1.8, fw: 2, fh: 3, Zmax: Math.max(20, num('Zmax')), res,
+    led: Math.max(0.5, num('led')), rim: $('flat').checked ? 2 : 0, power: $('power').value,
+    batW: lim('batW', 10, 150), batL: lim('batL', 10, 150), batH: lim('batH', 4, 40), swW: lim('swW', 4, 30), swH: lim('swH', 3, 20) };
+  p.tb = GL.baseHeight(p); p.L = Math.max(p.tb + 30, num('L'));   // tb: duvarların oturduğu oluğun duvardan yüksekliği
+  return p;
+}
+function process() {
+  const p = params();
+  const TH = Math.max(100, num('sil') * 10), TW = TH * src.width / src.height;
+  const gres = 1.5, gw = Math.max(8, Math.round(TW / gres)), gh = Math.max(8, Math.round(TH / gres));
+  const c = document.createElement('canvas'); c.width = gw; c.height = gh;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(src, 0, 0, gw, gh);
+  const d = x.getImageData(0, 0, gw, gh).data;
+  let G = new Float32Array(gw * gh);
+  for (let i = 0; i < G.length; i++) {
+    const a = d[4 * i + 3] / 255;
+    const v = ((0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]) / 255) * a + (1 - a);
+    G[i] = Math.min(1, Math.max(0, (v - 0.5) * num('contrast') + 0.5 + num('bright')));
+  }
+  G = GL.boxBlur(G, gw, gh, Math.round(num('soft') / gres / 2));
+  const thr = $('thrAuto').checked ? GL.otsu(G) : num('thr');
+  if ($('thrAuto').checked) $('thr').value = thr.toFixed(2);
+  const inv = $('invert').checked;
+  const cx = num('ox') * TW / 2, cy = num('oy') * TH / 2; // silüet merkezinin kutuya göre kayması
+  const dark = (X, Y) => {
+    const u = (X - cx + TW / 2) / gres - 0.5, v = (TH / 2 - (Y - cy)) / gres - 0.5;
+    if (u < 0 || v < 0 || u > gw - 1 || v > gh - 1) return false;
+    const i0 = Math.floor(u), j0 = Math.floor(v), i1 = Math.min(gw - 1, i0 + 1), j1 = Math.min(gh - 1, j0 + 1), fu = u - i0, fv = v - j0;
+    const g = (G[j0 * gw + i0] * (1 - fu) + G[j0 * gw + i1] * fu) * (1 - fv) + (G[j1 * gw + i0] * (1 - fu) + G[j1 * gw + i1] * fu) * fv;
+    return (g < thr) !== inv;
+  };
+  const o = {
+    detail: Math.round(num('detail') / 2 / p.res), minArea: Math.max(1, Math.round(num('minA') / p.res / p.res)),
+    bridge: Math.max(0, Math.round((num('bridgeW') / p.res - 1) / 2)), islands: $('islands').value
+  };
+  // LED uzaklığı: silüetin en uzak noktasına, seçilen en fazla duvar yüksekliğiyle yetişecek kadar
+  const B = GL.boxInfo(p), ks = [];
+  for (let j = 0; j < gh; j += 2) for (let i = 0; i < gw; i += 2) {
+    const X = cx - TW / 2 + (i + 0.5) * gres, Y = cy + TH / 2 - (j + 0.5) * gres;
+    if ((Math.abs(X) <= B.Ap && Math.abs(Y) <= B.Bp) || !dark(X, Y)) continue;
+    ks.push(Math.abs(X) / B.ap >= Math.abs(Y) / B.bp ? B.ap / Math.abs(X) : B.bp / Math.abs(Y));
+  }
+  ks.sort((a, b) => a - b);
+  // silüetin tepesi kesilip düzleşmesin: yalnızca birkaç başıboş hücre yok sayılır
+  const kq = ks.length ? ks[Math.min(ks.length - 1, Math.floor(ks.length * 0.0002))] : 0.5;
+  const zTop = p.Zmax - p.rim + p.tb, minL = p.Zmax + p.tb + 10;   // düz kenar şeridi silüetin dışında kalır
+  if ($('Lauto').checked) {
+    p.L = Math.floor(Math.min(400, Math.max(minL, zTop / Math.max(0.02, 1 - kq))));
+    $('L').value = p.L;
+  } else p.Zmax = Math.max(20, Math.min(p.Zmax, p.L - p.tb - 10));
+  $('L').disabled = $('Lauto').checked;
+  const inPic = (X, Y) => Math.abs(X - cx) < TW / 2 - gres && Math.abs(Y - cy) < TH / 2 - gres;
+  const walls = GL.computeWalls(p, p.rim ? (X, Y) => !inPic(X, Y) || dark(X, Y) : dark, o);
+  let hmax = 0;
+  for (const w of Object.values(walls)) { let r = 0; while (r < w.h && !w.mask.subarray(r * w.w, (r + 1) * w.w).some(v => v)) r++; hmax = Math.max(hmax, (w.h - r) * p.res); }
+  // erişim dışında kalan hedef
+  let tot = 0, out = 0, rmax = 0;
+  for (let j = 0; j < gh; j += 2) for (let i = 0; i < gw; i += 2) {
+    const X = cx - TW / 2 + (i + 0.5) * gres, Y = cy + TH / 2 - (j + 0.5) * gres;
+    if (!dark(X, Y) || (Math.abs(X) <= B.Ap && Math.abs(Y) <= B.Bp)) continue;
+    tot++;
+    const k = Math.abs(X) / B.ap >= Math.abs(Y) / B.bp ? B.ap / Math.abs(X) : B.bp / Math.abs(Y);
+    if (p.L * (1 - k) - p.tb > p.Zmax - p.rim) out++; else rmax = Math.max(rmax, Math.hypot(X, Y));
+  }
+  state = { p, walls, G, gw, gh, gres, thr, inv, TW, TH, cx, cy, dark, outRatio: tot ? out / tot : 0, rmax, hmax };
+  if (placeNext) { placeNext = false; if (autoPlace()) { process(); return; } }
+  outputs();
+  drawThumb(); drawPosterThumb(); drawWall(); facts(); schedule3d();
+}
+
+/* Kutu, silüetin hangi noktasına denk gelecek?
+   Kutunun hemen çevresinde, yan duvarların iç çerçeveye yapışan dolu taban şeridi yüzünden
+   HER ZAMAN gölgede kalan bir şerit var. Silüet orada koyu değilse o şerit resmi keser —
+   ekrandaki portrede kutu yüzün ortasına düştüğü için olan tam olarak buydu.
+   Burada kaydırma (ox, oy) iki ölçüte göre aranır:
+     1. o şeridin hedefte ne kadarının açık kaldığı (az olmalı, ağırlığı yüksek),
+     2. silüetin yan duvarların yetişemediği yerde kalan payı (az olmalı).
+   Önce kaba, sonra en iyi noktanın çevresinde ince tarama. */
+let placeNext = false;
+function autoPlace() {
+  if (!state) return false;
+  const { G, gw, gh, gres, thr, inv, TW, TH, p } = state, B = GL.boxInfo(p);
+  const at = (X, Y, cx, cy) => {
+    const u = (X - cx + TW / 2) / gres - 0.5, v = (TH / 2 - (Y - cy)) / gres - 0.5;
+    if (u < 0 || v < 0 || u > gw - 1 || v > gh - 1) return false;   // kadraj dışı = beyaz
+    const i0 = Math.floor(u), j0 = Math.floor(v), i1 = Math.min(gw - 1, i0 + 1), j1 = Math.min(gh - 1, j0 + 1), fu = u - i0, fv = v - j0;
+    const g = (G[j0 * gw + i0] * (1 - fu) + G[j0 * gw + i1] * fu) * (1 - fv) + (G[j1 * gw + i0] * (1 - fu) + G[j1 * gw + i1] * fu) * fv;
+    return (g < thr) !== inv;
+  };
+  /* Puan hep "kutu tam ortada" geometrisine göre hesaplanır. LED uzaklığı otomatik
+     ayarlanıyorsa o uzaklık kutunun yerine göre değişir; o anki uzaklığı kullansaydık
+     her tıklama bir öncekinin sonucuna bakar, aynı resim için başlangıca göre farklı
+     cevap verirdi. Ortadaki uzaklığı bir kez hesaplayıp sabit tutuyoruz. */
+  const kAt = (X, Y) => Math.abs(X) / B.ap >= Math.abs(Y) / B.bp ? B.ap / Math.abs(X) : B.bp / Math.abs(Y);
+  const zTop = p.Zmax - p.rim + p.tb;
+  let L0 = p.L;
+  if ($('Lauto').checked) {
+    const ks = [];
+    for (let j = 0; j < gh; j += 2) for (let i = 0; i < gw; i += 2) {
+      const X = -TW / 2 + (i + 0.5) * gres, Y = TH / 2 - (j + 0.5) * gres;
+      if ((Math.abs(X) <= B.Ap && Math.abs(Y) <= B.Bp) || !at(X, Y, 0, 0)) continue;
+      ks.push(kAt(X, Y));
+    }
+    ks.sort((a, b) => a - b);
+    const kq = ks.length ? ks[Math.min(ks.length - 1, Math.floor(ks.length * 0.0002))] : 0.5;
+    L0 = Math.floor(Math.min(400, Math.max(p.Zmax + p.tb + 10, zTop / Math.max(0.02, 1 - kq))));
+  }
+  const kG = Math.max(0.02, 1 - (p.tb + p.hr + 1) / L0);
+  const kR = Math.max(0.02, 1 - (p.tb + p.fh) / L0);
+  const Agd = Math.max(B.ap / kG, B.Ap / kR), Bgd = Math.max(B.bp / kG, B.Bp / kR);          // her zaman gölgeli şeridin dış sınırı
+  const score = (ox, oy) => {
+    const cx = ox * TW / 2, cy = oy * TH / 2;
+    let lit = 0, ring = 0;
+    for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) {
+      const X = i / 8 * Agd, Y = j / 8 * Bgd;
+      if (Math.abs(X) <= B.Ap && Math.abs(Y) <= B.Bp) continue;    // kutunun kendi yeri
+      ring++; if (!at(X, Y, cx, cy)) lit++;
+    }
+    let tot = 0, out = 0;
+    for (let j = 0; j < gh; j += 4) for (let i = 0; i < gw; i += 4) {
+      if (((G[j * gw + i] < thr) !== inv) === false) continue;
+      const X = cx - TW / 2 + (i + 0.5) * gres, Y = cy + TH / 2 - (j + 0.5) * gres;
+      if (Math.abs(X) <= B.Ap && Math.abs(Y) <= B.Bp) continue;
+      tot++;
+      if (L0 * (1 - kAt(X, Y)) - p.tb > p.Zmax - p.rim) out++;
+    }
+    return { lit: ring ? lit / ring : 1, out: tot ? out / tot : 1 };
+  };
+  /* Kutuyu kaydırmak halkayı koyulaştırabilir ama silüeti yan duvarların erişiminden
+     taşırabilir — ki o çok daha kötüsü. Bu yüzden erişim dışı oran sert bir sınır:
+     ortadaki değerinden 0,02'den fazla artan hiçbir aday kabul edilmiyor. Sınır
+     içinde kalanlar arasında aydınlık halka oranı en düşük olan seçiliyor. */
+  const cap = score(0, 0).out + 0.02;
+  const val = s => s.out * 8 + s.lit;
+  let bs = val(score(0, 0)), bx = 0, by = 0;
+  const tryAt = (ox, oy) => {
+    const s = score(ox, oy); if (s.out > cap) return;
+    const v = val(s); if (v < bs - 1e-9) { bs = v; bx = ox; by = oy; }
+  };
+  for (let oy = -0.7; oy <= 0.701; oy += 0.1) for (let ox = -0.7; ox <= 0.701; ox += 0.1) tryAt(ox, oy);
+  const cx0 = bx, cy0 = by;
+  for (let oy = cy0 - 0.09; oy <= cy0 + 0.0901; oy += 0.03) for (let ox = cx0 - 0.09; ox <= cx0 + 0.0901; ox += 0.03) {
+    if (Math.abs(ox) > 1 || Math.abs(oy) > 1) continue;
+    tryAt(ox, oy);
+  }
+  const px = (+$('ox').value).toFixed(2), py = (+$('oy').value).toFixed(2);
+  $('ox').value = bx.toFixed(2); $('oy').value = by.toFixed(2);
+  return $('ox').value !== px || $('oy').value !== py;
+}
+
+function drawThumb() {
+  const { G, gw, gh, thr, inv, TW, TH, cx, cy, p } = state, cv = $('thumb');
+  const w = 110, h = Math.round(110 * gh / gw);
+  cv.width = w * 2; cv.height = h * 2; cv.style.height = 'auto';
+  const x = cv.getContext('2d'), im = x.createImageData(gw, gh);
+  for (let i = 0; i < gw * gh; i++) { const v = (G[i] < thr) !== inv ? 0 : 255; im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = v; im.data[4 * i + 3] = 255; }
+  const off = document.createElement('canvas'); off.width = gw; off.height = gh; off.getContext('2d').putImageData(im, 0, 0);
+  x.drawImage(off, 0, 0, cv.width, cv.height);
+  const B = GL.boxInfo(p), s = cv.width / TW;
+  x.strokeStyle = '#ff4d3d'; x.lineWidth = 2;
+  x.strokeRect(cv.width / 2 - (cx + B.Ap) * s, cv.height / 2 + (cy - B.Bp) * s, 2 * B.Ap * s, 2 * B.Bp * s);
+}
+
+const posterDim = p => [p.W - 2 * p.rt - 1, p.H - 2 * p.rt - 1];
+function posterCanvas(scale) {
+  const [pw, ph] = posterDim(state.p);
+  const c = document.createElement('canvas'); c.width = Math.round(pw * scale); c.height = Math.round(ph * scale);
+  const x = c.getContext('2d'), img = poster || src;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  const k = Math.max(c.width / img.width, c.height / img.height);
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k);
+  return c;
+}
+// baskı için: direğin dibinin geçeceği daire kesim çizgisiyle işaretli
+function posterPrint() {
+  const k = 300 / 25.4, c = posterCanvas(k), x = c.getContext('2d'), r = (GL.LED.collar + 0.5) * k;
+  x.beginPath(); x.arc(c.width / 2, c.height / 2, r, 0, 7); x.fillStyle = '#fff'; x.fill();
+  x.setLineDash([12, 8]); x.lineWidth = 3; x.strokeStyle = '#000'; x.stroke();
+  return c;
+}
+const OHM = { pil: '82 Ω', usb: '100 Ω' };   // yaklaşık 17-19 mA (LED 3,1 V)
+function drawPosterThumb() {
+  const pc = posterCanvas(2), cv = $('pthumb');
+  cv.width = 220; cv.height = Math.round(220 * pc.height / pc.width);
+  cv.getContext('2d').drawImage(pc, 0, 0, cv.width, cv.height);
+  const p = state.p;
+  $('posterSize').textContent = `${posterDim(p).map(v => fmt(v)).join(' × ')} mm`;
+  document.querySelectorAll('.ohm').forEach(e => { e.textContent = OHM[p.power]; });
+  $('screwGap').textContent = `${fmt(p.W / 2)} mm`;
+}
+
+/* ---------- duvar önizlemesi ---------- */
+/* Duvara düşen ışık (0..1), üretilen duvar parçalarının gerçek kenarlarından hesaplanır.
+   vx, vy: ortası (mm); hem üstteki önizleme hem 3B'deki duvar bunu kullanır. */
+function wallLight(vx, vy, mmPerCell, gw, gh) {
+  const { p, walls } = state, B = GL.boxInfo(p);
+  const lit = new Float32Array(gw * gh), fac = new Float32Array(gw * gh), out = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const X = vx + (i + 0.5 - gw / 2) * mmPerCell, Y = vy + (gh / 2 - j - 0.5) * mmPerCell, k = j * gw + i;
+    lit[k] = GL.shadowAt(X, Y, walls, p) ? 0 : 1;
+    fac[k] = Math.max(0, Math.max(Math.abs(X) / B.ap, Math.abs(Y) / B.bp) - 1) * p.led / mmPerCell;
+  }
+  const levels = [0, 3, 8, 18, 40], blurred = levels.map(dm => dm ? GL.boxBlur(lit, gw, gh, Math.max(1, Math.round(0.3 * dm))) : lit);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const k = j * gw + i, f = fac[k];
+    let li = 0; while (li < levels.length - 2 && levels[li + 1] < f) li++;
+    const a = Math.min(1, Math.max(0, (f - levels[li]) / (levels[li + 1] - levels[li])));
+    const X = vx + (i + 0.5 - gw / 2) * mmPerCell, Y = vy + (gh / 2 - j - 0.5) * mmPerCell;
+    const c2 = p.L * p.L / (p.L * p.L + X * X + Y * Y);
+    out[k] = (blurred[li][k] * (1 - a) + blurred[li + 1][k] * a) * Math.pow(c2 * c2, 0.35); // gözün uyumu: düşüş yumuşatılmış
+  }
+  return out;
+}
+function drawWall() {
+  const { p, walls, TW, TH, cx, cy } = state, cv = $('wall');
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const CW = Math.max(300, Math.round(r.width * dpr)), CH = r.height > 10 ? Math.round(r.height * dpr) : Math.round(CW * 5 / 4);
+  if (cv.width !== CW || cv.height !== CH) { cv.width = CW; cv.height = CH; }
+  const B = GL.boxInfo(p);
+  // görünüm: silüet ile kutuyu birlikte kapsayan alan, ortası onların ortası
+  const ax0 = Math.min(cx - TW / 2, -3 * B.Ap), ax1 = Math.max(cx + TW / 2, 3 * B.Ap), ay0 = Math.min(cy - TH / 2, -3 * B.Bp), ay1 = Math.max(cy + TH / 2, 3 * B.Bp);
+  const vx = (ax0 + ax1) / 2, vy = (ay0 + ay1) / 2, VW = (ax1 - ax0) * 1.1, VH = (ay1 - ay0) * 1.1;
+  const sc = Math.min(CW / VW, CH / VH); // px / mm
+  const gw = drawQ, mmPerCell = CW / sc / gw, gh = Math.round(CH / sc / mmPerCell);
+  const v = wallLight(vx, vy, mmPerCell, gw, gh), tc = TINT[$('tint').value];
+  const off = document.createElement('canvas'); off.width = gw; off.height = gh;
+  const ox = off.getContext('2d'), im = ox.createImageData(gw, gh), q = im.data;
+  for (let k = 0; k < gw * gh; k++) { q[4 * k] = tc[0] * v[k]; q[4 * k + 1] = tc[1] * v[k]; q[4 * k + 2] = tc[2] * v[k]; q[4 * k + 3] = 255; }
+  ox.putImageData(im, 0, 0);
+  const x = cv.getContext('2d');
+  const amb = +$('amb').value, base = 8 + amb * 10;
+  x.fillStyle = `rgb(${base},${base},${base + 2})`; x.fillRect(0, 0, CW, CH);
+  x.globalCompositeOperation = 'lighter';
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(off, 0, 0, CW, CH);
+  x.globalCompositeOperation = 'source-over';
+  if ($('showTarget').checked) {
+    const { G, gw: tw, gh: th, thr, inv } = state;
+    const t = document.createElement('canvas'); t.width = tw; t.height = th;
+    const tx = t.getContext('2d'), ti = tx.createImageData(tw, th);
+    for (let i = 0; i < tw * th; i++) { const dk = (G[i] < thr) !== inv; ti.data[4 * i] = 255; ti.data[4 * i + 1] = 77; ti.data[4 * i + 2] = 61; ti.data[4 * i + 3] = dk ? 70 : 0; }
+    tx.putImageData(ti, 0, 0);
+    x.drawImage(t, CW / 2 + (cx - TW / 2 - vx) * sc, CH / 2 - (cy + TH / 2 - vy) * sc, TW * sc, TH * sc);
+  }
+  // kutu: aydınlık iç, poster, kenarlar
+  const bcx = CW / 2 - vx * sc, bcy = CH / 2 + vy * sc;
+  const bw = 2 * B.Ap * sc, bh = 2 * B.Bp * sc, bx = bcx - bw / 2, by = bcy - bh / 2;
+  const glow = `rgb(${tc[0] * 0.9},${tc[1] * 0.9},${tc[2] * 0.9})`;
+  x.fillStyle = glow; x.fillRect(bx, by, bw, bh);
+  const [pw, ph] = posterDim(p).map(v => v * sc);
+  x.drawImage(posterCanvas(Math.max(1, sc)), bcx - pw / 2, bcy - ph / 2, pw, ph);
+  x.fillStyle = `rgba(${tc[0]},${tc[1]},${tc[2]},.18)`; x.fillRect(bcx - pw / 2, bcy - ph / 2, pw, ph);
+  x.strokeStyle = '#f4f1e8'; x.lineWidth = Math.max(1.5, p.t * sc); x.strokeRect(bx + x.lineWidth / 2, by + x.lineWidth / 2, bw - x.lineWidth, bh - x.lineWidth);
+  // LED başlığı (arkası odaya bakar)
+  x.fillStyle = '#16171b'; x.beginPath(); x.arc(bcx, bcy, GL.LED.capR * sc, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = Math.max(1, dpr); x.stroke();
+  // ölçek
+  const step = [100, 200, 250, 500, 1000].find(v => v * sc > CW * 0.15) || 1000;
+  const Lp = step * sc, y0 = CH - 22 * dpr, x0 = 18 * dpr;
+  x.strokeStyle = 'rgba(236,234,228,.75)'; x.lineWidth = 2 * dpr;
+  x.beginPath(); x.moveTo(x0, y0); x.lineTo(x0 + Lp, y0); x.moveTo(x0, y0 - 6 * dpr); x.lineTo(x0, y0 + 6 * dpr); x.moveTo(x0 + Lp, y0 - 6 * dpr); x.lineTo(x0 + Lp, y0 + 6 * dpr); x.stroke();
+  x.fillStyle = 'rgba(236,234,228,.85)'; x.font = `${13 * dpr}px Inter, sans-serif`;
+  x.fillText(step >= 1000 ? fmt(step / 1000) + ' m' : fmt(step / 10) + ' cm', x0, y0 - 10 * dpr);
+}
+
+function facts() {
+  const { p, TW, TH, outRatio, rmax } = state, B = GL.boxInfo(p);
+  const setF = (k, v) => document.querySelectorAll(`[data-f="${k}"]`).forEach(e => { e.textContent = v; });
+  setF('sil', `${fmt(TW / 10, 0)} × ${fmt(TH / 10, 0)} cm`);
+  setF('box', `${fmt(2 * B.Ap, 0)} × ${fmt(2 * B.Bp, 0)} × ${fmt(p.tb + state.hmax, 0)} mm`);
+  setF('rod', `${fmt(p.L, 0)} mm`);
+  setF('ang', fmt(2 * Math.atan(Math.max(rmax, 1) / p.L) * 180 / Math.PI, 0) + '°');
+  const warn = [];
+  if (num('Zmax') > p.Zmax + 0.5) warn.push(`Yan duvarlar LED'e çok yaklaşıyordu, en fazla ${fmt(p.Zmax, 0)} mm'ye düşürdüm. LED'i duvardan uzaklaştır ya da duvarları alçalt.`);
+  if (outRatio > 0.03) warn.push(`Silüetin %${fmt(outRatio * 100, 0)} kadarı yan duvarların yetiştiği yerin dışında kalıyor. Yan duvarları yükselt, LED'i duvara yaklaştır ya da silüeti küçült.`);
+  if (2 * Math.atan(rmax / p.L) * 180 / Math.PI > 150) warn.push('Işık duvara çok yatık geliyor, silüetin uçları sönük kalabilir. En yüksek duvarı artır ya da silüeti küçült.');
+  if (p.power === 'pil' && !GL.batteryPlace(p)) warn.push('Pil yuvası bu kutuya sığmıyor, köşeleri eklemedim. Kutuyu büyüt ya da 5 V kablo seç.');
+  document.querySelectorAll('[data-f="warn"]').forEach(e => { e.textContent = warn.join(' '); });
+  // plastik tahmini: duvarlar maskeden sayılır, kalanı ağdan ölçülür
+  let vol = [GL.baseMesh(p), GL.lidMesh(p), GL.spacerMesh(), GL.capMesh()].reduce((v, m) => v + GL.volume(m.tris), 0);
+  for (const w of Object.values(state.walls)) { let c = 0; for (let i = 0; i < w.mask.length; i++) if (w.mask[i]) c++; vol += c * p.res * p.res * p.t; }
+  $('dlEst').textContent = `Plastik: yaklaşık ${fmt(vol / 1000, 0)} cm³, dolu basılırsa ${fmt(vol / 1000 * 1.24, 0)} g PLA.`;
+  const br = Object.values(state.walls).reduce((s, w) => s + w.bridges, 0);
+  $('info').textContent = `${srcName}. ${$('islands').value === 'bridge' ? br + ' köprü eklendi' : 'kopuk parçalar silindi'}.`;
+}
+
+/* ---------- parçalar ---------- */
+const MARK = { right: 1, left: 2, top: 3, bottom: 4 };
+function wallTris(name) {
+  const { p, walls } = state, w = walls[name];
+  return GL.wallPart(w.mask, w.w, w.h, name, MARK[name], p).tris;
+}
+// düz basılan duvar parçasını kurulu yerine taşı
+function placeWall(name, tris) {
+  const p = state.p, B = GL.boxInfo(p), o = new Float32Array(tris.length);
+  for (let i = 0; i < tris.length; i += 3) {
+    const u = tris[i], v = tris[i + 1], w = tris[i + 2];
+    let X, Y;
+    if (name === 'right') { X = p.W / 2 + w; Y = -B.Bo + u; }
+    else if (name === 'left') { X = -(p.W / 2 + w); Y = B.Bo - u; }
+    else if (name === 'top') { X = p.W / 2 - u; Y = p.H / 2 + w; }
+    else { X = -p.W / 2 + u; Y = -(p.H / 2 + w); }
+    o[i] = X; o[i + 1] = Y; o[i + 2] = p.tb + v;
+  }
+  return o;
+}
+const NAMES = { right: 'sag', left: 'sol', top: 'ust', bottom: 'alt' };
+
+// ters çevir: ara parça LED yuvası tablada basılır, başlık kapalı yüzü tablada basılıp ters takılır
+function flipZ(t, h) { const o = new Float32Array(t.length); for (let i = 0; i < t.length; i += 3) { o[i] = -t[i]; o[i + 1] = t[i + 1]; o[i + 2] = h - t[i + 2]; } return o; }
+
+/* ---------- indirme ---------- */
+let dlNs;
+const dlReady = (window.claude && window.claude.use) ? Promise.race([window.claude.use('downloads').catch(() => null), new Promise(r => setTimeout(() => r(null), 4000))]) : Promise.resolve(null);
+dlReady.then(v => { dlNs = v; });
+function note(t) { $('dlNote').textContent = t; }
+async function save(name, data) {
+  const blob = new Blob([data], { type: 'application/zip' });
+  const kb = Math.round(blob.size / 1024);
+  if (dlNs === undefined) dlNs = await dlReady;
+  if (dlNs) {
+    try { await dlNs.save({ filename: name, data: blob }); note(`${name} kaydedildi (${kb} KB).`); }
+    catch (e) { note(e && e.code === 'declined' ? 'İndirme iptal edildi.' : 'Dosya bu görünümde kaydedilemedi. Sayfayı tarayıcıda açıp tekrar dene.'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  note(`${name} hazır (${kb} KB). İndirme başlamadıysa sayfayı kendi tarayıcında aç.`);
+}
+function pngBytes(c) { return new Promise(ok => c.toBlob(b => b.arrayBuffer().then(a => ok(new Uint8Array(a))), 'image/png')); }
+$('dlZip').onclick = async () => {
+  if (!state) return;
+  note('Parçalar hazırlanıyor…');
+  const p = state.p, B = GL.boxInfo(p), enc = s => new TextEncoder().encode(s);
+  const files = [];
+  for (const n of ['right', 'left', 'top', 'bottom']) files.push({ name: `yan-duvar-${NAMES[n]}.stl`, data: new Uint8Array(GL.stl(wallTris(n), 'yan ' + NAMES[n])) });
+  for (const [n, m] of [['taban', GL.baseMesh(p).tris], ['kapak-ve-direk', GL.lidMesh(p).tris], ['ara-parca-SEFFAF', flipZ(GL.spacerMesh().tris, 20)], ['led-basligi', GL.capMesh().tris]])
+    files.push({ name: n + '.stl', data: new Uint8Array(GL.stl(m, n)) });
+  const [pw, ph] = posterDim(p);
+  files.push({ name: `poster-${fmt(pw, 0)}x${fmt(ph, 0)}mm.png`, data: GL.pngDpi(await pngBytes(posterPrint()), 300) });
+  files.push({ name: 'OKUBENI.txt', data: enc([
+    'GÖLGE LAMBASI - parçalar ve kurulum', '',
+    `Kutu dış ölçüsü: ${fmt(2 * B.Ap, 1)} x ${fmt(2 * B.Bp, 1)} mm, derinlik en çok ${fmt(p.tb + state.hmax, 0)} mm.`,
+    `LED duvardan ${fmt(p.L, 0)} mm uzakta. Duvardaki silüet yaklaşık ${fmt(state.TW / 10, 0)} x ${fmt(state.TH / 10, 0)} cm.`, '',
+    `GEREKENLER: 5 mm hasır şapka beyaz LED, ${p.power === 'pil' ? 'kablolu 3 x AAA pil yuvası' : '5 V kablo'}, küçük aç-kapa düğmesi, ${OHM[p.power]} direnç, ince kablo, makaron.`, '',
+    '1. Bas: 8 STL, dosyadaki duruşuyla, desteksiz. ara-parca-SEFFAF şeffaf PETG ya da reçine olmalı.',
+    '   led-basligi koyu renk, kalanı beyaz PLA. kapak-ve-direk için brim aç.',
+    '   Önce taban ile tek bir duvarı basıp uyumu dene. Çok sıkıysa dilimleyicide yatay genleşme -0,1 mm.',
+    `2. Düğmeyi alt kenardaki deliğe tak (${fmt(p.swW)} x ${fmt(p.swH)} mm).` + (p.power === 'pil' ? ' Pil yuvasını dört köşenin arasına bantla.' : ' Kabloyu yanındaki delikten geçir.'),
+    '3. Yan duvarları tırnaklarından tabandaki yuvalara bastır. Her duvar yalnız kendi yuvasına girer.',
+    '   Taban şeridindeki yarıklar: 1 sağ, 2 sol, 3 üst, 4 alt (duvara bakarken).',
+    `4. Posteri kalın kâğıda %100 ölçekte bas (${fmt(pw)} x ${fmt(ph)} mm), ortadaki daireyi kes, direkten geçirip kapağa yapıştır.`,
+    '5. LED kubbesi duvara bakacak şekilde ara parçanın üst ağzına oturur. Bacakları geri katla, iki yandaki',
+    '   oluklardan indir, birine makaron geçir. Kablolar direğin içinden iner. Ara parça direğe, başlık LED\'in üstüne.',
+    `6. Bağlantı: artı uç > düğme > ${OHM[p.power]} direnç > LED uzun bacak; LED kısa bacak > eksi uç. Direnci atlama.`,
+    '7. Işığı dene, kapağı iç çerçeveye bastır. Pil değiştirmek için kapağı direğin dibinden tutup çek.',
+    `8. Duvara ${fmt(p.W / 2)} mm arayla iki vida tak, kutuyu arkadaki anahtar deliklerinden as.`
+  ].join('\r\n')) });
+  const z = GL.zip(files);
+  save(`golge-lambasi-${fmt(2 * B.Ap, 0)}x${fmt(2 * B.Bp, 0)}.zip`, z);
+};
+
+/* ---------- 3B görünüm ---------- */
+let v3 = null, v3mode = 'wall', v3timer = 0, v3fit = true, v3step = 0, v3anim = 0;
+function loadScript(u) { return new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.body.appendChild(e); }); }
+function init3d() {
+  const T = window.THREE, cv = $('v3d');
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true });
+  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const scene = new T.Scene(); scene.background = new T.Color(0x0c0d11);
+  const cam = new T.PerspectiveCamera(35, 1.6, 0.5, 8000);
+  const ctl = new T.OrbitControls(cam, cv); ctl.screenSpacePanning = true;
+  const hemi = new T.HemisphereLight(0xffffff, 0x30333c, 0.75); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 0.8); sun.position.set(-1, 1.5, 2); scene.add(sun);
+  const back = new T.DirectionalLight(0xffffff, 0.3); back.position.set(1, -0.5, 1); scene.add(back);
+  const lamp = new T.PointLight(0xffffff, 0); scene.add(lamp);
+  const group = new T.Group(); scene.add(group);
+  const render = () => r.render(scene, cam);
+  ctl.addEventListener('change', render);
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); };
+  const ro3 = new ResizeObserver(size); ro3.observe(cv);
+  v3 = { T, r, scene, cam, ctl, group, render, hemi, sun, back, lamp };
+  size();
+}
+function geo(tris) { const g = new v3.T.BufferGeometry(); g.setAttribute('position', new v3.T.BufferAttribute(tris, 3)); g.computeVertexNormals(); return g; }
+function bbox(t) { const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = 0; i < t.length; i += 3) for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], t[i + k]); b[3 + k] = Math.max(b[3 + k], t[i + k]); } return b; }
+const STEPS = [
+  ['Parçalar', 'Sekiz baskı parçası, poster, LED, pil yuvası ve düğme.'],
+  ['Taban', 'Vida delikleri yukarıda, düğme deliği aşağıda kalsın.'],
+  ['Pil ve düğme', 'Düğmeyi alttaki deliğe dışarıdan tak, pil yuvasını köşelerin arasına bantla.'],
+  ['Sağ ve sol duvar', '1 yarıklı duvar sağa, 2 yarıklı sola. Tırnakları yuvalara bastır.'],
+  ['Üst ve alt duvar', '3 yarıklı duvar üste, 4 yarıklı alta, yan duvarların arasına.'],
+  ['LED', 'Şeffaf ara parça direğin ağzına, LED kubbesi duvara bakacak şekilde üstüne, başlık en üste.'],
+  ['Kapak', 'Kabloları bağla, ışığı dene, kapağı iç çerçeveye bastır.'],
+  ['As ve yak', 'Kutuyu iki vidaya as, düğmeye bas, odayı karart.']
+];
+const LAST = STEPS.length - 1;
+
+// Duvar düzlemi: gölge dokusu, kenarlara doğru odanın karanlığına karışır
+function wallPlane(base) {
+  const { T } = v3, { p, TW, TH, cx, cy } = state, B = GL.boxInfo(p), tc = TINT[$('tint').value];
+  const w = 1.7 * Math.max(TW, 6 * B.Ap), h = 1.5 * Math.max(TH, 6 * B.Bp), cell = Math.max(w, h) / 420;
+  const gw = Math.round(w / cell), gh = Math.round(h / cell), v = wallLight(cx, cy, cell, gw, gh);
+  const c = document.createElement('canvas'); c.width = gw; c.height = gh;
+  const x = c.getContext('2d'), im = x.createImageData(gw, gh);
+  const edge = (i, n) => { const a = Math.min(1, Math.min(i, n - 1 - i) / (n * 0.16)); return a * a * (3 - 2 * a); };
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const k = j * gw + i, a = v[k] * edge(i, gw) * edge(j, gh);
+    for (let q = 0; q < 3; q++) im.data[4 * k + q] = base[q] + tc[q] * a * 0.92;
+    im.data[4 * k + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const m = new T.Mesh(new T.PlaneGeometry(gw * cell, gh * cell), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c) }));
+  m.material.map.minFilter = T.LinearFilter;
+  m.position.set(cx, cy, 0); v3.group.add(m);
+}
+// LED'den yan duvarların kenarına, oradan duvardaki gölge sınırına giden ışınlar
+function rayLines() {
+  const { T } = v3, { p, walls } = state, S = GL.boxInfo(p).sides, pts = [], tc = TINT[$('tint').value];
+  for (const n of ['right', 'left', 'top', 'bottom']) {
+    const w = walls[n], N = n === 'right' || n === 'left' ? 5 : 4;
+    for (let i = 0; i < N; i++) {
+      const j = Math.round((i + 0.5) / N * w.w);
+      let r = 0; while (r < w.h && !w.mask[r * w.w + j]) r++;
+      const k = 1 - (p.tb + p.Zmax - r * p.res) / p.L;
+      if (k > 0.03) { const [X, Y] = S[n].wall(S[n].c(j), k); pts.push(0, 0, p.L, X, Y, 0.5); }
+    }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(Float32Array.from(pts), 3));
+  v3.group.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: new T.Color(tc[0] / 255, tc[1] / 255, tc[2] / 255), transparent: true, opacity: 0.2, depthWrite: false })));
+}
+function update3d() {
+  if (!v3 || !state) return;
+  cancelAnimationFrame(v3anim);
+  const { T, group } = v3, p = state.p, build = v3mode === 'build', lit = v3mode === 'wall' || (build && v3step === LAST);
+  for (const c of [...group.children]) { group.remove(c); c.geometry.dispose(); if (c.material.map) c.material.map.dispose(); c.material.dispose(); }
+  const mat = (color, hot) => new T.MeshStandardMaterial({ color, roughness: 0.6, side: T.DoubleSide, emissive: hot ? 0x6b1a0e : 0 });
+  const add = (tris, m, pos) => { const o = new T.Mesh(geo(tris), m); if (pos) o.position.set(pos[0], pos[1], pos[2]); group.add(o); return o; };
+  const walls = ['right', 'left', 'top', 'bottom'].map(n => [n, wallTris(n)]), base = GL.baseMesh(p).tris, lid = GL.lidMesh(p).tris, capT = GL.capMesh().tris, sp = GL.spacerMesh().tris;
+  const CLEAR = () => new T.MeshStandardMaterial({ color: 0xbfe3f5, roughness: 0.2, transparent: true, opacity: 0.45, side: T.DoubleSide, depthWrite: false });
+  const WHITE = 0xe9e7e1, DARK = 0x4a4d57, tc = TINT[$('tint').value], amb = 8 + $('amb').value * 10;
+
+  // karanlık oda: ışığı yalnız LED verir; atölye: her yer aydınlık
+  v3.scene.background.set(lit ? new T.Color(amb / 255, amb / 255, (amb + 2) / 255) : 0x14161c);
+  v3.hemi.intensity = lit ? 0.16 + 0.07 * $('amb').value : 0.42; v3.sun.intensity = lit ? 0.05 : 0.5; v3.back.intensity = lit ? 0 : 0.18;
+  v3.lamp.intensity = lit ? 1 : 0; v3.lamp.color.setRGB(tc[0] / 255, tc[1] / 255, tc[2] / 255); v3.lamp.position.set(0, 0, p.L - 0.5);
+  $('raysRow').hidden = v3mode !== 'wall'; $('raysRow').style.display = v3mode === 'wall' ? '' : 'none';
+  $('stepbar').hidden = !build;
+
+  if (v3mode === 'parts') {
+    group.rotation.set(-Math.PI / 2, 0, 0);
+    // dik basılan çubuk en arka sıraya: tablanın üstünde yükseldiği için önündeki parçaları örtmesin
+    let x = 0, y = 0, rowH = 0; const maxW = 2.6 * (p.W + 60);
+    for (const t of [lid, flipZ(sp, 20), capT, base, ...walls.map(w => w[1])]) {
+      const b = bbox(t), w = b[3] - b[0], h = b[4] - b[1];
+      if (x > 0 && x + w > maxW) { x = 0; y -= rowH + 12; rowH = 0; }
+      add(t, t === capT ? mat(DARK) : t.length === sp.length ? CLEAR() : mat(WHITE), [x - b[0], y - b[4], -b[2]]);
+      x += w + 12; rowH = Math.max(rowH, h);
+    }
+  } else {
+    group.rotation.set(0, 0, 0);
+    // her parça: montaj adımı, uzaktaki yeri, mesh; adımı gelince yerine kayar.
+    // HOLD: LED adımında kapak ve direk kutunun önünde bekler, sonraki adımda birlikte yerine girer
+    const E = 55, HOLD = 1.5 * E, items = [];
+    const put = (step, away, o, hold) => { items.push({ step, away, home: o.position.toArray(), o, hold: hold ? HOLD : 0 }); return o; };
+    const hot = n => build && v3step === n && n > 1 && n < LAST, basic = c => new T.MeshBasicMaterial({ color: c, side: T.DoubleSide });
+    const box = (w, h, d, x, y, z, m) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); group.add(o); return o; };
+    put(1, [0, 0, 0], add(base, mat(WHITE)));
+    const bat = GL.batteryPlace(p), B = GL.boxInfo(p), hole = GL.sideHoles(p)[0], sz = (hole[2] + hole[3]) / 2;
+    if (bat) {
+      const far = [0, 0, 0.6 * E];
+      put(2, far, box(bat.w, bat.h, 2, bat.x, bat.y, bat.z + 1, mat(DARK, hot(2))));
+      const wide = bat.w >= bat.h, r = Math.min(5.2, p.batH / 2 - 1), len = Math.max(bat.w, bat.h) - 7;
+      for (const i of [-1, 0, 1]) {
+        const o = new T.Mesh(new T.CylinderGeometry(r, r, len, 24), mat(i ? 0x3f8f5a : 0x4a9d66, hot(2))), d = i * Math.min(bat.w, bat.h) / 3.1;
+        if (wide) o.rotation.z = Math.PI / 2;
+        o.position.set(bat.x + (wide ? 0 : d), bat.y + (wide ? d : 0), bat.z + 2 + r); group.add(o); put(2, far, o);
+      }
+    }
+    put(2, [0, -0.6 * E, 0], box(p.swW + 1.5, 1.6, p.swH + 2, 0, -B.Bp - 0.8, sz, mat(0x22242b, hot(2))));
+    put(2, [0, -0.6 * E, 0], box(p.swW - 0.6, 12, p.swH - 0.6, 0, -B.Bp + 6, sz, mat(0x22242b, hot(2))));
+    put(2, [0, -0.6 * E, 0], box(p.swW * 0.4, 2.4, p.swH * 0.75, p.swW * 0.2, -B.Bp - 1.6, sz, mat(0xc8452f)));
+    const OUT = { right: [1, 0], left: [-1, 0], top: [0, 1], bottom: [0, -1] };   // duvarın dışa açılma yönü
+    for (const [n, t] of walls) { const s = n === 'right' || n === 'left' ? 3 : 4; put(s, [OUT[n][0] * 0.6 * E, OUT[n][1] * 0.6 * E, 0.7 * E], add(placeWall(n, t), mat(WHITE, hot(s)))); }
+    // kapak, poster ve LED takımı
+    put(5, [0, 0, 1.5 * E], add(lid, mat(WHITE), [0, 0, p.tb]), 1);
+    const tex = new T.CanvasTexture(posterCanvas(4)), [pw, ph] = posterDim(p);
+    const pm = new T.Mesh(new T.PlaneGeometry(pw, ph), new T.MeshBasicMaterial({ map: tex, side: T.DoubleSide }));
+    if (lit) pm.material.color.setRGB(tc[0] / 255, tc[1] / 255, tc[2] / 255);
+    pm.position.z = p.tb + 2.3; group.add(pm); put(5, [0, 0, 1.5 * E], pm, 1);
+    const top = p.L + 1, lm = basic(lit ? new T.Color(tc[0] / 255, tc[1] / 255, tc[2] / 255) : 0xffe9a8);
+    put(5, [0, 0, 1.95 * E], add(sp, CLEAR(), [0, 0, top - 20]), 1);
+    const dome = new T.Mesh(new T.CylinderGeometry(2.4, 2.4, 4, 24), lm); dome.rotation.x = Math.PI / 2; dome.position.z = top - 2; group.add(dome); put(5, [0, 0, 2.2 * E], dome, 1);
+    const flange = new T.Mesh(new T.CylinderGeometry(2.9, 2.9, 1, 24), lm.clone()); flange.rotation.x = Math.PI / 2; flange.position.z = top + 0.5; group.add(flange); put(5, [0, 0, 2.2 * E], flange, 1);
+    put(5, [0, 0, 2.45 * E], add(flipZ(capT, 5.7), mat(DARK), [0, 0, top - 1.2]), 1);
+
+    const at = ({ home, o }, a, b, k) => o.position.set(...home.map((v, i) => v + b[i] + (a[i] - b[i]) * k));
+    const Z = [0, 0, 0];
+    if (build && v3step === 0) for (const it of items) at(it, it.away, Z, 1);
+    else if (build) {
+      const held = it => it.hold && v3step === 5 ? [0, 0, it.hold] : Z;
+      for (const it of items) { it.o.visible = it.step <= v3step; at(it, Z, held(it), 0); }
+      const now = v3step === 6 ? items.filter(it => it.hold) : items.filter(it => it.step === v3step);
+      if (v3move && now.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const t0 = performance.now();
+        const tick = t => {
+          const a = Math.min(1, Math.max(0, (t - t0 - 250) / 1100)), k = (1 - a) ** 3;
+          for (const it of now) at(it, v3step === 6 ? [0, 0, it.hold] : it.away.map(v => v * (it.hold ? 1.35 : 1)), held(it), k);
+          v3.render(); if (a < 1) v3anim = requestAnimationFrame(tick);
+        };
+        tick(t0);
+      }
+    }
+    if (lit) { wallPlane([amb, amb, amb + 2]); if (v3mode === 'wall' && $('rays').checked) rayLines(); }
+  }
+  v3move = false;
+  if (build) {
+    const b = document.createElement('b'); b.textContent = v3step ? `${v3step}. ${STEPS[v3step][0]}` : STEPS[0][0];
+    $('sText').replaceChildren(b, STEPS[v3step][1]);
+    $('sPrev').disabled = !v3step; $('sNext').textContent = v3step === LAST ? 'Baştan' : v3step ? 'İleri' : 'Başla';
+  }
+  $('v3info').textContent = v3mode === 'wall' ? 'Gölge, indireceğin parçaların kenarlarından hesaplanıyor. Çizgiler LED\'den duvar kenarına, oradan gölgenin sınırına gider.'
+    : build ? '' : 'Parçalar tablaya yatırılmış hâlde. Yan duvarların altındaki çıkıntılar tabana giren tırnaklar.';
+  group.updateMatrixWorld(true);
+  if (v3fit) {
+    const { cam, ctl } = v3, tan = Math.tan(cam.fov * Math.PI / 360), fit = (w, h) => Math.max(h / 2, w / 2 / cam.aspect) / tan;
+    let c, d, dir;
+    if (v3mode === 'parts') {
+      const box = new T.Box3().setFromObject(group), sz = box.getSize(new T.Vector3());
+      c = box.getCenter(new T.Vector3()); d = fit(sz.x, sz.z) * 1.15; dir = [0, 0.8, 0.6];
+    } else if (v3mode === 'wall') {
+      c = new T.Vector3(state.cx / 2, state.cy / 2, 0); d = fit(state.TW * 0.95, state.TH) * 1.04 + p.L; dir = [-0.5, 0.14, 0.86];
+    } else {
+      const E = 55, B = GL.boxInfo(p);
+      c = new T.Vector3(0, 0, 0.55 * p.L); d = fit(2 * B.Ap + 0.9 * p.L + 1.5 * E, 2 * B.Bp + 1.2 * E + 0.3 * p.L) * 1.15; dir = [0.62, 0.34, 0.7];
+    }
+    ctl.target.copy(c); cam.position.set(c.x + d * dir[0], c.y + d * dir[1], c.z + d * dir[2]);
+    // duvarın arkasına geçilmesin
+    ctl.minAzimuthAngle = v3mode === 'wall' ? -1.45 : -Infinity; ctl.maxAzimuthAngle = v3mode === 'wall' ? 1.45 : Infinity;
+    cam.near = d / 300; cam.far = d * 20; cam.updateProjectionMatrix();
+    ctl.update(); v3fit = false;
+  }
+  v3.render();
+}
+let v3move = false;
+function goStep(n) { v3step = n; v3move = true; update3d(); }
+$('sPrev').onclick = () => goStep(Math.max(0, v3step - 1));
+$('sNext').onclick = () => goStep(v3step === LAST ? 0 : v3step + 1);
+function schedule3d() { clearTimeout(v3timer); v3timer = setTimeout(update3d, 300); }
+function v3tab(mode) {
+  v3mode = mode; v3fit = true;
+  for (const [id, m] of [['vWall', 'wall'], ['vBuild', 'build'], ['vParts', 'parts']]) $(id).setAttribute('aria-selected', mode === m);
+  update3d();
+}
+$('vWall').onclick = () => v3tab('wall'); $('vBuild').onclick = () => { v3step = 0; v3tab('build'); }; $('vParts').onclick = () => v3tab('parts');
+$('vReset').onclick = () => { v3fit = true; update3d(); };
+
+/* ---------- görsel yükleme ---------- */
+function loadImg(file, done) {
+  if (!file || !/^image\//.test(file.type)) { $('info').textContent = 'Bu dosya bir görsel değil.'; return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url); done(c);
+  };
+  img.onerror = () => { $('info').textContent = 'Görsel açılamadı. JPG ya da PNG dene.'; };
+  img.src = url;
+}
+const setSil = f => loadImg(f, c => { src = c; srcName = f.name; $('ox').value = 0; $('oy').value = 0; $('thrAuto').checked = true; placeNext = true; schedule(); });
+const setPoster = f => loadImg(f, c => { poster = c; schedule(); });
+$('file').onchange = e => setSil(e.target.files[0]);
+$('pfile').onchange = e => setPoster(e.target.files[0]);
+// hazır boylar: silüet boyu, kutu ve duvar yüksekliği birlikte değişir
+const setSize = v => { for (const k in v) $(k).value = v[k]; $('Lauto').checked = true; schedule(); };
+$('szS').onclick = () => setSize({ sil: 50, W: 90, H: 120, Zmax: 60 });
+$('szL').onclick = () => setSize({ sil: 100, W: 114, H: 144, Zmax: 80 });
+$('sample').onclick = () => { src = sampleSil(); poster = samplePoster(); srcName = 'Örnek: oturan kedi silüeti'; schedule(); };
+$('pclear').onclick = () => { poster = null; schedule(); };
+for (const [id, fn] of [['drop', setSil], ['pdrop', setPoster]]) {
+  const el = $(id);
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); fn(e.dataTransfer.files[0]); });
+}
+poster = samplePoster();
+
+/* ---------- Gemini promptu ---------- */
+function tab(en) { $('pTr').hidden = en; $('pEn').hidden = !en; $('tTr').setAttribute('aria-selected', !en); $('tEn').setAttribute('aria-selected', en); }
+$('tTr').onclick = () => tab(false); $('tEn').onclick = () => tab(true);
+$('copy').onclick = () => {
+  const el = $('pTr').hidden ? $('pEn') : $('pTr');
+  navigator.clipboard.writeText(el.textContent).then(() => { $('copied').textContent = 'Kopyalandı.'; }, () => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $('copied').textContent = 'Metin seçildi, kopyalamak için Ctrl+C (telefonda Kopyala).';
+  });
+};
+
+/* ---------- ayarları hatırla ---------- */
+const KEY = 'golge-lambasi-kutu-v3';
+const ids = [...document.querySelectorAll('input:not([type=file]),select')].map(e => e.id).filter(Boolean);
+function remember() {
+  try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $(i).type === 'checkbox' ? $(i).checked : $(i).value])))); } catch (e) {}
+}
+try {
+  let v = JSON.parse(localStorage.getItem(KEY) || 'null');
+  // eski sürümün ayarları taşınır; LED ve duvar yüksekliği yeni direğe göre varsayılandan başlar
+  if (!v && (v = JSON.parse(localStorage.getItem('golge-lambasi-kutu-v2') || 'null'))) for (const k of ['led', 'Zmax', 'L']) delete v[k];
+  if (v) for (const i of ids) if (i in v && $(i)) { if ($(i).type === 'checkbox') $(i).checked = v[i]; else $(i).value = v[i]; }
+} catch (e) {}
+
+/* Önizleme iki kademeli: art arda gelen değişikliklerde (sürükleme) kaba ızgarada çizilir,
+   el çekilince tam çözünürlükte bir kez daha. Tek bir değişiklik doğrudan tam çözünürlükte çizilir.
+   Yalnız görünümü etkileyen kontroller duvar geometrisini hiç yeniden hesaplatmaz. */
+const DRAW_Q = 300, FAST_Q = 170;
+const DRAWONLY = new Set(['amb', 'tint', 'showTarget', 'rays']);
+let timer = 0, hiTimer = 0, lastEdit = 0, drawQ = DRAW_Q;
+function schedule(drawOnly) {
+  const now = performance.now();
+  drawQ = now - lastEdit < 400 ? FAST_Q : DRAW_Q;
+  lastEdit = now;
+  outputs(); clearTimeout(timer); clearTimeout(hiTimer);
+  timer = setTimeout(() => {
+    if (drawOnly && state) { drawWall(); schedule3d(); } else process();
+    remember();
+  }, drawOnly ? 0 : 150);
+  hiTimer = setTimeout(() => { if (drawQ !== DRAW_Q && state) { drawQ = DRAW_Q; drawWall(); } }, 450);
+}
+const onEdit = e => { if (!/file/.test(e.target.id)) schedule(DRAWONLY.has(e.target.id)); };
+document.addEventListener('input', onEdit);
+document.addEventListener('change', onEdit);
+const ro = new ResizeObserver(() => { if (state) drawWall(); });
+ro.observe($('wall'));
+outputs();
+process();
+loadScript('three.min.js').then(() => loadScript('OrbitControls.js')).then(() => {
+  try { init3d(); update3d(); } catch (e) { $('v3info').textContent = '3B görünüm bu cihazda açılamadı (WebGL gerekli). İndirme yine çalışır.'; }
+}).catch(() => { $('v3info').textContent = '3B görünüm yüklenemedi. Sayfayı yenilemeyi dene.'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
