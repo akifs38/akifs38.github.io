@@ -1,0 +1,16 @@
+{
+  "name": "Kuşlar",
+  "short_name": "Kuşlar",
+  "description": "Kuşlar adını gökyüzüne yazar.",
+  "id": "/kuslar/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#35406a",
+  "theme_color": "#3a4f86",
+  "lang": "tr",
+  "icons": [
+    { "src": "../gorsel/kuslar-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../gorsel/kuslar-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

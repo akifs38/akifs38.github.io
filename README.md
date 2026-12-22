@@ -12,9 +12,10 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 | `index.html` | Büyük düğmeli ana pano. Yeni bir site eklemek için `#dort` içindeki `<a class="b">` satırını çoğalt, rengini `--r` ile ver. |
 | `egitim/` | Eğitim bölümü |
 | `3b/` | STL üreten sayfalar: iki yüzlü isim, gölge lambası, yüz vazosu |
+| `kuslar/` | Adını göğe yazan kuş sürüsü (WebGL). `?ad=AYŞE` ile istenen ad açılır, adsız hâli AKİF yazar. |
 | `yazi/` | Barlow yazı tipi (OFL) |
 | `gorsel/` | Simge ve paylaşım görselleri |
-| `sw.js` | Çevrimdışı kopya. Yalnız kök, `/egitim/`, `/3b/`, `/yazi/`, `/gorsel/` |
+| `sw.js` | Çevrimdışı kopya. Yalnız kök, `/egitim/`, `/3b/`, `/kuslar/`, `/yazi/`, `/gorsel/` |
 | `eski/` | Önceki sürüm: üyelik, yönetici sayfası, mekanik kartlar, 3B pano ve robot |
 
 `/stok`, `/kaplama` ve `/istikbal` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.
