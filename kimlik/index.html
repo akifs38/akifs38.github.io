@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Kimlik görüntüsü hiçbir yere gidemesin: connect-src ve form-action kapalı -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Kimlik tarama | Otomasyon Akademi</title><meta name="description" content="Kimliğin önünü ve arkasını çek, gerçek boyutunda A4 PDF olarak indir. Fotoğraflar telefonundan çıkmaz.">
+<meta name="theme-color" content="#2a3238"><link rel="canonical" href="https://otomasyonakademi.com/kimlik/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/kimlik/"><meta property="og:title" content="Kimlik tarama"><meta property="og:description" content="Kimliğin önünü ve arkasını çek, A4 PDF olarak indir."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/paylasim.png"><meta property="og:locale" content="tr_TR">
+<link rel="icon" href="../gorsel/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../gorsel/ikon-180.png"><link rel="stylesheet" href="../yazi/yazi.css"><link rel="stylesheet" href="../egitim/stil.css">
+<style>
+:root{--alt:0px}
+body{height:auto;min-height:100%}#yer{padding-bottom:0}.ic{padding-bottom:26px}
+.giris{max-width:58ch;margin-bottom:16px}
+#duzen{display:grid;gap:22px}
+.yuzler{display:grid;gap:14px}
+.yuz{background:var(--kagit);border-radius:5px;padding:12px 14px 14px;display:grid;gap:11px;scroll-margin-top:64px}
+.yuz.ustunde{outline:3px solid var(--mavi);outline-offset:-3px}
+.yuz header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.yuz header span{color:var(--silik);font-size:16px}.yuz.dolu header span{color:var(--yesil);font-weight:600}
+.kart{position:relative;aspect-ratio:85.6/54;width:100%;max-width:430px;margin:auto;display:grid;place-items:center}
+.kart svg{width:100%;height:100%;display:block;fill:none;stroke:#98a19d;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.kart svg .c{stroke-dasharray:3.2 2.4}
+.kart canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:3.7%/5.9%;box-shadow:0 1px 4px #0005}
+.kart canvas[hidden]{display:none}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:8px}.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.uclu .but{padding:0 6px}
+.iki .ik{width:24px;height:24px;flex:none}
+@media(hover:hover) and (pointer:fine){.cek{display:none!important}.iki{grid-template-columns:1fr}}
+.ayar{display:grid;gap:16px;align-content:start}.ayar fieldset{border:0;margin:0;padding:0}.ayar legend,.ayar label{font-weight:600;padding:0;margin-bottom:5px;display:block}
+.ayar .sec4{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sec4 button small{display:block;font:400 14px/1.1 Barlow,sans-serif;opacity:.85}
+.ayar input{height:50px;border:1.5px solid var(--cizgi);border-radius:5px;background:#fff;padding:0 12px;width:100%;font-size:17px}
+.not{font-size:16px;color:#4c575d;line-height:1.4;margin-top:6px}
+#onizle{display:flex;justify-content:center;gap:14px}
+.a4{position:relative;background:#fff;aspect-ratio:210/297;width:100%;max-width:330px;box-shadow:0 1px 0 #fff,0 3px 14px #0004}
+.a4 canvas,.a4 i{position:absolute;display:block}.a4 i{border:1.5px dashed #b4bab5;border-radius:4px}
+#onizle.cift .a4{max-width:230px}
+#bas{position:sticky;bottom:0;z-index:10;background:var(--levha);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#bas>div{max-width:560px;margin:auto;display:flex;gap:10px}#bas .but{flex:1;min-height:54px;font-size:21px}#bas .but:disabled{opacity:1;background:#3d474e;color:#a9b2b6}
+#paylas{background:#fff;color:var(--murek)}
+#ses{bottom:calc(88px + env(safe-area-inset-bottom))}
+/* köşe düzeltme */
+#kose{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#161b1e;color:#fff;overscroll-behavior:none}
+#kose[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#kose header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:grid;gap:2px}#kose header p{color:#c9d1d4;font-size:16px;line-height:1.35;min-height:2.7em}
+#sahne{position:relative;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#sahne>canvas,#sahne>svg{position:absolute}#sahne>svg{overflow:visible;pointer-events:none}
+#sahne .golge{fill:#0d1113;fill-opacity:.58;fill-rule:evenodd}#sahne .cerceve{fill:none;stroke:#efb40b;stroke-width:2.5;stroke-linejoin:round}#sahne.capraz .cerceve{stroke:#ff5a4d}
+.tut{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;padding:0;background:none;touch-action:none;cursor:grab;display:grid;place-items:center}
+.tut::before{content:"";width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:#efb40b66;box-shadow:0 0 0 1.5px #0009,0 1px 6px #000a}.tut.tutulu::before{opacity:.25}
+.tut:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:50%}
+#buyutec{position:absolute;top:10px;width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px #000b;pointer-events:none;background:#161b1e}
+#kose footer{padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.5fr;gap:10px;width:100%;max-width:560px;margin:auto}#kose footer .but{min-height:54px;font-size:20px}#kose footer .acik{background:#3a444b;color:#fff;box-shadow:none}
+@media(min-width:960px){#yer{flex:1}#bas{order:2}#duzen{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px 40px;align-items:start}.sag{position:sticky;top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px}.sag #onizle{order:1}#bas>div{max-width:1088px;justify-content:flex-end}#bas .but{flex:0 1 240px}}
+@media(max-width:959px){.sag{display:grid;gap:22px}}
+</style></head><body>
+<header id="ust"><a href="../" aria-label="Ana panele dön"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><strong>Kimlik tarama</strong></header>
+<main id="yer"><div class="ic">
+<p class="giris">Kimliğin iki yüzünü çek, A4 PDF olarak al. Fotoğraflar cihazından çıkmaz, sayfayı kapatınca silinir.</p>
+<div id="duzen">
+<div class="yuzler">
+<section class="yuz" id="on" aria-labelledby="on-ad"><header><h2 id="on-ad">Ön yüz</h2><span>Boş</span></header>
+<div class="kart"><svg viewBox="0 0 85.6 54" aria-hidden="true"><rect class="c" x=".8" y=".8" width="84" height="52.4" rx="3.2"/><rect x="7" y="15" width="21" height="27" rx="1"/><circle cx="17.5" cy="25" r="4.4"/><path d="M9.5 41c0-6 3.5-9 8-9s8 3 8 9M35 17H60M35 24H54M35 31H64M35 38H50M7 8H40"/></svg><canvas hidden></canvas></div><div class="dugme"></div></section>
+<section class="yuz" id="arka" aria-labelledby="arka-ad"><header><h2 id="arka-ad">Arka yüz</h2><span>Boş</span></header>
+<div class="kart"><svg viewBox="0 0 85.6 54" aria-hidden="true"><rect class="c" x=".8" y=".8" width="84" height="52.4" rx="3.2"/><rect x="8" y="9" width="13" height="11" rx="1.8"/><path d="M8 14.5H21M14.5 9V20M30 11H60M30 18H52M7 36H78M7 41H78M7 46H78"/></svg><canvas hidden></canvas></div><div class="dugme"></div></section>
+</div>
+<div class="sag">
+<div id="onizle" role="img" aria-label="A4 sayfa önizlemesi"></div>
+<div class="ayar">
+<fieldset><legend>Renk</legend><div class="sec4" style="--n:3" data-ayar="renk"><button type="button" data-d="renkli">Renkli</button><button type="button" data-d="sb">Siyah beyaz</button><button type="button" data-d="ham">Olduğu gibi</button></div></fieldset>
+<fieldset><legend>Boyut</legend><div class="sec4" style="--n:2" data-ayar="boy"><button type="button" data-d="1">Gerçek boyut<small>85,6 × 54 mm</small></button><button type="button" data-d="1.5">Büyük<small>128 × 81 mm</small></button></div></fieldset>
+<fieldset><legend>Sayfa</legend><div class="sec4" style="--n:2" data-ayar="sayfa"><button type="button" data-d="1">Tek sayfa<small>ön üstte, arka altta</small></button><button type="button" data-d="2">İki sayfa<small>kâğıdın önü ve arkası</small></button></div></fieldset>
+<div><label for="yazi">Üstüne yazı (isteğe bağlı)</label><input id="yazi" maxlength="60" autocomplete="off" placeholder="Yalnız banka başvurusu içindir"><p class="not">Kopyanın başka bir işte kullanılmasını zorlaştırır.</p></div>
+</div></div></div></div></main>
+<div id="bas"><div><button class="but" id="paylas" type="button" hidden>Paylaş</button><button class="but yes" id="indir" type="button" disabled>PDF indir</button></div></div>
+<div id="ses" role="status" hidden></div>
+<dialog id="kose" aria-labelledby="kose-ad"><header><h2 id="kose-ad"></h2><p id="kose-not" role="status"></p></header>
+<div id="sahne"><canvas id="foto"></canvas><svg aria-hidden="true"><path class="golge"/><path class="cerceve"/></svg>
+<button class="tut" type="button" aria-label="Sol üst köşe"></button><button class="tut" type="button" aria-label="Sağ üst köşe"></button><button class="tut" type="button" aria-label="Sağ alt köşe"></button><button class="tut" type="button" aria-label="Sol alt köşe"></button>
+<canvas id="buyutec" width="264" height="264" hidden></canvas></div>
+<footer><button class="but acik" id="vazgec" type="button">Vazgeç</button><button class="but yes" id="tamam" type="button">Tamam</button></footer></dialog>
+<script src="tara.js"></script><script src="sayfa.js"></script></body></html>
