@@ -13,10 +13,19 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 | `egitim/` | Eğitim bölümü |
 | `3b/` | STL üreten sayfalar: iki yüzlü isim, gölge lambası, yüz vazosu |
 | `kuslar/` | Adını göğe yazan kuş sürüsü (WebGL). `?ad=AYŞE` ile istenen ad açılır, adsız hâli AKİF yazar. |
-| `kimlik/` | Kimlik tarama: ön ve arka yüz fotoğrafından gerçek boyutlu A4 PDF. `tara.js` kenar bulma, düzeltme ve PDF; `sayfa.js` arayüz. Görüntü tarayıcıdan çıkmaz, CSP ağ isteğini kapatır. |
+| `kimlik/` | Kimlik tarama: ön ve arka yüz fotoğrafından gerçek boyutlu A4 PDF. `tara.js` kenar bulma, düzeltme ve PDF; `sayfa.js` arayüz. Görüntü tarayıcıdan çıkmaz, CSP ağ isteğini kapatır. Açılışta KVKK metni ve onayı; metin değişince `sayfa.js` içindeki `SURUM` artırılır. |
+| `kapmaca/` | İki kişilik harf kapma oyunu, tek telefonda karşılıklı |
+| `duello/` | Sırayla oynanan robot düellosu. Hamleler bağlantının içinde taşınır; kurallar `kural.js` |
+| `terazi/` | İki kişi bir çubuğun uçlarını kaldırır, bilyeyi harflere götürür |
+| `kum/` | Telefonu eğince akan kum yazı |
+| `laterna/` | Yazıdan delikli şerit ve kolu çevrilen müzik kutusu |
+| `pasta/` | Mikrofona üfleyince mumları sönen doğum günü pastası |
+| `islik/` | Yazıyı ıslık sesiyle telefondan telefona yollar; `modem.js` ses kodlama |
+| `tabela/` | Yan yana duran telefonları tek kayan yazıya çevirir |
+| `hayalet/` | Yalnız hareket ederken okunan yazı |
 | `yazi/` | Barlow yazı tipi (OFL) |
 | `gorsel/` | Simge ve paylaşım görselleri |
-| `sw.js` | Çevrimdışı kopya. Yalnız kök, `/egitim/`, `/3b/`, `/kuslar/`, `/kimlik/`, `/yazi/`, `/gorsel/` |
+| `sw.js` | Çevrimdışı kopya. Yalnız kök, `/egitim/`, `/3b/`, `/kuslar/`, `/kimlik/`, `/yazi/`, `/gorsel/` ve `OYUN` listesindeki sayfalar |
 | `eski/` | Önceki sürüm: üyelik, yönetici sayfası, mekanik kartlar, 3B pano ve robot |
 
 `/stok`, `/kaplama` ve `/istikbal` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.

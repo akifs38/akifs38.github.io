@@ -1,11 +1,12 @@
 /* Otomasyon Akademi service worker.
-   Yalnız kök sayfa, /egitim/, /3b/ (listesi), /kuslar/, /kimlik/, /yazi/ ve /gorsel/ ile ilgilenir. /stok, /kaplama, /istikbal ve
+   Yalnız kök sayfa, /egitim/, /3b/ (listesi), /kuslar/, /kimlik/, OYUN listesindeki sayfalar, /yazi/ ve /gorsel/ ile ilgilenir. /stok, /kaplama, /istikbal ve
    öbür projelere hiç dokunmaz. Hep önce ağ: yeni yayın hemen görünür, internet yoksa son kopya açılır. */
-const DEPO = 'oa-pano-3';
-const DOSYA = ['/', '/manifest.json', '/yazi/yazi.css', '/egitim/', '/egitim/stil.css', '/kuslar/', '/kuslar/manifest.json', '/kimlik/', '/kimlik/tara.js', '/kimlik/sayfa.js',
+const DEPO = 'oa-pano-4';
+const OYUN = ['kapmaca', 'duello', 'terazi', 'kum', 'laterna', 'pasta', 'islik', 'tabela', 'hayalet'];
+const DOSYA = ['/', '/manifest.json', '/yazi/yazi.css', '/egitim/', '/egitim/stil.css', '/kuslar/', '/kuslar/manifest.json', '/kimlik/', '/kimlik/tara.js', '/kimlik/sayfa.js', ...OYUN.map(a => `/${a}/`), '/duello/kural.js', '/islik/modem.js',
   ...['cekirdek', 'tezgah', 'kumanda', 'hava', 'plc', 'robot', 'icerik', 'ders', 'giris'].map(a => `/egitim/${a}.js`),
   ...['barlow-latin-400', 'barlow-latin-600', 'barlow-latin-ext-400', 'barlow-latin-ext-600', 'barlow-condensed-latin-500', 'barlow-condensed-latin-600', 'barlow-condensed-latin-ext-500', 'barlow-condensed-latin-ext-600'].map(a => `/yazi/${a}-normal.woff2`)];
-const bizim = p => p === '/' || p === '/index.html' || p === '/manifest.json' || p === '/3b/' || /^\/(egitim|kuslar|kimlik|yazi|gorsel)\//.test(p);
+const bizim = p => p === '/' || p === '/index.html' || p === '/manifest.json' || p === '/3b/' || /^\/(egitim|kuslar|kimlik|yazi|gorsel)\//.test(p) || OYUN.includes(p.split('/')[1]);
 self.addEventListener('install', e => e.waitUntil(caches.open(DEPO).then(c => Promise.allSettled(DOSYA.map(d => c.add(new Request(d, { cache: 'reload' }))))).then(() => self.skipWaiting())));
 /* eski sürümün depoları (oa-v…) silinir; başka uygulamaların deposuna karışılmaz */
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(a => /^oa-/.test(a) && a !== DEPO).map(a => caches.delete(a)))).then(() => self.clients.claim())));
