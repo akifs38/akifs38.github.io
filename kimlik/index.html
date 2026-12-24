@@ -48,6 +48,12 @@ body{height:auto;min-height:100%}#yer{padding-bottom:0}.ic{padding-bottom:26px}
 #kose footer{padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.5fr;gap:10px;width:100%;max-width:560px;margin:auto}#kose footer .but{min-height:54px;font-size:20px}#kose footer .acik{background:#3a444b;color:#fff;box-shadow:none}
 @media(min-width:960px){#yer{flex:1}#bas{order:2}#duzen{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px 40px;align-items:start}.sag{position:sticky;top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px}.sag #onizle{order:1}#bas>div{max-width:1088px;justify-content:flex-end}#bas .but{flex:0 1 240px}}
 @media(max-width:959px){.sag{display:grid;gap:22px}}
+/* KVKK onayı */
+#kvkk{border:0;padding:0;margin:auto;width:min(100%,600px);max-width:none;max-height:100dvh;background:var(--kagit);color:var(--murek);border-radius:8px}#kvkk[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#kvkk::backdrop{background:#1b2227e6}
+#kvkk header{padding:18px 18px 12px}#kvkk header p{margin-top:6px}#metin{overflow:auto;padding:14px 18px;background:#eef0eb;border-block:1.5px solid var(--cizgi);font-size:16px;line-height:1.5}#metin h3{font-size:20px;margin:16px 0 3px}#metin h3:first-child{margin-top:0}#metin ul{margin:4px 0 0;padding-left:20px}
+#kvkk footer{padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px}#kvkk label{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;line-height:1.35;cursor:pointer;padding:3px 0}#kvkk input{width:28px;height:28px;margin:0;accent-color:var(--yesil)}#kvkk footer>div{display:grid;grid-template-columns:auto 1fr;gap:10px}#kvkk footer .but{min-height:54px;font-size:20px}
+@media(max-width:620px){#kvkk{height:100dvh;border-radius:0}}
+.kvkkalt{margin-top:22px;display:flex;flex-wrap:wrap;gap:4px 22px}.kvkkalt button{background:none;border:0;padding:0;min-height:44px;color:var(--mavi);text-decoration:underline;text-underline-offset:3px}
 </style></head><body>
 <header id="ust"><a href="../" aria-label="Ana panele dön"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><strong>Kimlik tarama</strong></header>
 <main id="yer"><div class="ic">
@@ -66,7 +72,7 @@ body{height:auto;min-height:100%}#yer{padding-bottom:0}.ic{padding-bottom:26px}
 <fieldset><legend>Boyut</legend><div class="sec4" style="--n:2" data-ayar="boy"><button type="button" data-d="1">Gerçek boyut<small>85,6 × 54 mm</small></button><button type="button" data-d="1.5">Büyük<small>128 × 81 mm</small></button></div></fieldset>
 <fieldset><legend>Sayfa</legend><div class="sec4" style="--n:2" data-ayar="sayfa"><button type="button" data-d="1">Tek sayfa<small>ön üstte, arka altta</small></button><button type="button" data-d="2">İki sayfa<small>kâğıdın önü ve arkası</small></button></div></fieldset>
 <div><label for="yazi">Üstüne yazı (isteğe bağlı)</label><input id="yazi" maxlength="60" autocomplete="off" placeholder="Yalnız banka başvurusu içindir"><p class="not">Kopyanın başka bir işte kullanılmasını zorlaştırır.</p></div>
-</div></div></div></div></main>
+</div></div></div><p class="kvkkalt"><button type="button" id="kvkk-oku">KVKK aydınlatma metni</button><button type="button" id="kvkk-geri">Onayımı geri al</button></p></div></main>
 <div id="bas"><div><button class="but" id="paylas" type="button" hidden>Paylaş</button><button class="but yes" id="indir" type="button" disabled>PDF indir</button></div></div>
 <div id="ses" role="status" hidden></div>
 <dialog id="kose" aria-labelledby="kose-ad"><header><h2 id="kose-ad"></h2><p id="kose-not" role="status"></p></header>
@@ -74,4 +80,17 @@ body{height:auto;min-height:100%}#yer{padding-bottom:0}.ic{padding-bottom:26px}
 <button class="tut" type="button" aria-label="Sol üst köşe"></button><button class="tut" type="button" aria-label="Sağ üst köşe"></button><button class="tut" type="button" aria-label="Sağ alt köşe"></button><button class="tut" type="button" aria-label="Sol alt köşe"></button>
 <canvas id="buyutec" width="264" height="264" hidden></canvas></div>
 <footer><button class="but acik" id="vazgec" type="button">Vazgeç</button><button class="but yes" id="tamam" type="button">Tamam</button></footer></dialog>
+<dialog id="kvkk" aria-labelledby="kvkk-ad"><header><h2 id="kvkk-ad">Önce KVKK onayı</h2><p>Kimlik görüntüsü kişisel veridir. Fotoğrafların bu cihazdan çıkmaz, bize ulaşmaz.</p></header>
+<div id="metin" tabindex="0" role="region" aria-label="Aydınlatma metni">
+<h3>Aydınlatma metni</h3><p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi uyarınca, otomasyonakademi.com sitesinin işletmecisi tarafından hazırlanmıştır.</p>
+<h3>Hangi veriler işlenir</h3><p>Seçtiğin ya da çektiğin kimlik fotoğraflarında ne varsa: ad, soyad, T.C. kimlik numarası, doğum tarihi, fotoğraf, imza, seri numarası gibi. Eski nüfus cüzdanında din ve kan grubu da yazabilir; bunlar özel nitelikli veridir.</p>
+<h3>Neden işlenir</h3><p>Yalnız görüntüyü düzeltip A4 PDF yapmak için. Başka amaçla kullanılmaz, profil çıkarılmaz, reklam için kullanılmaz.</p>
+<h3>Nerede işlenir, kime gider</h3><p>Bütün işlem tarayıcında, bu cihazda yapılır. Görüntü hiçbir sunucuya yüklenmez, site işletmecisi göremez, yurt içinde ya da dışında kimseye aktarılmaz. Paylaş düğmesine basarsan PDF, senin seçtiğin uygulamaya gider; o uygulamanın koşulları geçerlidir.</p>
+<h3>Ne kadar kalır</h3><p>Fotoğraflar bellekte durur, Sil’e basınca ya da sayfayı kapatınca gider. İndirdiğin PDF cihazında kalır, silmek sana aittir. Bu onayı verdiğin tarih, tekrar sormamak için tarayıcında saklanır.</p>
+<h3>Bağlantı kayıtları</h3><p>Sayfa açılırken, her sitede olduğu gibi, barındırma hizmeti IP adresi gibi bağlantı bilgilerini kaydedebilir. Bunlar kimlik görüntüsünü içermez.</p>
+<h3>Hukuki sebep</h3><p>Kanun’un 5. ve 6. maddeleri uyarınca açık rızan. Rıza vermek zorunda değilsin; vermezsen bu araç çalışmaz.</p>
+<h3>Hakların</h3><p>Kanun’un 11. maddesine göre verinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini isteme hakkın var. Rızanı bu sayfanın altındaki “Onayımı geri al” ile istediğin an geri alabilirsin.</p>
+</div>
+<footer><label><input type="checkbox" id="okudum"><span>Aydınlatma metnini okudum.</span></label><label><input type="checkbox" id="riza"><span>Kimlik görüntüsünün bu cihazda PDF yapmak için işlenmesine açık rıza veriyorum. Kimlik başkasınınsa onun da izni var.</span></label>
+<div><a class="but acik" href="../">Vazgeç</a><button class="but yes" id="onayla" type="button" disabled>Onayla ve başla</button></div></footer></dialog>
 <script src="tara.js"></script><script src="sayfa.js"></script></body></html>

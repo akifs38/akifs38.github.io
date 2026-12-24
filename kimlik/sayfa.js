@@ -94,4 +94,15 @@
   YUZ.forEach(y => { const k = $('#' + y); k.ondragover = e => { e.preventDefault(); k.classList.add('ustunde') }; k.ondragleave = () => k.classList.remove('ustunde'); k.ondrop = e => { e.preventDefault(); k.classList.remove('ustunde'); const f = e.dataTransfer.files[0]; if (f) al(y, f) } });
   addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault());
   goster();
+
+  /* ---- KVKK: metin okunup açık rıza verilmeden araç açılmaz. Metin değişirse SURUM artır, yeniden sorulur. ---- */
+  const SURUM = '1', YER = 'oa-kimlik-kvkk', kv = $('#kvkk'), ok = $('#okudum'), rz = $('#riza');
+  let onayli = false; try { onayli = JSON.parse(localStorage.getItem(YER) || '{}').surum === SURUM } catch (e) { }
+  const bak = () => { $('#onayla').disabled = !(ok.checked && rz.checked) };
+  const kvAc = () => { ok.checked = rz.checked = onayli; bak(); $('#onayla').textContent = onayli ? 'Kapat' : 'Onayla ve başla'; kv.querySelector('a').hidden = onayli; ok.disabled = rz.disabled = onayli; kv.showModal(); $('#metin').scrollTop = 0; $('#metin').focus({ preventScroll: true }) };
+  ok.onchange = rz.onchange = bak; kv.oncancel = e => { if (!onayli) e.preventDefault() }; kv.onclose = () => { if (!onayli) kvAc() };
+  $('#onayla').onclick = () => { if (!onayli) { onayli = true; try { localStorage.setItem(YER, JSON.stringify({ surum: SURUM, tarih: new Date().toISOString() })) } catch (e) { } } kv.close() };
+  $('#kvkk-oku').onclick = kvAc;
+  $('#kvkk-geri').onclick = () => { onayli = false; try { localStorage.removeItem(YER) } catch (e) { } YUZ.forEach(y => D[y] = null); $('#yazi').value = A.yazi = ''; goster(); kvAc() };
+  if (!onayli) kvAc();
 })();
