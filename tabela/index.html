@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dev tabela | Otomasyon Akademi</title><meta name="description" content="Telefonları yan yana koy, hepsi tek bir dev kayan yazı olsun. Bağlantı ya da eşleştirme gerekmez.">
+<meta name="theme-color" content="#0b0a0a"><link rel="canonical" href="https://otomasyonakademi.com/tabela/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/tabela/"><meta property="og:title" content="Telefonunu yanıma koy, dev tabela olalım"><meta property="og:description" content="Yan yana duran telefonlar tek bir kayan yazıya dönüşür."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/tabela.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../gorsel/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../gorsel/ikon-180.png"><link rel="stylesheet" href="../yazi/yazi.css">
+<style>
+:root{--r:#ffb000;--dar:"Barlow Condensed","Arial Narrow",sans-serif}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0b0a0a;overscroll-behavior:none}body{font:18px/1.35 Barlow,"Segoe UI",sans-serif;color:#f3ede2;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+canvas{display:block}#tam{position:fixed;inset:0;width:100%;height:100%;z-index:3;background:#0b0a0a}
+#kur{height:100dvh;overflow:auto;max-width:520px;margin:auto;padding:calc(6px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+#geri{color:inherit;width:48px;height:48px;margin-left:-14px;display:grid;place-items:center}#geri svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#on{width:100%;height:132px;border-radius:8px;margin-top:-8px}h1{margin:0;font:600 clamp(34px,10vw,50px)/1 var(--dar)}h1+p{margin:-8px 0 0;color:#c9c0b1}
+input{width:100%;height:58px;border:0;border-radius:8px;background:#f3ede2;color:#0b0a0a;font:600 24px var(--dar);padding:0 16px;-webkit-user-select:text;user-select:text}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font:600 20px var(--dar);margin-bottom:8px}.s{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+button{font:600 22px/1 var(--dar);border:0;border-radius:8px;min-height:54px;color:#f3ede2;background:#2a2624;cursor:pointer;touch-action:manipulation;padding:0 12px}button:active{transform:scale(.97)}button[aria-pressed=true]{background:var(--r);color:#0b0a0a}
+#sirada{gap:3px}#sirada button{min-height:84px;border-radius:9px;box-shadow:inset 0 0 0 3px #4a433e;font-size:30px}#sirada button[aria-pressed=true]{box-shadow:none}
+#renk button{background:radial-gradient(circle,var(--x) 0 34%,transparent 36%),#2a2624}#renk button[aria-pressed=true]{background:radial-gradient(circle,var(--x) 0 34%,transparent 36%),#6b615a}
+#son{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}#basla{background:var(--r);color:#0b0a0a;min-height:64px;font-size:26px}#gonder{min-height:64px}
+#ayar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:8px;justify-content:center;padding:0 12px}#ayar button{background:#f3ede2;color:#0b0a0a;box-shadow:0 0 0 5px #0b0a0a}
+#de{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:#f3ede2;color:#0b0a0a;border-radius:8px;padding:11px 16px;width:max-content;max-width:92%;text-align:center;margin:0;box-shadow:0 0 0 5px #0b0a0a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:480px){#on{height:80px}#kur{gap:12px;max-width:760px}}
+</style></head><body>
+<main id="kur"><a id="geri" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><canvas id="on" aria-hidden="true"></canvas>
+<h1>Telefonları yan yana koy, dev tabela olsun</h1><p>Yaz, bağlantıyı yanındakilere gönder, herkes kendi sırasını seçsin.</p>
+<input id="yaz" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Tabela yazısı" placeholder="Tabelada ne yazsın?">
+<fieldset><legend>Kaç telefon var?</legend><div class="s" id="kac"></div></fieldset>
+<fieldset><legend>Bu telefon soldan kaçıncı?</legend><div class="s" id="sirada"></div></fieldset>
+<fieldset><legend>Işık rengi</legend><div class="s" id="renk"></div></fieldset>
+<div id="son"><button id="gonder" type="button">Bağlantıyı gönder</button><button id="basla" type="button">Yak</button></div></main>
+<canvas id="tam" hidden role="img"></canvas><div id="ayar" hidden><button id="ge" type="button" aria-label="Yazıyı geri kaydır">◀ Kaydır</button><button id="cik" type="button">Kapat</button><button id="il" type="button" aria-label="Yazıyı ileri kaydır">Kaydır ▶</button></div><p id="de" role="status" hidden></p>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},R=['#ffb000','#ff3b2f','#3dff6e','#4fb8ff','#ffffff',null],RA=['Sarı','Kırmızı','Yeşil','Mavi','Beyaz','Gökkuşağı'],A={y:'',n:2,k:1,r:0},kay=0,M=null,sf=null,uyanik=null;
+/* Telefonlar birbirine bağlanmaz. Hepsi aynı yazıyı, aynı hızda, cihaz saatine göre kaydırır;
+   her biri yalnız kendi sırasına düşen parçayı gösterir. */
+var SATIR=22,HIZ=13,TUR=20;
+function yazi(){return(A.y.trim()||'YAN YANA DUR').toLocaleUpperCase('tr')}
+function maske(){var c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),f='600 '+SATIR*1.22+'px "Barlow Condensed","Arial Narrow",sans-serif';x.font=f;var s=yazi(),w=Math.ceil(x.measureText(s).width)+2;c.width=w;c.height=SATIR+10;x=c.getContext('2d',{willReadFrequently:true});x.font=f;x.fillStyle='#fff';x.textBaseline='alphabetic';x.fillText(s,1,SATIR+3);var d=x.getImageData(0,0,w,c.height).data,m=new Uint8Array(w*c.height);for(var i=0;i<m.length;i++)m[i]=d[i*4+3]>118?1:0;return{w:w,h:c.height,m:m}}
+function lamba(p,renk){var c=document.createElement('canvas');c.width=c.height=Math.ceil(p);var x=c.getContext('2d'),o=p/2,g;if(renk){g=x.createRadialGradient(o,o,0,o,o,o);g.addColorStop(0,'#fff');g.addColorStop(.28,renk);g.addColorStop(.72,renk);g.addColorStop(.8,renk+'55');g.addColorStop(1,renk+'00');x.fillStyle=g;x.fillRect(0,0,p,p)}else{x.fillStyle='#1c1917';x.beginPath();x.arc(o,o,p*.36,0,7);x.fill()}return c}
+var GK=[];function hazirla(c){var r=c.getBoundingClientRect(),D=Math.min(2.5,devicePixelRatio||1),W=Math.round(r.width*D),H=Math.round(r.height*D);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ var sat=c.id==='on'?SATIR+9:W>H?SATIR+12:Math.max(SATIR+12,Math.round(H/W*17)),p=H/sat,k=p+'|'+A.r;if(c.k!==k){c.k=k;c.p=p;c.sat=sat;c.kap=lamba(p);c.ac=(R[A.r]?[R[A.r]]:['#ff3b2f','#ff9d1e','#ffe14a','#3dff6e','#4fb8ff','#c77dff']).map(function(q){return lamba(p,q)});var z=document.createElement('canvas');z.width=W;z.height=H;var x=z.getContext('2d');x.fillStyle='#0b0a0a';x.fillRect(0,0,W,H);for(var j=0;j<sat;j++)for(var i=0;i<W/p;i++)x.drawImage(c.kap,i*p,j*p);c.zem=z}return c}
+function ciz(c,n,k,t){hazirla(c);var x=c.getContext('2d'),p=c.p,sut=Math.ceil(c.width/p),boy=M.w+n*TUR,pos=Math.floor(t*HIZ),bas=(k-1)*(Math.floor(c.width/p)+1),ust=Math.floor((c.sat-M.h)/2)-(c.id==='on'?0:1),cok=c.ac.length>1;x.globalCompositeOperation='source-over';x.drawImage(c.zem,0,0);x.globalCompositeOperation='lighter';
+ for(var i=0;i<sut;i++){var g=i+bas,s=((g+pos-n*TUR)%boy+boy)%boy,L=cok?c.ac[(Math.floor((g+pos)/9)%6+6)%6]:c.ac[0];if(s<M.w)for(var j=0;j<M.h;j++)if(M.m[j*M.w+s])x.drawImage(L,i*p,(ust+j)*p);
+  /* koşan ışıklar: telefondan telefona geçer */
+  if(((g-pos)%6+6)%6<2){for(var q=0;q<(c.sat>SATIR+20?2:1);q++){if(c.id!=='on'){x.drawImage(L,i*p,q*p);x.drawImage(L,i*p,(c.sat-1-q)*p)}}}}}
+var acik=false;function kare(){requestAnimationFrame(kare);if(!M||document.hidden)return;var t=Date.now()/1000+kay;if(acik)ciz($('tam'),A.n,A.k,t);else ciz($('on'),1,1,t)}
+/* ---- kurulum ---- */
+function dizi(id,n,f,ic,sec){var e=$(id);e.innerHTML='';for(var i=0;i<n;i++)(function(i){var b=document.createElement('button');b.type='button';ic(b,i);b.setAttribute('aria-pressed',sec(i));b.onclick=function(){f(i);goster()};e.appendChild(b)})(i)}
+function goster(){if(A.k>A.n)A.k=A.n;document.documentElement.style.setProperty('--r',R[A.r]||'#ff9d1e');dizi('kac',6,function(i){A.n=i+1},function(b,i){b.textContent=i+1},function(i){return A.n===i+1});dizi('sirada',A.n,function(i){A.k=i+1},function(b,i){b.textContent=i+1},function(i){return A.k===i+1});dizi('renk',6,function(i){A.r=i},function(b,i){b.style.setProperty('--x',R[i]||'#ff3b2f');if(!R[i])b.style.background='conic-gradient(#ff3b2f,#ffe14a,#3dff6e,#4fb8ff,#c77dff,#ff3b2f) center/30px 30px no-repeat,'+(A.r===5?'#6b615a':'#2a2624');b.setAttribute('aria-label',RA[i])},function(i){return A.r===i});M=maske()}
+function kod(){var b=new TextEncoder().encode(yazi()),s='';b.forEach(function(q){s+=String.fromCharCode(q)});return'#'+A.n+A.r+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function oku(){try{var h=location.hash,n=+h[1],r=+h[2];if(!(n>=1&&n<=6&&r>=0&&r<6))return false;var y=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(h.slice(3).replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)})).slice(0,60);if(!y)return false;A={y:y,n:n,k:Math.min(2,n),r:r};$('yaz').value=y;return true}catch(e){return false}}
+var dz;function de(s,ms){clearTimeout(dz);$('de').textContent=s;$('de').hidden=!s;if(s)dz=setTimeout(function(){$('de').hidden=true},ms||4000)}
+$('yaz').oninput=function(){A.y=this.value;M=maske()};$('yaz').onkeydown=function(e){if(e.key==='Enter')this.blur()};
+$('gonder').onclick=function(){if(!A.y.trim()){$('yaz').focus();return de('Önce tabelanın yazısını yaz.')}var u=location.origin+location.pathname+kod();function kop(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){de('Bağlantı kopyalandı. Yanındakilere gönder.')},function(){prompt('Bağlantıyı kopyala',u)})}if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'Dev tabela',text:'Aç, sıranı seç, telefonunu yanıma koy:',url:u}).catch(function(e){if(e.name!=='AbortError')kop()});else kop()};
+function uyan(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){uyanik=w}).catch(function(){})}catch(e){}}
+$('basla').onclick=function(){acik=true;$('tam').hidden=false;$('tam').setAttribute('aria-label','Kayan yazı: '+yazi());uyan();var d=document.documentElement;try{var f=d.requestFullscreen&&d.requestFullscreen();f&&f.catch(function(){})}catch(e){}de(A.n>1?A.k+'. telefon. Yazı atlıyorsa ekrana dokunup kaydır.':'Kapatmak için ekrana dokun.',4500)};
+$('tam').onclick=function(){$('ayar').hidden=!$('ayar').hidden;$('ge').hidden=$('il').hidden=A.n<2;de('')};
+function kapat(){acik=false;$('tam').hidden=$('ayar').hidden=true;if(uyanik){uyanik.release();uyanik=null}if(document.fullscreenElement)document.exitFullscreen()}
+$('cik').onclick=kapat;$('ge').onclick=function(){kay-=1/HIZ};$('il').onclick=function(){kay+=1/HIZ};addEventListener('keydown',function(e){if(e.key==='Escape'&&acik)kapat()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&acik)uyan()});addEventListener('hashchange',function(){if(oku())goster()});
+if(oku())de('Bağlantı geldi. Sıranı seç, Yak’a bas.',5000);goster();requestAnimationFrame(kare);if(document.fonts)document.fonts.load('600 30px "Barlow Condensed"','AĞİŞ').then(function(){M=maske()});
+})();
+</script></body></html>
