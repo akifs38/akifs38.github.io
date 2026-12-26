@@ -25,4 +25,5 @@ body:not(.kolay):not(.fare) #yaz{max-width:min(560px,100vw - 332px - 2*var(--sol
 .seyir #oyun>:not(#yaz):not(#dur){visibility:hidden}.seyir #yaz{top:auto!important;bottom:calc(26px + var(--alt))}
 /* ok tuşları, oyun kolu ve televizyon kumandasıyla gezerken seçili öğe */
 body.gez .per :focus{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #0b1822}
+@media(max-width:600px) and (orientation:landscape){#dum{width:136px}}
 @media(prefers-reduced-motion:reduce){.d{transition:none}}
