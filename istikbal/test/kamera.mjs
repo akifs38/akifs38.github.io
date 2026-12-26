@@ -1,0 +1,11 @@
+/* Uçuş kamerası sınaması: node istikbal/test/kamera.mjs */
+import * as T from '../lib/three.module.min.js';
+import { UcusKamera } from '../js/kamera.js?v=5';
+let kotu = 0; const de = (ad, ok, d) => { if (!ok) kotu++; console.log((ok ? 'tamam ' : 'HATA  ') + ad + '  ' + d); };
+const uc = (fps, sn, yol, h = () => -1e4, tip = 0) => { const K = new UcusKamera(h), k = new T.PerspectiveCamera, U = { hiz: 0, sars: 0, g: 1, w: new T.Vector3, v: new T.Vector3, k: { ab: 0 }, yerde: false }, gp = new T.Vector3, gq = new T.Quaternion, iz = []; let enk = 1e9; for (let i = 0; i <= Math.round(sn * fps); i++) { const t = i / fps; yol(t, gp, gq, U); K.oyna(k, U, gp, gq, { tip, bak: { x: 0, y: 0 }, dt: i ? 1 / fps : 0, sure: t, dik: 0, takip: 14.5, goz: gp, sarsma: 1 }); enk = Math.min(enk, k.position.y - h(k.position.x, k.position.z)); if (Math.abs(t * 2 - Math.round(t * 2)) < 1e-6) iz.push([k.position.clone().sub(gp), k.quaternion.clone(), k.fov]); } return { iz, enk, k, gp, gq }; };
+const eu = new T.Euler(0, 0, 0, 'YXZ');
+const yalpa = (t, p, q, U) => { p.set(200 * t, 3000, 0); U.v.set(200, 0, 0); U.hiz = 200; q.setFromEuler(eu.set(.2 * Math.sin(t), -1.57 + .3 * Math.sin(t * .7), 1.1 * Math.sin(t * 1.9))); };
+const A = uc(120, 8, yalpa); for (const f of [30, 60]) { const B = uc(f, 8, yalpa); let d = 0, a = 0; A.iz.forEach((x, i) => { d = Math.max(d, x[0].distanceTo(B.iz[i][0])); a = Math.max(a, x[1].angleTo(B.iz[i][1])); }); de(`${f} ve 120 FPS aynı yolu verir`, d < .15 && a < .01, `en çok ${d.toFixed(3)} m, ${(a * 57.3).toFixed(2)}°`); }
+{ const B = uc(60, 6, (t, p, q, U) => { p.set(0, 3000, 0); U.hiz = 100; q.setFromEuler(eu.set(0, 0, t > 1 ? 1 : 0)); }); const K = B.k.quaternion.angleTo(B.gq.clone().multiply(new T.Quaternion().setFromEuler(eu.set(-.1, 0, 0)))); de('basamakta aşmadan oturur', K < .01, (K * 57.3).toFixed(3) + '°'); }
+{ const h = (x, z) => 1200 * Math.exp(-((x - 1500) ** 2) / 5e5) + 30 * Math.sin(x * .02) * Math.cos(z * .013), B = uc(30, 14, (t, p, q, U) => { const x = 210 * t; p.set(x, h(x, 0) + 14, 0); const e = (h(x + 5, 0) - h(x - 5, 0)) / 10; U.v.set(210, 210 * e, 0); U.hiz = U.v.length(); q.setFromEuler(eu.set(Math.atan(e), -1.5708, 0)); }, h); de('alçak uçuşta kamera araziye girmez', B.enk > .99, `en az pay ${B.enk.toFixed(2)} m`); }
+console.log(kotu ? kotu + ' HATA' : 'Hepsi tamam'); process.exit(kotu ? 1 : 0);
