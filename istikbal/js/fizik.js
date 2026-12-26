@@ -1,7 +1,7 @@
 /* Uçuş fiziği: 6 serbestlik derecesi, hücum açısına bağlı taşıma ve sürükleme, tutunma kaybı, yer tepkisi.
    Gövde ekseni: burun -Z, sağ +X, yukarı +Y. SI birimleri. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, rast } from './dunya.js?v=4';
+import { yukseklik, rast } from './dunya.js?v=5';
 /* Sabit adım: aynı kumanda her cihazda ve her kare hızında aynı uçuşu verir. */
 export const ADIM = 1 / 120;
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);

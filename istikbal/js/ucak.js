@@ -1,6 +1,6 @@
 /* Uçaklar: özgün tasarım, tamamı kodla. Gövde ekseni: burun -Z, sağ +X, yukarı +Y. */
 import * as T from '../lib/three.module.min.js';
-import { rast } from './dunya.js?v=4';
+import { rast } from './dunya.js?v=5';
 const duzKapak = (w, a, b, n) => { const s = new T.Shape; for (let i = 0; i <= 40; i++) { const t = i / 40 * 6.2832, c = Math.cos(t), q = Math.sin(t), x = w * Math.sign(c) * Math.abs(c) ** (2 / n), y = (q > 0 ? a : b) * Math.sign(q) * Math.abs(q) ** (2 / n); i ? s.lineTo(x, y) : s.moveTo(x, y); } return new T.ShapeGeometry(s).rotateY(Math.PI); };
 const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 /* kesitlerden gövde: [z, cy, yarı genişlik, üst, alt, keskinlik, cx] */

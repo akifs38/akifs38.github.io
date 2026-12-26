@@ -1,7 +1,7 @@
 /* Uçuş fiziği sınaması. Tarayıcı istemez:  node istikbal/test/ucus.mjs
    Düz bir zeminde uçurur; sınırların dışına çıkan her değer hata verir. */
 globalThis.self ??= globalThis;
-const { Ucus, TIP, ADIM } = await import('../js/fizik.js?v=4'), { VERI, BOLGE } = await import('../js/dunya.js?v=4');
+const { Ucus, TIP, ADIM } = await import('../js/fizik.js?v=5'), { VERI, BOLGE } = await import('../js/dunya.js?v=5');
 for (const a in BOLGE) VERI.h[a] = new Float32Array(BOLGE[a].n ** 2).fill(1000);
 let kotu = 0; const f = (x, n = 1) => +(+x).toFixed(n);
 const bak = (ad, x, alt, ust, birim = '') => { const ok = x >= alt && x <= ust; if (!ok) kotu++; console.log(`${ok ? 'tamam' : 'HATA '}  ${ad}: ${f(x, 3)} ${birim}  [${alt} … ${ust}]`); };
