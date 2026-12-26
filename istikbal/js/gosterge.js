@@ -26,6 +26,9 @@ function kur(d, U) {
   const [mc, m] = tuval(2 * mr + 4, 2 * mr + 4, d); L.harita = mc; L.hg = m;
 }
 
+/* göstergenin kapladığı dikdörtgenler [sol, üst, sağ, alt]: düğme sınaması bununla denetler */
+export const hudYer = () => L && { harita: [L.mx - L.mr - 2, L.my - L.mr - 2, L.mx + L.mr + 2, L.my + L.mr + 2], 'üst şerit': [L.cx - L.yar, L.y, L.cx + L.yar, L.y + L.h], ...(L.sg && { 'görev sayacı': L.sg }) };
+
 export function hudCiz(X) {
   const { O, durum, kamT, gq, K } = X; g = X.hudG; if (durum !== 'uc' || O.seyir || O.hudYok) { if (!temiz) g.clearRect(0, 0, X.W, X.H); temiz = !O?.hudYok; return; } temiz = false; W = X.W; H = X.H; s = X.S; C = X.C; gp = X.gp; const U = O.U, a = U.aci(gq), k = C.kam, t = X.sure_, d = g.canvas.width / W; g.clearRect(0, 0, W, H); kur(d, U); const { dik, cx, y } = L, ic = kamT === 1, son = v => az.matches || t % (2 * v) < v * 1.3; pv.makeRotationFromQuaternion(qi.copy(k.quaternion).invert()).premultiply(k.projectionMatrix);
 
@@ -41,7 +44,7 @@ export function hudCiz(X) {
   /* ---- harita ---- */
   const { mx, my, mr } = L; if (t - L.ht > .08 || t < L.ht || !L.ht) { L.ht = t; const h = L.hg, m = mr + 2; h.clearRect(0, 0, 2 * m, 2 * m); h.save(); h.beginPath(); h.arc(m, m, mr, 0, 7); h.clip(); haritaCiz(h, m, m, mr, gp.x, gp.z, a.yon, cl(4000 + U.yuk * 2.5, 5000, 16000), [...O.isaret, ...(O.hedef ? [O.hedef] : []), ...O.dusman.map(d => ({ x: d.p.x, z: d.p.z, kare: 1, b: 4 }))]); h.restore(); h.strokeStyle = '#ffffffd0'; h.lineWidth = 1.6; h.beginPath(); h.arc(m, m, mr, 0, 7); h.stroke(); } g.drawImage(L.harita, mx - mr - 2, my - mr - 2, 2 * mr + 4, 2 * mr + 4);
   /* görevin sayacı: yan tutuşta düğmelerin altında, dikte haritanın yanında */
-  if (O.sag) { const u = O.sag.length + O.sag2; if (L.su !== u) { L.su = u; F(22, 700); const w = g.measureText(O.sag).width; F(13); L.sw = Math.ceil(Math.max(w, g.measureText(O.sag2).width)) + 20 * s; } const w = L.sw, h = 43 * s, x = dik ? mx + mr + 10 : W - Ey.r - 12 - w, yy = dik ? my - h / 2 : Ey.u + 64, e = 6 * s, m = x + w - 10 * s; g.fillStyle = LEVHA; g.beginPath(); g.moveTo(x + e, yy); g.lineTo(x + w, yy); g.lineTo(x + w - (dik ? e : 0), yy + h); g.lineTo(x, yy + h); g.fill(); F(22, 700); Z(O.sag, dik ? x + 11 * s : m, yy + 21 * s, '#fff', dik ? 'left' : 'right'); F(13); Z(O.sag2, dik ? x + 11 * s : m, yy + 37 * s, BUZ, dik ? 'left' : 'right'); }
+  L.sg = null; if (O.sag) { const u = O.sag.length + O.sag2; if (L.su !== u) { L.su = u; F(22, 700); const w = g.measureText(O.sag).width; F(13); L.sw = Math.ceil(Math.max(w, g.measureText(O.sag2).width)) + 20 * s; } const w = L.sw, h = 43 * s, x = dik ? mx + mr + 10 : W - Ey.r - 12 - w, yy = dik ? my - h / 2 : Ey.u + 64, e = 6 * s, m = x + w - 10 * s; L.sg = [x, yy, x + w, yy + h]; g.fillStyle = LEVHA; g.beginPath(); g.moveTo(x + e, yy); g.lineTo(x + w, yy); g.lineTo(x + w - (dik ? e : 0), yy + h); g.lineTo(x, yy + h); g.fill(); F(22, 700); Z(O.sag, dik ? x + 11 * s : m, yy + 21 * s, '#fff', dik ? 'left' : 'right'); F(13); Z(O.sag2, dik ? x + 11 * s : m, yy + 37 * s, BUZ, dik ? 'left' : 'right'); }
   if (U.bitti) return bitir();
 
   /* ---- ufuk, uçuş yolu, nişan ---- */
