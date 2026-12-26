@@ -1,7 +1,7 @@
 /* Yer üstü: binalar, ağaçlar, havaalanı, peribacaları, balonlar. Hepsi ortak ışık ve hava perspektifiyle çizilir. */
 import * as T from '../lib/three.module.min.js';
-import { GLSL, U, yukseklik, sinif, rast, PIST, pistDunya, isik, BOLGE, VERI, yolda } from './dunya.js?v=3';
-import { yahyaliKur, trafikOyna, yakinlik, catiGeo, ustGeo } from './yahyali.js?v=3';
+import { GLSL, U, yukseklik, sinif, rast, PIST, pistDunya, isik, BOLGE, VERI, yolda } from './dunya.js?v=4';
+import { yahyaliKur, trafikOyna, yakinlik, catiGeo, ustGeo } from './yahyali.js?v=4';
 const V = `
 attribute vec4 aA,aB;attribute vec3 aC;varying vec3 vR,vN,vC,vY,vO;varying float vT;uniform float uUzak;
 #if defined(AGAC)||defined(UCURUM)

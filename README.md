@@ -28,7 +28,9 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 | `sw.js` | Çevrimdışı kopya. Yalnız kök, `/egitim/`, `/3b/`, `/kuslar/`, `/kimlik/`, `/yazi/`, `/gorsel/` ve `OYUN` listesindeki sayfalar |
 | `eski/` | Önceki sürüm: üyelik, yönetici sayfası, mekanik kartlar, 3B pano ve robot |
 
-`/stok`, `/kaplama` ve `/istikbal` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.
+`/stok` ve `/kaplama` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.
+
+`istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node istikbal/test/ucus.mjs`. Telefonda ölçüm: adresin sonuna `?olcum`.
 
 ## Eğitim bölümü
 

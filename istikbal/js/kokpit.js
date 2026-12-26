@@ -1,7 +1,7 @@
 /* Kokpit içi: gösterge paneli, çalışan ekranlar, yansıtıcı cam */
 import * as T from '../lib/three.module.min.js';
-import { VERI, BOLGE } from './dunya.js?v=3';
-import { govde } from './ucak.js?v=3';
+import { VERI, BOLGE } from './dunya.js?v=4';
+import { govde } from './ucak.js?v=4';
 export function kokpit(tur) { const G = new T.Group, S = (c, r = .8, k = 0, e = {}) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: k, ...e }), m = (g, a, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, a); o.position.set(x, y, z); G.add(o); return o; }, B = (...a) => new T.BoxGeometry(...a), koyu = S('#1a1d20', .92), gri = S('#33393d', .75), dug = S('#0d0f10', .5);
   const c = G.tuval = document.createElement('canvas'); c.width = 768; c.height = 256; G.g = c.getContext('2d'); const t = G.doku = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter;
   const p = new T.Group; p.position.set(0, -.335, -.60); p.rotation.x = -.30; G.add(p); const pm = (g, a, x, y, z) => { const o = new T.Mesh(g, a); o.position.set(x, y, z); p.add(o); return o; }; pm(B(.80, .36, .04), koyu, 0, 0, 0); const em = new T.MeshStandardMaterial({ color: '#050607', roughness: .14, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.7 });
