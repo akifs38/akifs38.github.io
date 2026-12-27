@@ -1,9 +1,11 @@
 <?php
 /* Çevrimiçi oyunun santrali: kim açık, kime ne mesaj var. Uçuş verisi telefonlar arasında doğrudan gider;
    doğrudan bağlanamayan iki oyuncunun paketleri de buradan geçer (r isteği).
-   Veritabanı yok: hepsi birkaç küçük dosyada ve saniyeler içinde silinir. Kalıcı kayıt tutulmaz.
+   Veritabanı yok, birkaç küçük dosya var. Açık olanlar ve mesajlar saniyeler içinde silinir.
+   Kalıcı olan yalnız oyuncu defteridir (cevrim-veri/oyuncular.php): ad, son görülme, uçuşta geçen süre. KAYIT_SURE dolunca silinir; internet adresi yazılmaz.
    İstek (JSON): g gizli anahtar (32 onaltılık, sekmeye özel). Herkesin gördüğü kimlik bunun özetidir, bu yüzden başkasının kutusu okunamaz.
-     yoklama:  {g, a ad, d durum, z 1 ise listede görünme, m [[kime, içerik]...]}  ->  {ben, L [[kimlik, ad, durum]...], m [[kimden, ad, içerik]...], yok [kimlik...]}
+     yoklama:  {g, a ad, d durum, z 1 ise listede görünme, n cihazın kalıcı anahtarı, u 1 ise şu an uçuyor, h 1 ise defteri de ver, m [[kime, içerik]...]}
+                 ->  {ben, sure benim toplam sn, L [[kimlik, ad, durum, toplam sn]...], E [[ad, kaç sn önce, toplam sn]...] (yalnız h ile), m [[kimden, ad, içerik]...], yok [kimlik...]}
      aktarma:  {g, r kime, p paket}  ->  {p karşının son paketi ya da null}
      çıkış:    {g, c 1} */
 ini_set('display_errors', '0');
@@ -15,6 +17,9 @@ const SURE = 16;        /* bu kadar saniye ses çıkarmayan listeden düşer */
 const MESAJ_SURE = 30;  /* okunmayan mesajın ömrü */
 const EN_COK = 100;     /* aynı anda açık oyuncu */
 const AYNI_ADRES = 20;  /* tek internet adresinden */
+const KAYIT_SURE = 90 * 86400; /* bu kadar süredir gelmeyen defterden silinir */
+const KAYIT_COK = 400;  /* defterdeki oyuncu */
+const ESKI_COK = 30;    /* listede gösterilen eski oyuncu */
 
 function son($v, $kod = 200) { http_response_code($kod); echo json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE); exit; }
 
@@ -28,15 +33,14 @@ if (!is_array($q) || !is_string($q['g'] ?? null) || !preg_match('/^[a-f0-9]{32}$
 $ben = substr(hash('sha256', 'gok:' . $q['g']), 0, 12);
 $kimlik = function ($k) { return is_string($k) && preg_match('/^[a-f0-9]{12}$/', $k) === 1; };
 
-/* yazılabilen klasör: önce sunucunun geçici alanı, olmazsa oyunun yanında web'e kapalı klasör */
-function yer() {
-  $t = rtrim(sys_get_temp_dir(), '/') . '/gok-cevrim-' . substr(md5(__DIR__), 0, 10);
-  if ((@is_dir($t) || @mkdir($t, 0700)) && @is_writable($t)) return $t;
-  $t = __DIR__ . '/cevrim-veri';
+/* yazılabilen klasör. gecici: sunucunun geçici alanı; kalici: oyunun yanında web'e kapalı klasör. Biri olmazsa öbürü. */
+function gecici() { $t = rtrim(sys_get_temp_dir(), '/') . '/gok-cevrim-' . substr(md5(__DIR__), 0, 10); return (@is_dir($t) || @mkdir($t, 0700)) && @is_writable($t) ? $t : null; }
+function kalici() {
+  $t = getenv('GOK_VERI') ?: __DIR__ . '/cevrim-veri';
   if (!@is_dir($t)) { if (!@mkdir($t, 0700)) return null; @file_put_contents($t . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); @file_put_contents($t . '/index.html', ''); }
   return @is_writable($t) ? $t : null;
 }
-$yer = yer();
+$yer = gecici() ?? kalici();
 if (!$yer) son(['hata' => 'yer'], 500);
 $simdi = microtime(true);
 $dosya = $yer . '/acik.json';
@@ -60,8 +64,14 @@ if ($aktar) {
   son(['p' => $p]);
 }
 
+/* defter: başındaki satır yüzünden adresten açılsa da boş görünür. Yazma acik.json kilidi altında ve yer değiştirerek yapılır, yarım kalmaz. */
+const BAS = "<?php exit; ?>\n";
+$defter = (kalici() ?? $yer) . '/oyuncular.php';
+$D = []; $oku = true;
+if (is_file($defter)) { $h = @file_get_contents($defter); $D = $h === false ? null : json_decode(substr($h, strlen(BAS)), true); if (!is_array($D)) { $D = []; $oku = false; } }
+
 foreach ($L as $k => $o) if ($simdi - $o['s'] > SURE) unset($L[$k]);
-$cevap = ['ben' => $ben, 'L' => [], 'm' => [], 'yok' => []];
+$cevap = ['ben' => $ben, 'sure' => 0, 'L' => [], 'm' => [], 'yok' => []];
 if (!empty($q['c'])) unset($L[$ben]);
 else {
   $ip = substr(hash('sha256', 'gok-ip:' . date('Ymd') . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 10);
@@ -74,7 +84,17 @@ else {
   $ad = trim((string) preg_replace('/[^\p{L}\p{N} ._-]+/u', '', $ad));
   $ad = preg_match('/^.{1,14}/u', $ad, $e) ? trim($e[0]) : '';
   $d = in_array($q['d'] ?? '', ['m', 'u', 'e'], true) ? $q['d'] : 'm';
-  $L[$ben] = ['a' => $ad !== '' ? $ad : 'Pilot', 'd' => $d, 'z' => empty($q['z']) ? 0 : 1, 's' => $simdi, 'i' => $ip, 'm' => $L[$ben]['m']];
+  $L[$ben] = ['a' => $ad !== '' ? $ad : 'Pilot', 'd' => $d, 'z' => empty($q['z']) ? 0 : 1, 's' => $simdi, 'i' => $ip, 'm' => $L[$ben]['m'], 'n' => ''];
+  if (is_string($q['n'] ?? null) && preg_match('/^[a-f0-9]{32}$/', $q['n']) && $ad !== '') {
+    $n = 'k' . substr(hash('sha256', 'gok-kisi:' . $q['n']), 0, 16); $r = $D[$n] ?? null; $L[$ben]['n'] = $n;
+    /* süre iki yoklamanın arasından sayılır: ikisinde de uçuyorsa. Kopan bağlantının arası sayılmaz. */
+    $ek = $r && $r['u'] && !empty($q['u']) ? $simdi - $r['s'] : 0;
+    $D[$n] = ['a' => $ad, 's' => round($simdi, 1), 't' => round(($r['t'] ?? 0) + ($ek > 0 && $ek < SURE ? $ek : 0), 1), 'u' => empty($q['u']) ? 0 : 1, 'z' => $L[$ben]['z']];
+    if (count($D) > KAYIT_COK) { uasort($D, function ($a, $b) { return $b['s'] <=> $a['s']; }); $D = array_slice($D, 0, KAYIT_COK, true); }
+    foreach ($D as $k => $o) if ($simdi - $o['s'] > KAYIT_SURE) unset($D[$k]);
+    if ($oku) { $g = $defter . '.yeni'; if (@file_put_contents($g, BAS . json_encode($D, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)) !== false) @rename($g, $defter); }
+    $cevap['sure'] = (int) $D[$n]['t'];
+  }
   foreach (array_slice(is_array($q['m'] ?? null) ? $q['m'] : [], 0, 8) as $m) {
     if (!is_array($m) || !$kimlik($m[0] ?? null) || !is_string($m[1] ?? null) || strlen($m[1]) > 9000) continue;
     if (!isset($L[$m[0]]) || $m[0] === $ben) { $cevap['yok'][] = $m[0]; continue; }
@@ -84,7 +104,12 @@ else {
   }
   foreach ($L[$ben]['m'] as $m) if ($simdi - $m[3] < MESAJ_SURE) $cevap['m'][] = [$m[0], $m[1], $m[2]];
   $L[$ben]['m'] = [];
-  foreach ($L as $k => $o) if ((string) $k !== $ben && !$o['z']) $cevap['L'][] = [(string) $k, $o['a'], $o['d']];
+  foreach ($L as $k => $o) if ((string) $k !== $ben && !$o['z']) $cevap['L'][] = [(string) $k, $o['a'], $o['d'], (int) ($D[$o['n'] ?? '']['t'] ?? 0)];
+  if (!empty($q['h'])) {
+    $acik = array_filter(array_column($L, 'n')); $E = array_filter($D, function ($o, $k) use ($acik) { return !$o['z'] && !in_array($k, $acik, true); }, ARRAY_FILTER_USE_BOTH);
+    uasort($E, function ($a, $b) { return $b['s'] <=> $a['s']; }); $cevap['E'] = [];
+    foreach (array_slice($E, 0, ESKI_COK) as $o) $cevap['E'][] = [$o['a'], (int) max(0, $simdi - $o['s']), (int) $o['t']];
+  }
 }
 rewind($f); ftruncate($f, 0); fwrite($f, json_encode($L ?: new stdClass, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)); fflush($f);
 flock($f, LOCK_UN); fclose($f);

@@ -5,8 +5,8 @@ const URL_ = new URL('../cevrim.php', import.meta.url), BUZ = [{ urls: ['stun:st
 const yolla = (v, ek = {}) => fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v), cache: 'no-store', ...ek });
 
 export class Santral {
-  /* durum(): {a ad, d 'm' menüde | 'u' uçuyor | 'e' eşli, z gizli}; liste(L), mesaj(kimden, ad, içerik), yok(kimlik), acik(evet mi) */
-  constructor(o) { Object.assign(this, o); this.kutu = []; this.L = []; this.ben = ''; this.var_ = null; this.hata = 0; this.hizli = 0; let g; try { g = sessionStorage.getItem('gok-anahtar'); } catch { } if (!/^[a-f0-9]{32}$/.test(g || '')) { g = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); try { sessionStorage.setItem('gok-anahtar', g); } catch { } } this.g = g;
+  /* durum(): {a ad, d 'm' menüde | 'u' uçuyor | 'e' eşli, z gizli, n cihaz, u uçuyor, h defteri de iste}; E eski oyuncular, sure benim toplam sürem (sn); liste(L), mesaj(kimden, ad, içerik), yok(kimlik), acik(evet mi) */
+  constructor(o) { Object.assign(this, o); this.kutu = []; this.L = []; this.E = []; this.sure = 0; this.ben = ''; this.var_ = null; this.hata = 0; this.hizli = 0; let g; try { g = sessionStorage.getItem('gok-anahtar'); } catch { } if (!/^[a-f0-9]{32}$/.test(g || '')) { g = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); try { sessionStorage.setItem('gok-anahtar', g); } catch { } } this.g = g;
     document.addEventListener('visibilitychange', () => document.hidden ? this.cik() : this.simdi()); addEventListener('pagehide', () => this.cik()); addEventListener('pageshow', e => e.persisted && this.simdi()); }
   at(k, v) { this.kutu.push([k, JSON.stringify(v)]); this.simdi(); }
   /* bağlantı kurulurken sık yokla */
@@ -15,7 +15,7 @@ export class Santral {
   cik() { clearTimeout(this.z); if (this.var_) navigator.sendBeacon?.(URL_, JSON.stringify({ g: this.g, c: 1 })); }
   async tur() {
     if (this.is || document.hidden) return; this.is = 1; this.yine = 0; const m = this.kutu.splice(0, 8);
-    try { const s = AbortSignal.timeout?.(9000), c = await yolla({ g: this.g, ...this.durum(), m }, { signal: s }); if (!c.ok) throw c.status; const v = await c.json(); if (!Array.isArray(v.L)) throw 0; this.hata = 0; this.ben = v.ben; this.L = v.L.map(([k, a, d]) => ({ k, a, d })); if (!this.var_) { this.var_ = true; this.acik(true); } this.liste(this.L); for (const k of v.yok) this.yok(k); for (const [k, a, i] of v.m) { let q; try { q = JSON.parse(i); } catch { continue; } if (q && typeof q === 'object') this.mesaj(k, a, q); } }
+    try { const s = AbortSignal.timeout?.(9000), c = await yolla({ g: this.g, ...this.durum(), m }, { signal: s }); if (!c.ok) throw c.status; const v = await c.json(); if (!Array.isArray(v.L)) throw 0; this.hata = 0; this.ben = v.ben; this.L = v.L.map(([k, a, d, t]) => ({ k, a, d, t: +t || 0 })); this.sure = +v.sure || 0; if (Array.isArray(v.E)) this.E = v.E.map(([a, s, t]) => ({ a, s: +s || 0, t: +t || 0 })); if (!this.var_) { this.var_ = true; this.acik(true); } this.liste(this.L); for (const k of v.yok) this.yok(k); for (const [k, a, i] of v.m) { let q; try { q = JSON.parse(i); } catch { continue; } if (q && typeof q === 'object') this.mesaj(k, a, q); } }
     catch { this.kutu.unshift(...m); if (this.kutu.length > 24) this.kutu.length = 0; if (++this.hata > 1 && this.var_ !== false) { this.var_ = false; this.L = []; this.acik(false); } }
     this.is = 0; if (document.hidden) return; clearTimeout(this.z); this.z = setTimeout(() => this.tur(), this.yine || this.kutu.length ? 60 : this.hata ? Math.min(6e4, 4000 * 2 ** this.hata) : performance.now() < this.hizli ? 600 : this.ara());
   }

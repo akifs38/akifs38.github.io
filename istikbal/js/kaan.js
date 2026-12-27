@@ -1,8 +1,8 @@
 /* KAAN: iki motorlu, düşük görünürlüklü savaş uçağı. Tamamı kodla; ölçüler herkese açık bilgilerden (boy 21, açıklık 14, yükseklik 6 m dolayı).
    Gövde ekseni: burun -Z, sağ +X, yukarı +Y. Yalnız sağ yarı yazılır, sol yarı aynadan gelir. */
 import * as T from '../lib/three.module.min.js';
-import { rast, yukseklik, PIST } from './dunya.js?v=7';
-import { sure, yonu, ZIRVE } from './gorev.js?v=7';
+import { rast, yukseklik, PIST } from './dunya.js?v=8';
+import { sure, yonu, ZIRVE } from './gorev.js?v=8';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, kar = (a, b, t) => a + (b - a) * t;
 /* satırları z'ye göre dizili tablodan ara değer: taşma yapmayan küp eğri */
 const egri = S => { const n = S.length, E = S[0].map((_, c) => { const d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((S[i + 1][c] - S[i][c]) / (S[i + 1][0] - S[i][0])); for (let i = 0; i < n; i++) m.push(!i ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); return m; }); return z => { let i = 0; while (i < n - 2 && z > S[i + 1][0]) i++; const a = S[i], b = S[i + 1], h = b[0] - a[0], t = cl((z - a[0]) / h, 0, 1), t2 = t * t, t3 = t2 * t; return a.map((v, c) => v * (2 * t3 - 3 * t2 + 1) + E[c][i] * h * (t3 - 2 * t2 + t) + b[c] * (3 * t2 - 2 * t3) + E[c][i + 1] * h * (t3 - t2)); }; };

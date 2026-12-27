@@ -3,11 +3,11 @@
    Kim karar verir: mermi isabetine atan (ne görüyorsa onu vurur), füzeden kaçışa ve cana hedef olan, yarış süresine herkes kendisi.
    ana.js kancaları: g.kur, g.bekle (başlamadan önce sayar), g.adim, g.kaza, g.hud, g.fuzeAtildi, g.temizle. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, pistDunya } from './dunya.js?v=7';
-import { FILO } from './filo.js?v=7';
-import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=7';
-import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=7';
-import { Santral, Hat } from './ag.js?v=7';
+import { yukseklik, pistDunya } from './dunya.js?v=8';
+import { FILO } from './filo.js?v=8';
+import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=8';
+import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=8';
+import { Santral, Hat } from './ag.js?v=8';
 const $ = s => document.querySelector(s), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, simdi = () => performance.now(), Y = (x, k = 100) => Math.round(x * k) / k;
 const CAN = 12, FUZE_HASAR = 8, KAC = 3 /* kaç düşüren kazanır */, EN_UZUN = 360, DAVET = 25;
 export const KIP = {
@@ -131,7 +131,7 @@ function mesaj(k, ad, q) {
   if (q.t === 's') { if (M?.kim === k && q.n === M.n && q.s) M.hat.sdp(q.s); return; }
   if (q.t === 'd') { const s = q.sec || {}; if (typeof q.n !== 'string' || !(Object.hasOwn(KIP, q.mod)) || !Object.hasOwn(FILO, q.ucak) || !Object.hasOwn(SAAT, s.saat) || !Object.hasOwn(HAVA, s.hava) || !Object.hasOwn(MEV, s.mevsim) || !Object.hasOwn(DN.bas[1], s.bas)) return; const hayir = () => S.at(k, { t: 'h', n: q.n });
     /* aynı anda birbirini çağıranlar: küçük kimliğin daveti geçerli */ if (davet.has(k)) { if (S.ben < k) return; iptal(k); return kabul(k, ad, q); }
-    if (M || kart || K.gizli || simdi() - (red.get(k) ?? -1e9) < 45e3) return hayir();
+    if (M || kart || K.gizli || !K.adV || simdi() - (red.get(k) ?? -1e9) < 45e3) return hayir();
     X.ses.kapi(); try { navigator.vibrate?.([60, 60, 60]); } catch { } kartAc(`${ad} ${KIP[q.mod].soru}`, [['Kabul', () => kabul(k, ad, q), 1], ['Olmaz', () => { red.set(k, simdi()); hayir(); }]], DAVET, hayir); kart.n = q.n; return; }
   if (q.t === 'i') { if (kart?.n === q.n) kartKapa(); else if (M?.n === q.n && !M.basladi) gitti(M, 'Davet kapanmış'); return; }
   const d = davet.get(k); if (!d || d.n !== q.n) { if (q.t === 'k' && M?.n !== q.n) S.at(k, { t: 'i', n: q.n }); return; } clearTimeout(d.z); davet.delete(k);
@@ -147,19 +147,33 @@ function kartKapa() { if (!kart) return; clearTimeout(kart.z); kart = null; $('#
 export function panel(v) { if (v === panelAcik) return; panelAcik = v; $('#ark').hidden = !v; if (v) { $('#menu').hidden = true; $('#ad').value = K.ad; kipYaz(); listeYaz(); S.simdi(); } else if (X.durum === 'menu') $('#menu').hidden = false; }
 function kipYaz() { const k = K.kip in KIP ? K.kip : 'duello'; for (const b of document.querySelectorAll('#kip button')) b.setAttribute('aria-pressed', b.dataset.kip === k); $('#kipa').textContent = KIP[k].kisa; $('#giz').textContent = K.gizli ? 'Beni listede göster' : 'Beni listede gizle'; }
 function sayiYaz() { const n = S.L.length; $('#cvr small').textContent = S.var_ === false ? 'Bağlantı yok' : S.var_ === null ? 'Bakılıyor' : n ? `${n} kişi açık` : 'Şu an kimse yok'; $('#cvr').classList.toggle('var', n > 0); }
+/* 42 dk, 3 sa 5 dk */
+const oynama = sn => { const d = sn / 60 | 0; return d < 60 ? `${d} dk` : `${d / 60 | 0} sa${d % 60 ? ` ${d % 60} dk` : ''}`; };
+const once = sn => sn < 60 ? 'Az önce' : sn < 3600 ? `${sn / 60 | 0} dk önce` : sn < 86400 ? `${sn / 3600 | 0} saat önce` : `${sn / 86400 | 0} gün önce`;
+const baslik = () => { const l = document.createElement('li'); l.className = 'bas'; l.textContent = 'Daha önce oynayanlar'; return l; };
+const eskiSatir = o => { const l = document.createElement('li'), a = document.createElement('span'), i = document.createElement('b'), d = document.createElement('small'); l.className = 'eski'; i.textContent = o.a; d.textContent = `${once(o.s)} açıktı, ${o.t >= 60 ? oynama(o.t) : '1 dk’dan az'} oynadı`; a.append(i, d); l.append(a); return l; };
 function listeYaz() {
-  sayiYaz(); if (!panelAcik) return; const u = $('#acik'), odak = u.contains(document.activeElement) && document.activeElement.dataset.k, L = S.L, bos = $('#acikb'); bos.hidden = L.length > 0;
+  sayiYaz(); if (!panelAcik) return; const u = $('#acik'), odak = u.contains(document.activeElement) && document.activeElement.dataset.k, L = S.L, bos = $('#acikb'); bos.hidden = L.length > 0; $('#top').textContent = S.sure >= 60 ? `Toplam ${oynama(S.sure)} oynadın` : '';
   bos.textContent = S.var_ === false ? (/(^|\.)otomasyonakademi\.com$/.test(location.hostname) ? 'Sunucuya ulaşılamadı, yeniden deneniyor.' : 'Çevrimiçi oyun yalnız otomasyonakademi.com/istikbal adresinde çalışır.') : S.var_ === null ? 'Bakılıyor.' : 'Şu an başka kimse yok. Arkadaşın oyunu açınca adı burada çıkar.';
-  u.replaceChildren(...L.map(o => { const li = document.createElement('li'), a = document.createElement('span'), i = document.createElement('b'), d = document.createElement('small'), b = document.createElement('button'), c = davet.has(o.k); i.textContent = o.ad ?? o.a; d.textContent = not.get(o.k) || (o.d === 'e' ? 'Oyunda' : o.d === 'u' ? 'Uçuyor' : 'Menüde'); a.append(i, d); b.dataset.k = o.k; b.textContent = c ? 'Vazgeç' : 'Davet et'; if (!c) b.className = 'a'; else d.textContent = 'Cevap bekleniyor'; b.disabled = o.d === 'e' && !c; b.setAttribute('aria-label', `${o.a}: ${b.textContent}`); li.append(a, b); return li; })); if (odak) u.querySelector(`[data-k="${odak}"]`)?.focus({ preventScroll: true });
+  u.replaceChildren(...L.map(o => { const li = document.createElement('li'), a = document.createElement('span'), i = document.createElement('b'), d = document.createElement('small'), b = document.createElement('button'), c = davet.has(o.k); i.textContent = o.ad ?? o.a; d.textContent = not.get(o.k) || (o.d === 'e' ? 'Oyunda' : o.d === 'u' ? 'Uçuyor' : 'Menüde') + (o.t >= 60 ? `, ${oynama(o.t)} oynadı` : ''); a.append(i, d); b.dataset.k = o.k; b.textContent = c ? 'Vazgeç' : 'Davet et'; if (!c) b.className = 'a'; else d.textContent = 'Cevap bekleniyor'; b.disabled = o.d === 'e' && !c; b.setAttribute('aria-label', `${o.a}: ${b.textContent}`); li.append(a, b); return li; }), ...(S.var_ && S.E.length ? [baslik(), ...S.E.map(eskiSatir)] : [])); if (odak) u.querySelector(`[data-k="${odak}"]`)?.focus({ preventScroll: true });
 }
 
+/* ---- ad: oyuna ilk girişte zorunlu, sonra saklanır (K.adV: oyuncu kendisi yazdı) ---- */
+/* oynama süresi bu telefona yazılır: rastgele bir numara, kişiyle ilgisi yok */
+const cihaz = () => { if (!/^[a-f0-9]{32}$/.test(K.no || '')) { K.no = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); X.yazK(); } return K.no; };
+const adSuz = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14), adOlur = s => (s.match(/[\p{L}\p{N}]/gu) || []).length > 1;
+/* yazarken oyun tuşları çalışmasın */
+const yazi = (e, gir) => { for (const o of ['keydown', 'keyup']) e.addEventListener(o, q => { if (q.key === 'Enter') gir?.(); else if (q.key !== 'Tab') q.stopPropagation(); }); };
+function isimSor(bitince) { const e = $('#isim'), a = $('#isa'); $('#menu').hidden = true; e.hidden = false; if (document.body.classList.contains('fare')) a.focus(); yazi(a); a.oninput = () => $('#isn').textContent = '';
+  e.firstElementChild.onsubmit = q => { q.preventDefault(); const s = adSuz(a.value); if (!adOlur(s)) { $('#isn').textContent = 'En az iki harf yaz.'; a.focus(); return; } K.ad = s; K.adV = 1; X.yazK(); a.blur(); scrollTo(0, 0); X.ses.ac(); X.ses.tik(); e.hidden = true; $('#menu').hidden = false; bitince(); }; }
+
 export function cokKur(x) {
-  X = x; K = x.K; K.ad ||= 'Pilot ' + (100 + Math.random() * 900 | 0); X.yazK();
-  S = new Santral({ durum: () => ({ a: K.ad, d: M ? 'e' : X.durum === 'menu' ? 'm' : 'u', z: K.gizli ? 1 : 0 }), ara: () => M ? 5000 : panelAcik ? 2000 : X.durum === 'menu' ? 3000 : 4500, liste: listeYaz, acik: listeYaz, mesaj, yok: k => { const d = davet.get(k); if (d) { clearTimeout(d.z); davet.delete(k); bildir(k, 'Ayrılmış'); } } });
+  X = x; K = x.K;
+  S = new Santral({ durum: () => ({ a: K.ad, d: M ? 'e' : X.durum === 'menu' ? 'm' : 'u', z: K.gizli || !K.adV ? 1 : 0, n: K.adV ? cihaz() : '', u: X.durum === 'uc' ? 1 : 0, h: panelAcik ? 1 : 0 }), ara: () => M ? 5000 : panelAcik ? 2000 : X.durum === 'menu' ? 3000 : 4500, liste: listeYaz, acik: listeYaz, mesaj, yok: k => { const d = davet.get(k); if (d) { clearTimeout(d.z); davet.delete(k); bildir(k, 'Ayrılmış'); } } });
   $('#kip').innerHTML = Object.entries(KIP).map(([k, q]) => `<button data-kip="${k}">${q.ad}</button>`).join('');
   $('#kip').onclick = e => { const b = e.target.closest('[data-kip]'); if (!b) return; X.ses.tik(); K.kip = b.dataset.kip; X.yazK(); kipYaz(); };
   $('#acik').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled) return; X.ses.ac(); X.ses.tik(); davet.has(b.dataset.k) ? iptal(b.dataset.k) : cagir(b.dataset.k, S.L.find(o => o.k === b.dataset.k)?.a || 'Pilot'); };
   $('#cvr').onclick = () => { X.ses.ac(); X.ses.tik(); panel(true); }; $('#arkg').onclick = () => panel(false); $('#giz').onclick = () => { K.gizli = !K.gizli; X.yazK(); kipYaz(); S.simdi(); };
-  const ad = $('#ad'); ad.onchange = () => { K.ad = ad.value.replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 14) || K.ad; ad.value = K.ad; X.yazK(); S.simdi(); }; for (const o of ['keydown', 'keyup']) ad.addEventListener(o, e => { if (e.key === 'Enter') ad.blur(); else if (e.key !== 'Tab') e.stopPropagation(); });
-  sayiYaz(); S.simdi(); window.COK = { get M() { return M; }, get S() { return S; }, vur: n => hasar(M, n), panel, cagir, rovans };
+  const ad = $('#ad'); ad.onchange = () => { const s = adSuz(ad.value); if (adOlur(s)) K.ad = s; ad.value = K.ad; X.yazK(); S.simdi(); }; yazi(ad, () => ad.blur());
+  sayiYaz(); if (K.adV) S.simdi(); else isimSor(() => S.simdi()); window.COK = { get M() { return M; }, get S() { return S; }, vur: n => hasar(M, n), panel, cagir, rovans };
 }

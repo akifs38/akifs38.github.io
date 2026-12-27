@@ -1,7 +1,7 @@
 /* Kokpit içi: gösterge paneli, çalışan ekranlar, yansıtıcı cam */
 import * as T from '../lib/three.module.min.js';
-import { VERI, BOLGE } from './dunya.js?v=7';
-import { govde, topla, ortakMat } from './ucak.js?v=7';
+import { VERI, BOLGE } from './dunya.js?v=8';
+import { govde, topla, ortakMat } from './ucak.js?v=8';
 /* sabit parçalar tek çizim: gövde (köşe renkli) + üç ekran + varsa yansıtıcı cam; gaz kolu ve lövye ayrı oynar */
 export function kokpit(tur) { const G = new T.Group, B = (...a) => new T.BoxGeometry(...a), koyu = '#1a1d20', gri = '#33393d', dug = '#0d0f10', L = [], P = [], E = [], SL = (r1, r2, h, n) => new T.CylinderGeometry(r1, r2, h, n), koy = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); G.add(o); return o; };
   const c = G.tuval = document.createElement('canvas'); c.width = 768; c.height = 256; G.g = c.getContext('2d'); const t = G.doku = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter;

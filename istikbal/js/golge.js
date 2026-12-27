@@ -3,7 +3,7 @@
    kaskad : bilgisayar. Yakın ve uzak iki gerçek gölge haritası; duvar, çatı, ağaç ve arazi birbirine gölge düşürür.
    Gölge verenler sahnedeki örnek kümeleridir (sahne.js, Kume). Malzemenin gölge eşi (malzeme.golge) bir kez kurulur. */
 import * as T from '../lib/three.module.min.js';
-import { U, isik, AYAR, yukseklik } from './dunya.js?v=7';
+import { U, isik, AYAR, yukseklik } from './dunya.js?v=8';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), YARI = [230, 1500], P0 = V(), KR = new T.Sphere();
 export class Golge {
   constructor(r, sahne) { this.r = r; this.s = sahne; this.tur = AYAR.golge; this.g = new T.Scene(); this.g.matrixWorldAutoUpdate = false; this.havuz = []; this.surum = -1; this.bek = 0; this.k = new T.OrthographicCamera(-1, 1, 1, -1, 1, 5200); this.n = 0;

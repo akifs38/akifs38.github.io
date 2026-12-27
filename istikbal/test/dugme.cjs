@@ -11,7 +11,7 @@ const sunucu = http.createServer((q, c) => { let p = yol.join(KOK, decodeURIComp
 (async () => {
   await new Promise(r => sunucu.listen(0, '127.0.0.1', r)); const adres = `http://127.0.0.1:${sunucu.address().port}/istikbal/`;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const ac = async (w, h, pay = [0, 0, 0, 0]) => { const g = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })).newPage(); g.on('pageerror', e => hata(e.stack.slice(0, 400))); await g.route(/fonts\.g|cevrim\.php/, r => r.abort());
+  const ac = async (w, h, pay = [0, 0, 0, 0]) => { const g = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })).newPage(); g.on('pageerror', e => hata(e.stack.slice(0, 400))); await g.route(/fonts\.g|cevrim\.php/, r => r.abort()); await g.addInitScript(() => { if (!localStorage.getItem('gok-erciyes-1')) localStorage.setItem('gok-erciyes-1', '{"ad":"Sinama","adV":1}'); });
     g.cdp = await g.context().newCDPSession(g); await g.cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: pay[0], right: pay[1], top: pay[2], bottom: pay[3] } }).catch(e => hata('çentik payı verilemedi: ' + e.message));
     await g.goto(adres + '?kalite=dusuk'); await g.waitForFunction(() => window.OYUN, null, { timeout: 90000 });
     await g.evaluate(pay => { window.DUR = 1; window.TOHUM = 7; window.PAY = pay; /* görev, uçak, kip, el; silah verilirse düğmeler elle açılır */

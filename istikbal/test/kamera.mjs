@@ -1,6 +1,6 @@
 /* Uçuş kamerası sınaması: node istikbal/test/kamera.mjs */
 import * as T from '../lib/three.module.min.js';
-import { UcusKamera } from '../js/kamera.js?v=7';
+import { UcusKamera } from '../js/kamera.js?v=8';
 let kotu = 0; const de = (ad, ok, d) => { if (!ok) kotu++; console.log((ok ? 'tamam ' : 'HATA  ') + ad + '  ' + d); };
 const uc = (fps, sn, yol, h = () => -1e4, tip = 0) => { const K = new UcusKamera(h), k = new T.PerspectiveCamera, U = { hiz: 0, sars: 0, g: 1, w: new T.Vector3, v: new T.Vector3, k: { ab: 0 }, yerde: false }, gp = new T.Vector3, gq = new T.Quaternion, iz = []; let enk = 1e9; for (let i = 0; i <= Math.round(sn * fps); i++) { const t = i / fps; yol(t, gp, gq, U); K.oyna(k, U, gp, gq, { tip, bak: { x: 0, y: 0 }, dt: i ? 1 / fps : 0, sure: t, dik: 0, takip: 14.5, goz: gp, sarsma: 1 }); enk = Math.min(enk, k.position.y - h(k.position.x, k.position.z)); if (Math.abs(t * 2 - Math.round(t * 2)) < 1e-6) iz.push([k.position.clone().sub(gp), k.quaternion.clone(), k.fov]); } return { iz, enk, k, gp, gq }; };
 const eu = new T.Euler(0, 0, 0, 'YXZ');
