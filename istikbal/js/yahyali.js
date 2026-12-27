@@ -1,8 +1,8 @@
 /* Yahyalı ayrıntıları: Gözbaşı Parkı, Kapuzbaşı ve Derebağ kayaları, çatılar, arabalar, direkler.
    Bina, yol, kanal ve şelale yerleri OpenStreetMap'ten. Biçimler Yahyalı Belediyesi'nin 360° çekimlerine bakılarak elle modellendi; fotoğraf kullanılmadı. */
 import * as T from '../lib/three.module.min.js';
-import { GLSL, KGLSL, golgeTanim, AYAR, U, yukseklik, rast, VERI } from './dunya.js?v=5';
-import { Kume, birlestir, malz } from './sahne.js?v=5';
+import { GLSL, KGLSL, golgeTanim, AYAR, U, yukseklik, rast, VERI } from './dunya.js?v=6';
+import { Kume, birlestir, malz } from './sahne.js?v=6';
 const B = (w, h, d, x = 0, y = 0, z = 0) => new T.BoxGeometry(w, h, d).translate(x, y + h / 2, z), S = (a, b, h, x = 0, y = 0, z = 0, n = 8) => new T.CylinderGeometry(a, b, h, n).translate(x, y + h / 2, z), cl = (x, a, b) => x < a ? a : x > b ? b : x;
 /* kırma çatı: 1x1 taban, 1 yükseklik */
 export function catiGeo(r = .27) { const a = .5, P = [[-a, 0, a], [a, 0, a], [a, 0, -a], [-a, 0, -a], [-r, 1, 0], [r, 1, 0]], Y = [[0, 1, 5], [0, 5, 4], [1, 2, 5], [2, 3, 4], [2, 4, 5], [3, 0, 4]], q = []; for (const f of Y) for (const i of f) q.push(...P[i]); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(q, 3)); g.computeVertexNormals(); return g; }

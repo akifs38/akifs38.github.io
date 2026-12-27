@@ -1,7 +1,7 @@
 /* Menü, uçak ve koşul seçimi, duraklatma ayarları, ilk uçuş notu, sonuç ekranının düzeni.
    X: ana.js'in verdiği bağlam (K kayıt, ses, kum, O, GOREV, durum, uc, devam, menu, sahne, yazK, elde). */
-import { FILO } from './filo.js?v=5';
-import { sure } from './gorev.js?v=5';
+import { FILO } from './filo.js?v=6';
+import { sure } from './gorev.js?v=6';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s); let X, K, ses;
 export const menuBagla = x => { X = x; K = x.K; ses = x.ses; };
 export const SAAT = { safak: ['Şafak', 5.5, 98, 1.5], sabah: ['Sabah', 17, 118, 1.25], ogle: ['Öğle', 41, 232, 1.05], aksam: ['Akşam', 6.5, 262, 1.7] }, HAVA = { acik: ['Açık', .40, .15], parcali: ['Parçalı', .56, .3], bulutlu: ['Bulutlu', .72, .5] }, MEV = { yaz: ['Yaz', 3350], bahar: ['Bahar', 2550], kis: ['Kış', 1350] }, UCAK = Object.fromEntries(Object.entries(FILO).map(([k, f]) => [k, [f.ad]])), BAS = { pist: ['Erkilet pisti'], erciyes: ['Erciyes'], kapadokya: ['Kapadokya'], yahyali: ['Yahyalı'], derebag: ['Derebağ'], kapuzbasi: ['Kapuzbaşı'] };

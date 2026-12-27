@@ -1,7 +1,7 @@
 /* Yer üstü: binalar, ağaçlar, havaalanı, peribacaları, balonlar. Hepsi ortak ışık ve hava perspektifiyle çizilir. */
 import * as T from '../lib/three.module.min.js';
-import { GLSL, KGLSL, U, AYAR, golgeTanim, yukseklik, sinif, rast, PIST, pistDunya, isik, BOLGE, VERI, yolda } from './dunya.js?v=5';
-import { yahyaliKur, trafikOyna, yakinlik, catiGeo, ustGeo } from './yahyali.js?v=5';
+import { GLSL, KGLSL, U, AYAR, golgeTanim, yukseklik, sinif, rast, PIST, pistDunya, isik, BOLGE, VERI, yolda } from './dunya.js?v=6';
+import { yahyaliKur, trafikOyna, yakinlik, catiGeo, ustGeo } from './yahyali.js?v=6';
 /* GOLGE: gölge haritasına basım. TEMAS ile birlikte: eşya güneş yönünde yere serilir. */
 const V = `
 attribute vec4 aA,aB;attribute vec3 aC;varying vec3 vR,vN,vC,vY,vO;varying float vT;uniform float uUzak;
