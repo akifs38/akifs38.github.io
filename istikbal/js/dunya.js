@@ -1,7 +1,7 @@
 /* Dünya: yükseklik verisi, arazi, atmosfer, bulutlar, son görüntü.
    Birim metre. X doğu, Y yukarı (deniz seviyesinden), Z güney. Başlangıç noktası 35,2° D 38,625° K. */
 import * as T from '../lib/three.module.min.js';
-import { Golge } from './golge.js?v=6';
+import { Golge } from './golge.js?v=7';
 export const BOLGE = { ic: { x: 22600, z: -400, s: 20480, n: 1281, q: .125, t: 600 }, kap: { x: -30000, z: -3400, s: 10240, n: 641, q: .125, t: 600 }, yah: { x: 7680, z: 76500, s: 21504, n: 1345, q: .5, t: 200 }, dis: { x: 0, z: 24640, s: 81920, n: 1025, q: .25, t: 200 } };
 /* t: yükseklik dosyasının sıfırı, q: basamağı (m). ic Erciyes, kap Kapadokya, yah Yahyalı ve Aladağlar, dis hepsinin çevresi. Ayrıntılı bölgeler birbirine değmez. */
 const AYR = ['ic', 'kap', 'yah'];

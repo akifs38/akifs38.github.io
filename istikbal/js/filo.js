@@ -1,9 +1,9 @@
 /* Uçak listesi. Yeni uçak: modeli kuran işlev + fizik.js içindeki TIP kaydı + buradaki satır.
    Model (Group) sözleşmesi: burun -Z, sağ +X, yukarı +Y, metre. Alanlar: gozluk (Vector3, pilot gözü), pilot, on, cam[0] (kokpitte gizlenenler),
    kanatUc [sol, sağ] (Vector3, iz için), fuze [] (Object3D, kanat altı), isik (uniforms.uP olan Points), isteğe bağlı oynat(k, t) (yoksa ucak.js oynat). */
-import { simsek, kirlangic } from './ucak.js?v=6';
-import { kokpit } from './kokpit.js?v=6';
-import { kaan, kaanKokpit } from './kaan.js?v=6';
+import { simsek, kirlangic } from './ucak.js?v=7';
+import { kokpit } from './kokpit.js?v=7';
+import { kaan, kaanKokpit } from './kaan.js?v=7';
 /* kur, kokpit: model işlevleri. takip, vitrin: takip ve menü kamerasının uzaklığı (m). sinir: kolay kipte hız tavanı (m/sn, gösterge hızı).
    top, fuze: silah var mı, kaç füze. avci: hava önleme görevine girebilir. rekor: kayıt eki (değiştirme, eski rekorlar kaybolur). */
 export const FILO = {

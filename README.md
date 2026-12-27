@@ -32,6 +32,8 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 
 `istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node istikbal/test/ucus.mjs`. Bütün oyun: `node istikbal/test/oyun.cjs`, düğmeler: `dugme.cjs`, sesler: `ses.cjs`, kamera: `kamera.mjs`. Uçaklar `js/filo.js` içinde, fizik varsayımları `js/FIZIK.md` içinde. Telefonda ölçüm: adresin sonuna `?olcum`.
 
+İki kişilik oyun: `istikbal/cevrim.php` kimin açık olduğunu ve davetleri tutar (PHP 7.3 ya da yenisi, veritabanı yok), `js/ag.js` bağlantı, `js/cok.js` davet ekranı ve kurallar. Uçuş verisi telefonlar arasında doğrudan gider, olmazsa `cevrim.php` üstünden. PHP çalışmayan adreste (GitHub Pages) yalnız bu bölüm kapalı kalır. Sınama: `node istikbal/test/cok.cjs`, sunucu üstünden denemek için `SANTRAL=1`.
+
 ## Eğitim bölümü
 
 | Dosya | İçerik | Yeni görev nereye |

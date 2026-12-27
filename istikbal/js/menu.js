@@ -1,7 +1,8 @@
 /* Menü, uçak ve koşul seçimi, duraklatma ayarları, ilk uçuş notu, sonuç ekranının düzeni.
    X: ana.js'in verdiği bağlam (K kayıt, ses, kum, O, GOREV, durum, uc, devam, menu, sahne, yazK, elde). */
-import { FILO } from './filo.js?v=6';
-import { sure } from './gorev.js?v=6';
+import { FILO } from './filo.js?v=7';
+import { sure } from './gorev.js?v=7';
+import { rovans } from './cok.js?v=7';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s); let X, K, ses;
 export const menuBagla = x => { X = x; K = x.K; ses = x.ses; };
 export const SAAT = { safak: ['Şafak', 5.5, 98, 1.5], sabah: ['Sabah', 17, 118, 1.25], ogle: ['Öğle', 41, 232, 1.05], aksam: ['Akşam', 6.5, 262, 1.7] }, HAVA = { acik: ['Açık', .40, .15], parcali: ['Parçalı', .56, .3], bulutlu: ['Bulutlu', .72, .5] }, MEV = { yaz: ['Yaz', 3350], bahar: ['Bahar', 2550], kis: ['Kış', 1350] }, UCAK = Object.fromEntries(Object.entries(FILO).map(([k, f]) => [k, [f.ad]])), BAS = { pist: ['Erkilet pisti'], erciyes: ['Erciyes'], kapadokya: ['Kapadokya'], yahyali: ['Yahyalı'], derebag: ['Derebağ'], kapuzbasi: ['Kapuzbaşı'] };
@@ -44,14 +45,15 @@ export function menuKur() {
   /* uçağın üstünde yana kaydırma */ let s = null, kaydi = -1e3; const M = $('#menu'); M.addEventListener('click', e => { if (performance.now() - kaydi < 350) { e.stopPropagation(); e.preventDefault(); } }, true); M.addEventListener('pointerdown', e => { kaydi = -1e3; s = e.target.closest('#gor,.alt') ? null : [e.pointerId, e.clientX, e.clientY]; }); M.addEventListener('pointerup', e => { if (!s || e.pointerId !== s[0]) return; const x = e.clientX - s[1], y = e.clientY - s[2]; s = null; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.4) { kaydi = performance.now(); ucakGec(x < 0 ? 1 : -1); } }); M.addEventListener('pointercancel', () => s = null);
   $('#kay').onclick = () => { const p = $('#kayp'); p.hidden = !p.hidden; $('#kay').setAttribute('aria-expanded', !p.hidden); }; M.addEventListener('pointerdown', e => { if (!e.target.closest('.alt') && !$('#kayp').hidden) $('#kay').click(); });
   $('#uc').onclick = () => { ses.ac(); if (!K.nas && !Object.keys(K.rekor).length) nasil('#menu'); else kalk(); };
-  $('#dvm').onclick = X.devam; $('#yen').onclick = $('#tkr').onclick = () => X.uc(); $('#cik').onclick = $('#mnu').onclick = X.menu; $('#nsl').onclick = () => nasil('#ara');
+  $('#dvm').onclick = X.devam; $('#yen').onclick = () => X.uc(); $('#tkr').onclick = () => X.O?.g?.cok ? rovans() : X.uc(); $('#cik').onclick = $('#mnu').onclick = X.menu; $('#nsl').onclick = () => nasil('#ara');
   $('#nst').onclick = () => { const a = nasG; $('#nas').hidden = true; if (a === '#menu') { K.nas = 1; X.yazK(); kalk(); } else $(a).hidden = false; };
   /* uçuş ya da menü başka yoldan açılırsa (tuş, oyun kolu) not kapanır */ new MutationObserver(() => { if (X.durum !== nasD) $('#nas').hidden = true; }).observe($('#oyun'), { attributeFilter: ['hidden'] });
   new MutationObserver(() => { if (!$('#son').hidden) sonDuzen(); }).observe($('#son'), { attributeFilter: ['hidden'] });
   addEventListener('pointerdown', () => ses.ac(), { once: true });
 }
 /* parmakla dokununca: eğme izni ve tam ekran yalnız burada istenebilir */
-function kalk() { if (K.egme && !X.kum.egik) X.kum.egmeAc().then(v => { if (v) X.kum.sifirla = true; }); if (X.elde && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape').catch(() => { })).catch(() => { }); X.uc(); }
+export function tamEkran() { if (K.egme && !X.kum.egik) X.kum.egmeAc().then(v => { if (v) X.kum.sifirla = true; }); if (X.elde && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape').catch(() => { })).catch(() => { }); }
+function kalk() { tamEkran(); X.uc(); }
 
 function yazi() {
   clearTimeout(notT); const g = secG(), L = secenek(g), f = FILO[K.sec.ucak];

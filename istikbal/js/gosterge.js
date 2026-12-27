@@ -2,10 +2,10 @@
    Ucuz tutmak için: gölge bulanıklığı yok, yazılar koyu levha üstünde, serbest çizgiler iki kez (altta koyu ve kalın). Değişmeyen parçalar (levha, birimler, pusula bandı)
    ayrı tuvale bir kez çizilir; harita saniyede 12 kez yenilenir. Bir görev O.hudYok = 1 yazarsa gösterge hiç çizilmez, yalnız görevin kendi hud'u kalır. */
 import * as T from '../lib/three.module.min.js';
-import { FILO } from './filo.js?v=6';
-import { haritaCiz } from './kokpit.js?v=6';
-import { kmh, yonu } from './gorev.js?v=6';
-const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = () => new T.Vector3, AD = '"Saira Semi Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif', LEVHA = '#0a1b30b8', KOYU = '#06111eb0', KIRMIZI = '#ff4136', BUZ = '#dbe6ee';
+import { FILO } from './filo.js?v=7';
+import { haritaCiz } from './kokpit.js?v=7';
+import { kmh, yonu } from './gorev.js?v=7';
+const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = () => new T.Vector3, AD = '"Saira Semi Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif', LEVHA = '#0a1b30b8', KOYU = '#06111eb0', KIRMIZI = '#ff4136', BUZ = '#dbe6ee', ES = '#7fd4ff';
 let g, W, H, s, C, gp, L = null, yaziNo = 0, temiz = false; const pv = new T.Matrix4, qi = new T.Quaternion, q4 = new T.Vector4, v1 = V(), v2 = V(), az = matchMedia('(prefers-reduced-motion:reduce)');
 const tuval = (w, h, d) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * d); c.height = Math.ceil(h * d); const b = c.getContext('2d'); b.scale(d, d); return [c, b]; };
 const F = (b, w = 600, c = g) => { c.font = `${w} ${Math.max(13, b * s).toFixed(1)}px ${AD}`; }, Z = (m, x, y, r = '#fff', h = 'left', c = g) => { c.textAlign = h; c.fillStyle = r; c.fillText(m, x, y); };
@@ -42,7 +42,7 @@ export function hudCiz(X) {
   else Z(`${L.dar ? '' : `Mak ${U.mak.toFixed(2).replace('.', ',')}  `}${U.g.toFixed(1).replace('.', ',')} g`, L.bx, y + 39 * s, U.g > 6 ? '#ffc9c2' : BUZ);
 
   /* ---- harita ---- */
-  const { mx, my, mr } = L; if (t - L.ht > .08 || t < L.ht || !L.ht) { L.ht = t; const h = L.hg, m = mr + 2; h.clearRect(0, 0, 2 * m, 2 * m); h.save(); h.beginPath(); h.arc(m, m, mr, 0, 7); h.clip(); haritaCiz(h, m, m, mr, gp.x, gp.z, a.yon, cl(4000 + U.yuk * 2.5, 5000, 16000), [...O.isaret, ...(O.hedef ? [O.hedef] : []), ...O.dusman.map(d => ({ x: d.p.x, z: d.p.z, kare: 1, b: 4 }))]); h.restore(); h.strokeStyle = '#ffffffd0'; h.lineWidth = 1.6; h.beginPath(); h.arc(m, m, mr, 0, 7); h.stroke(); } g.drawImage(L.harita, mx - mr - 2, my - mr - 2, 2 * mr + 4, 2 * mr + 4);
+  const { mx, my, mr } = L; if (t - L.ht > .08 || t < L.ht || !L.ht) { L.ht = t; const h = L.hg, m = mr + 2; h.clearRect(0, 0, 2 * m, 2 * m); h.save(); h.beginPath(); h.arc(m, m, mr, 0, 7); h.clip(); haritaCiz(h, m, m, mr, gp.x, gp.z, a.yon, cl(4000 + U.yuk * 2.5, 5000, 16000), [...O.isaret, ...(O.hedef ? [O.hedef] : []), ...O.dusman.map(d => ({ x: d.p.x, z: d.p.z, kare: 1, b: 4 })), ...O.esler.map(d => ({ x: d.p.x, z: d.p.z, kare: 1, b: 4, r: ES }))]); h.restore(); h.strokeStyle = '#ffffffd0'; h.lineWidth = 1.6; h.beginPath(); h.arc(m, m, mr, 0, 7); h.stroke(); } g.drawImage(L.harita, mx - mr - 2, my - mr - 2, 2 * mr + 4, 2 * mr + 4);
   /* görevin sayacı: yan tutuşta düğmelerin altında, dikte haritanın yanında */
   L.sg = null; if (O.sag) { const u = O.sag.length + O.sag2; if (L.su !== u) { L.su = u; F(22, 700); const w = g.measureText(O.sag).width; F(13); L.sw = Math.ceil(Math.max(w, g.measureText(O.sag2).width)) + 20 * s; } const w = L.sw, h = 43 * s, x = dik ? mx + mr + 10 : W - Ey.r - 12 - w, yy = dik ? my - h / 2 : Ey.u + 64, e = 6 * s, m = x + w - 10 * s; L.sg = [x, yy, x + w, yy + h]; g.fillStyle = LEVHA; g.beginPath(); g.moveTo(x + e, yy); g.lineTo(x + w, yy); g.lineTo(x + w - (dik ? e : 0), yy + h); g.lineTo(x, yy + h); g.fill(); F(22, 700); Z(O.sag, dik ? x + 11 * s : m, yy + 21 * s, '#fff', dik ? 'left' : 'right'); F(13); Z(O.sag2, dik ? x + 11 * s : m, yy + 37 * s, BUZ, dik ? 'left' : 'right'); }
   if (U.bitti) return bitir();
@@ -59,12 +59,12 @@ export function hudCiz(X) {
   }
 
   /* ---- hedefler: görünüyorsa yerinde, görünmüyorsa ortadaki çemberde ok ---- */
-  const isaret = (p, r, kare, yaz) => {
-    izd(p); const l = gp.distanceTo(p), m = 26 * s, uz = l > 1000 ? (l / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(l / 10) * 10 + ' m'; F(13);
-    if (!iv || ix < m || ix > W - m || iy < y + L.h || iy > H - m) { let dx = ix - W / 2, dy = iy - H / 2; if (!iv) dy = Math.abs(dy) + 1; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; const rx = W * (dik ? .37 : .26), ry = H * (dik ? .2 : .27), q = 1 / Math.hypot(dx / rx, dy / ry), x = W / 2 + dx * q, z = H / 2 + dy * q, b = kare ? 10 * s : 15 * s; g.beginPath(); g.moveTo(x + dx * b, z + dy * b); g.lineTo(x - dx * b * .6 - dy * b * .75, z - dy * b * .6 + dx * b * .75); g.lineTo(x - dx * b * .2, z - dy * b * .2); g.lineTo(x - dx * b * .6 + dy * b * .75, z - dy * b * .6 - dx * b * .75); g.closePath(); g.strokeStyle = KOYU; g.lineWidth = 3; g.stroke(); g.fillStyle = r; g.fill(); if (yaz) etiket(uz, x - dx * 30 * s, z - dy * 24 * s + 5); return; }
-    const x = ix, z = iy, b = (kare ? 12 : 10) * s; g.beginPath(); kare ? g.rect(x - b, z - b, 2 * b, 2 * b) : (g.moveTo(x, z + b), g.lineTo(x - b * .7, z), g.lineTo(x, z - b), g.lineTo(x + b * .7, z), g.closePath()); cift(r, 2 * s); if (yaz) etiket(uz, x, z + b + 16 * s);
+  /* yaz: uzaklık yazılsın mı; metinse önüne ad gelir */ const isaret = (p, r, kare, yaz) => {
+    izd(p); const l = gp.distanceTo(p), m = 26 * s, uz = l > 1000 ? (l / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(l / 10) * 10 + ' m', et = typeof yaz === 'string' ? yaz + '  ' + uz : uz; F(13);
+    if (!iv || ix < m || ix > W - m || iy < y + L.h || iy > H - m) { let dx = ix - W / 2, dy = iy - H / 2; if (!iv) dy = Math.abs(dy) + 1; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; const rx = W * (dik ? .37 : .26), ry = H * (dik ? .2 : .27), q = 1 / Math.hypot(dx / rx, dy / ry), x = W / 2 + dx * q, z = H / 2 + dy * q, b = kare ? 10 * s : 15 * s; g.beginPath(); g.moveTo(x + dx * b, z + dy * b); g.lineTo(x - dx * b * .6 - dy * b * .75, z - dy * b * .6 + dx * b * .75); g.lineTo(x - dx * b * .2, z - dy * b * .2); g.lineTo(x - dx * b * .6 + dy * b * .75, z - dy * b * .6 - dx * b * .75); g.closePath(); g.strokeStyle = KOYU; g.lineWidth = 3; g.stroke(); g.fillStyle = r; g.fill(); if (yaz) etiket(et, x - dx * 30 * s, z - dy * 24 * s + 5); return; }
+    const x = ix, z = iy, b = (kare ? 12 : 10) * s; g.beginPath(); kare ? g.rect(x - b, z - b, 2 * b, 2 * b) : (g.moveTo(x, z + b), g.lineTo(x - b * .7, z), g.lineTo(x, z - b), g.lineTo(x + b * .7, z), g.closePath()); cift(r, 2 * s); if (yaz) etiket(et, x, z + b + 16 * s);
   };
-  if (O.hedef) isaret(O.hedef, KIRMIZI, 0, 1); if (O.dusman.length) { let en = O.kilit, u = 1e9; if (!en) for (const d of O.dusman) { const l = gp.distanceTo(d.p); if (l < u) { u = l; en = d; } } for (const d of O.dusman) isaret(d.p, d === O.kilit ? KIRMIZI : '#fff', 1, d === en); }
+  if (O.hedef) isaret(O.hedef, KIRMIZI, 0, 1); if (O.dusman.length) { let en = O.kilit, u = 1e9; if (!en) for (const d of O.dusman) { const l = gp.distanceTo(d.p); if (l < u) { u = l; en = d; } } for (const d of O.dusman) isaret(d.p, d === O.kilit ? KIRMIZI : '#fff', 1, d.ad || d === en); } for (const d of O.esler) if (d.geldi && !d.olu) isaret(d.p, ES, 1, d.ad);
   if (O.silah && O.dusman.length && bv && !O.g.fuzeAt) {
     g.beginPath(); g.arc(bx, by, Math.tan(.25) / Math.tan(k.fov / 2 / 57.2958) * H / 2, 0, 7); g.globalAlpha = .6; cift('#fff', 1.1); g.globalAlpha = 1; const d = O.kilit;
     if (d) { izd(d.p); const x = ix, z = iy, b = 24 * s; if (O.kt > 1.1) { g.beginPath(); g.moveTo(x, z - b); g.lineTo(x + b, z); g.lineTo(x, z + b); g.lineTo(x - b, z); g.closePath(); cift(KIRMIZI, 2.5 * s); F(15, 700); etiket('KİLİT', x, z - 30 * s); }
