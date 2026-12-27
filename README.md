@@ -30,7 +30,7 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 
 `/stok` ve `/kaplama` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.
 
-`istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node istikbal/test/ucus.mjs`. Telefonda ölçüm: adresin sonuna `?olcum`.
+`istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node istikbal/test/ucus.mjs`. Bütün oyun: `node istikbal/test/oyun.cjs`, düğmeler: `dugme.cjs`, sesler: `ses.cjs`, kamera: `kamera.mjs`. Uçaklar `js/filo.js` içinde, fizik varsayımları `js/FIZIK.md` içinde. Telefonda ölçüm: adresin sonuna `?olcum`.
 
 ## Eğitim bölümü
 
