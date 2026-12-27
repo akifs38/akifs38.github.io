@@ -56,3 +56,7 @@ Her görevin kendi sınavı ve çözümü vardır. İlerleme ziyaretçinin taray
 - 📋 **[Proje Yönetimi](https://akifs38.github.io/proje/)** — müşteri, ekip, görev ataması, proje maliyeti ve kârı, hazır kalem ve şablonlarla A4/PDF fiyat teklifi; veriler tarayıcıda (`proje/`)
 - 📏 **[Silindir Sağ–Sol Seviye Eşitleme](https://akifs38.github.io/silindir-seviye/)** — 2× ERTL 4–20 mA cetvel, DVP28SV + DVP04AD-S, DOP-107EV ekran simülasyonu; [mobil doküman](https://akifs38.github.io/silindir-seviye/dokuman.html) (`silindir-seviye/`)
 - 🐢 **[Vesikalık Anahtarlık · Dalyan](https://akifs38.github.io/vesikalik-cerceve/)** — 35×45 mm fotoğraflı, klipsli, vidasız 3D baskı anahtarlık; Caretta, bulut, mavi yengeç, kaya mezarı, güneş…, arka yazı, tarayıcıda STL (`vesikalik-cerceve/`)
+
+## Atkı Ligi (`futbol/`)
+
+Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node futbol/test/mac.mjs` (denge) ve `node futbol/test/oyun.cjs` (tarayıcı).
