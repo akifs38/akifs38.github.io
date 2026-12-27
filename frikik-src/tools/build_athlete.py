@@ -7,7 +7,7 @@ shorts .5-1 x .5-.75 (front, back) | socks 0-.25 x .75-1 | boots .25-.5 x .75-1
 """
 import base64, json, re, struct, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from mhpack import Human
 
 DATA, CLIPS, OUT = sys.argv[1:4]
@@ -137,11 +137,17 @@ jersey.hem(lambda p: p[1] < hemY + 1.0 and abs(p[0]) < 2.4, lambda P: P * [[.95,
 
 # ---------------------------------------------------------------- body: only what the kit leaves visible
 reg = H.regions[H.faces[:, 0]]; B = Part(H.P, H.faces, W0, H.fuv, H.uv); fc = H.P[H.faces].mean(1); ax_ = np.abs(fc) * [1, 0, 0] + fc * [0, 1, 1]
-arm = (ax_ - SHO) @ ARM; sleeve = max(((np.abs(jersey.V) * [1, 0, 0] + jersey.V * [0, 1, 1] - SHO) @ ARM).max(), 1.2)
+arm = (ax_ - SHO) @ ARM; jv = np.abs(jersey.V) * [1, 0, 0] + jersey.V * [0, 1, 1]; jv = jv[np.isin(np.arange(len(jv)), np.unique(jersey.F)) & (jv[:, 0] > SHO[0] + .45)]; sleeve = ((jv - SHO) @ ARM).max()
 SOCK = KNEE[1] - .62
-vis = (reg <= 1) | ((reg == 2) & (fc[:, 1] > SHO[1] + .28)) | ((reg == 4) & (arm > sleeve - .9)) | (reg == 5) | (reg == 6) | (((reg == 7) | (reg == 8)) & (fc[:, 1] < CUT + 1.5) & (fc[:, 1] > SOCK - .4))
+vis = (reg <= 1) | ((reg == 2) & (fc[:, 1] > SHO[1] + .28)) | ((reg == 4) & (arm > .62)) | (reg == 5) | (reg == 6) | (((reg == 7) | (reg == 8)) & (fc[:, 1] < CUT + 1.1) & (fc[:, 1] > SOCK - .4))
 skin = copy.deepcopy(B).keep(vis)
+# what lies under cloth shrinks a little, so that it never pokes through when a limb bends
+va = np.abs(B.V) * [1, 0, 0] + B.V * [0, 1, 1]; under = np.where(np.isin(H.regions, [7, 8]) & (B.V[:, 1] > CUT - .1), np.clip((B.V[:, 1] - CUT + .1) / .5, 0, 1), np.where(H.regions == 4, np.clip((1.45 - (va - SHO) @ ARM) / .4, 0, 1), 0))
+skin.V -= B.normals() * under[:, None] * .16
 sock = copy.deepcopy(B).keep(((reg == 8) | (reg == 7) | (reg == 9)) & (fc[:, 1] < SOCK) & (fc[:, 1] > ANK[1] - .35)); sock.smooth(3); sock.V += sock.normals() * .09
+# the cut follows polygons; level the open edge so that the sock ends in a clean ring
+rs = {v for e in sock.rim() for v in e[:2] if sock.V[v][1] > SOCK - .7}
+for v in rs: sock.V[v][1] = SOCK - .12
 sock.hem(lambda p: p[1] > SOCK - .7, lambda P: P + (np.stack([np.sign(P[:, 0]) * KNEE[0], P[:, 1], np.full(len(P), KNEE[2] - .1)], 1) - P) * [[.12, 0, .12]] - [[0, .1, 0]])
 boot, _ = cloth('shoes', 'shoes05'); c = boot.comps(); tb = {k: boot.V[boot.F[c == k]].reshape(-1, 3)[:, 1].max() for k in np.unique(c)}
 print('boot parts', {int(k): (round(v, 2), int((c == k).sum())) for k, v in tb.items()}, 'ankle', ANK[1])
@@ -164,16 +170,19 @@ def flat(part, uv1=None, zone=0.):
     vv = v[first]; W = part.W[vv]; o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1); w /= w.sum(1, keepdims=True)
     return dict(p=P2(part.V[vv]), n=N[vv], uv=uv[first], uv1=u1[first], z=z[first], j=o, w=w, i=inv.reshape(-1).astype('u4'))
 
+XS = np.abs(trousers.V[:, 0]).max() * 1.02
 X = np.abs(jersey.V[:, 0])[np.abs(jersey.V[:, 0]) < 2.6].max(); y1 = jersey.V[:, 1].max(); y0 = hemY - .05; HALF = 2.35
+TZ = np.median(jersey.V[np.abs(jersey.V[:, 0]) < 1.5][:, 2])
 def uvJersey(p, n, c, fn):
-    a = np.abs(p) * [1, 0, 0] + p * [0, 1, 1]; ca = np.abs(c) * [1, 0, 0] + c * [0, 1, 1]; k = (a - SHO) @ ARM; isS = ((ca - SHO) @ ARM > .25) & (ca[:, 0] > SHO[0] - .1); back = fn[:, 2] < 0
-    u = np.clip(p[:, 0] / HALF, -1, 1) * .245 * np.where(back, -1, 1) + np.where(back, .75, .25); v = np.clip((y1 - p[:, 1]) / (y1 - y0), 0, 1) * .49 + .005
+    a = np.abs(p) * [1, 0, 0] + p * [0, 1, 1]; ca = np.abs(c) * [1, 0, 0] + c * [0, 1, 1]; k = (a - SHO) @ ARM; isS = ((ca - SHO) @ ARM > .25) & (ca[:, 0] > SHO[0] - .1); back = c[:, 2] < TZ
+    # wrap the panels around the trunk so that stripes keep their width at the sides
+    th = np.arctan2(p[:, 0] / 1.75, (p[:, 2] - TZ) * np.where(back, -1, 1) / 1.2); u = np.clip(th / (np.pi / 2), -1.03, 1.03) * .238 * np.where(back, -1, 1) + np.where(back, .75, .25); v = np.clip((y1 - p[:, 1]) / (y1 - y0), 0, 1) * .49 + .005
     up = np.array([-ARM[1], ARM[0], 0]); r = a - SHO - ARM * k[:, None]; an = np.arctan2(r @ np.array([0, 0, 1]), r @ up) / np.pi
     can = np.sign(ca[:, 2] - SHO[2]); an = np.where((np.abs(an) > .8) & (np.sign(an) != can), -an, an)
     su = np.where(p[:, 0] > 0, .125, .375) + an * .12; sv = .505 + np.clip(k / sleeve, 0, 1) * .24
     return np.stack([np.where(isS, su, u), np.where(isS, sv, v)], 1)
 def uvShorts(p, n, c, fn):
-    back = fn[:, 2] < 0; u = np.clip(p[:, 0] / 2.5, -1, 1) * .12 * np.where(back, -1, 1) + np.where(back, .875, .625); return np.stack([u, .505 + np.clip((waist + .4 - p[:, 1]) / (waist + .4 - CUT), 0, 1) * .24], 1)
+    back = fn[:, 2] < 0; u = np.clip(p[:, 0] / XS, -1, 1) * .12 * np.where(back, -1, 1) + np.where(back, .875, .625); return np.stack([u, .505 + np.clip((waist + .4 - p[:, 1]) / (waist + .4 - CUT), 0, 1) * .24], 1)
 def uvSock(p, n, c, fn): return np.stack([.125 + np.clip((p[:, 0] * np.sign(p[:, 0]) - KNEE[0]) / 1.0, -1, 1) * .12, .755 + np.clip((SOCK - p[:, 1]) / (SOCK - ANK[1] + .4), 0, 1) * .24], 1)
 zb = boot.V[boot.F].reshape(-1, 3); bz0, bz1 = zb[:, 2].min(), zb[:, 2].max(); by1 = ANK[1] + .4
 def uvBoot(p, n, c, fn): return np.stack([.255 + (p[:, 2] - bz0) / (bz1 - bz0) * .24, .755 + np.clip((by1 - p[:, 1]) / (by1 - FLOOR), 0, 1) * .24], 1)
@@ -188,6 +197,7 @@ flatuv = lambda q: (q.__setitem__('uv', np.full_like(q['uv'], .002)), q)[1]
 kit = join([flat(jersey, uvJersey), flatuv(flat(trousers, uvShorts, 1.)), flatuv(flat(sock, uvSock, 2.)), flatuv(flat(boot, uvBoot, 3.))])
 zs = np.zeros(NV); zs[(H.regions == 4) | (H.regions == 5)] = 1; zs[H.regions == 6] = 2
 body = flat(skin, None, zs)
+q = kit['uv1'][kit['i'].reshape(-1, 3)]; ext = (q.max(1) - q.min(1)).max(1); bad = np.where(ext > .16)[0]; print('wide faces', len(bad), 'sleeve length', sleeve, 'TZ', TZ, [(np.round(kit['p'][kit['i'].reshape(-1, 3)[b]].mean(0), 2).tolist(), np.round(q[b], 2).tolist()) for b in bad[:6]])
 
 # ---------------------------------------------------------------- hair, brows, lashes and eyes: one mesh and one 1024x512 atlas per hairstyle
 tex = lambda f: Image.open(f'{DATA}/textures/{f}').convert('RGBA')
@@ -236,7 +246,7 @@ g.j['nodes'].append(dict(name='athlete', children=kids)); g.j['scenes'][0]['node
 g.save(f'{OUT}/athlete.raw.glb')
 for k, v in heads.items(): v[1].save(f'{OUT}/head_{k}.png')
 for k, f in dict(light='skin_young_caucasian_male.jpg', olive='skin_middleage_caucasian_male.jpg', brown='skin_young_asian_male.jpg', dark='skin_young_african_male.jpg').items(): Image.open(f'{DATA}/textures/{f}').convert('RGB').resize((1024, 1024), Image.LANCZOS).save(f'{OUT}/skin_{k}.png')
-Image.open(f"{DATA}/textures/{suitItem['material']['normal']}").convert('RGB').resize((512, 512), Image.LANCZOS).save(f'{OUT}/cloth_normal.png')
+cn = Image.open(f"{DATA}/textures/{suitItem['material']['normal']}").convert('RGB').filter(ImageFilter.GaussianBlur(9)).resize((512, 512), Image.LANCZOS); cn.paste((128, 128, 255), (400, 470, 512, 512)); cn.save(f'{OUT}/cloth_normal.png')
 
 # ---------------------------------------------------------------- movement clips -> local rotations of this rig
 s = open(CLIPS, encoding='utf8').read()
