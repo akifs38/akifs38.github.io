@@ -1,0 +1,34 @@
+name: Oyunu siteye yükle
+
+# istikbal/ değişince oyunu otomasyonakademi.com'a yükler. Başka klasöre dokunmaz.
+# Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
+#   FTP_SUNUCU, FTP_KULLANICI, FTP_SIFRE. Girilmemişse iş hiçbir şey yapmadan biter.
+
+on:
+  push:
+    branches: [main, claude/exciting-rubin-xhqq5l]
+    paths:
+      - 'istikbal/**'
+      - '.github/istikbal-yukle.sh'
+      - '.github/workflows/istikbal-yukle.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: istikbal-yukle
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yükle
+        env:
+          FTP_SUNUCU: ${{ secrets.FTP_SUNUCU }}
+          FTP_KULLANICI: ${{ secrets.FTP_KULLANICI }}
+          FTP_SIFRE: ${{ secrets.FTP_SIFRE }}
+        run: .github/istikbal-yukle.sh
