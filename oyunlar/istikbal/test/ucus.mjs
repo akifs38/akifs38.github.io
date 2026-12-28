@@ -1,4 +1,4 @@
-/* Uçuş fiziği sınaması. Tarayıcı istemez:  node istikbal/test/ucus.mjs [uçak]
+/* Uçuş fiziği sınaması. Tarayıcı istemez:  node oyunlar/istikbal/test/ucus.mjs [uçak]
    Düz bir zeminde ve sonunda gerçek haritada uçurur; sınırların dışına çıkan her değer hata verir. */
 import fs from 'fs'; import zlib from 'zlib';
 globalThis.self ??= globalThis;

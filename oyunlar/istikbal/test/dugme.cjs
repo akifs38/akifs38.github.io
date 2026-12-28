@@ -1,5 +1,5 @@
 /* Uçuş düğmeleri: yer, boy, boşluk, taşma, örtme ve gerçek çoklu dokunma sınaması.
-   Kullanım (depo kökünden):  node istikbal/test/dugme.cjs [bölüm]    bölüm: yer | dokun | kol | ekran | hepsi (varsayılan)
+   Kullanım (depo kökünden):  node oyunlar/istikbal/test/dugme.cjs [bölüm]    bölüm: yer | dokun | kol | ekran | hepsi (varsayılan)
    EKRAN=734x315 yalnız o ekranı dener. ekran bölümü görüntüleri CIKTI klasörüne yazar; KAM=1 kokpit, KAR=1 kış, BAS=1 basılı görünüm, KIP=gercek tek düzen. */
 const http = require('http'), fs = require('fs'), yol = require('path'), { chromium } = require('playwright');
 const KOK = yol.resolve(__dirname, '../..'), TIP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };

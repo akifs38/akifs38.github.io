@@ -11,7 +11,7 @@
     "test": "tsx --test test/*.test.ts",
     "build": "vite build && npm run build:server",
     "build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist-server/server.cjs",
-    "release": "vite build --outDir ../frikik --emptyOutDir"
+    "release": "vite build --outDir ../oyunlar/frikik --emptyOutDir"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

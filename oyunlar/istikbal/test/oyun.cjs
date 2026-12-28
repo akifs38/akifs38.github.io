@@ -1,5 +1,5 @@
 /* Oyunun tamamını tarayıcıda açar: her görev, her uygun uçak, dört kamera, duraklatma, yeniden başlatma, bellek.
-   Kullanım (depo kökünden):  node istikbal/test/oyun.cjs [bölüm]    bölüm: ac | bellek | ekran | hepsi (varsayılan)
+   Kullanım (depo kökünden):  node oyunlar/istikbal/test/oyun.cjs [bölüm]    bölüm: ac | bellek | ekran | hepsi (varsayılan)
    Kendi sunucusunu boş bir kapıda açar. ekran bölümü görüntüleri CIKTI klasörüne yazar. */
 const http = require('http'), fs = require('fs'), yol = require('path'), { chromium } = require('playwright');
 const KOK = yol.resolve(__dirname, '../..'), TIP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };

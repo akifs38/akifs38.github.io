@@ -30,11 +30,13 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 
 `/stok` ve `/kaplama` yalnız otomasyonakademi.com sunucusundadır, bu depoda yoktur.
 
-`istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node istikbal/test/ucus.mjs`. Bütün oyun: `node istikbal/test/oyun.cjs`, düğmeler: `dugme.cjs`, sesler: `ses.cjs`, kamera: `kamera.mjs`. Uçaklar `js/filo.js` içinde, fizik varsayımları `js/FIZIK.md` içinde. Telefonda ölçüm: adresin sonuna `?olcum`.
+`oyunlar/`: oyunların toplandığı klasör. `index.php` listeyi kendisi çıkarır: içinde `index.html` olan her alt klasör görünür, son güncellenen en üstte durur. Yeni oyun için `oyunlar/<ad>/` yeter; istenirse yanına `oyun.json` (`ad`, `aciklama`, `renk`) ve `kapak.jpg` (1200x630) konur. PHP çalışmayan adreste liste açılmaz, oyunların kendi adresleri açılır.
 
-Siteye yükleme: `istikbal/` değişip gönderilince `.github/workflows/istikbal-yukle.yml` oyunu FTPS ile canlıya yükler (gizli bilgiler: `FTP_SUNUCU`, `FTP_KULLANICI`, `FTP_SIFRE`; hesap yalnız `public_html/istikbal` klasörüne açılmalı).
+`oyunlar/istikbal/`: uçuş oyunu. Benzetim 120 Hz sabit adımla ilerler (`js/fizik.js`, `js/ana.js` içindeki `tik`); görüntü son iki adımın arasını çizer ve fiziğe yazmaz. Uçuş sınaması: `node oyunlar/istikbal/test/ucus.mjs`. Bütün oyun: `node oyunlar/istikbal/test/oyun.cjs`, düğmeler: `dugme.cjs`, sesler: `ses.cjs`, kamera: `kamera.mjs`. Uçaklar `js/filo.js` içinde, fizik varsayımları `js/FIZIK.md` içinde. Telefonda ölçüm: adresin sonuna `?olcum`.
 
-İki kişilik oyun: `istikbal/cevrim.php` kimin açık olduğunu ve davetleri tutar (PHP 7.3 ya da yenisi, veritabanı yok). Son görülme ve oynama süresi sunucuda `istikbal/cevrim-veri/oyuncular.php` içinde durur, 90 gün gelmeyen silinir; bu klasör silinirse süreler sıfırlanır, `js/ag.js` bağlantı, `js/cok.js` davet ekranı ve kurallar. Uçuş verisi telefonlar arasında doğrudan gider, olmazsa `cevrim.php` üstünden. PHP çalışmayan adreste (GitHub Pages) yalnız bu bölüm kapalı kalır. Sınama: `node istikbal/test/cok.cjs`, sunucu üstünden denemek için `SANTRAL=1`.
+Siteye yükleme: `oyunlar/` altında bir şey değişip gönderilince `.github/workflows/oyun-yukle.yml` değişen dosyaları FTPS ile canlıya yükler (gizli bilgiler: `FTP_SUNUCU`, `FTP_KULLANICI`, `FTP_SIFRE`; hesap yalnız `public_html/oyunlar` klasörüne açılmalı).
+
+İki kişilik oyun: `oyunlar/istikbal/cevrim.php` kimin açık olduğunu ve davetleri tutar (PHP 7.3 ya da yenisi, veritabanı yok). Son görülme ve oynama süresi sunucuda `oyunlar/istikbal/cevrim-veri/oyuncular.php` içinde durur, 90 gün gelmeyen silinir; bu klasör silinirse süreler sıfırlanır, `js/ag.js` bağlantı, `js/cok.js` davet ekranı ve kurallar. Uçuş verisi telefonlar arasında doğrudan gider, olmazsa `cevrim.php` üstünden. PHP çalışmayan adreste (GitHub Pages) yalnız bu bölüm kapalı kalır. Sınama: `node oyunlar/istikbal/test/cok.cjs`, sunucu üstünden denemek için `SANTRAL=1`.
 
 ## Eğitim bölümü
 
@@ -57,10 +59,10 @@ Her görevin kendi sınavı ve çözümü vardır. İlerleme ziyaretçinin taray
 - 📏 **[Silindir Sağ–Sol Seviye Eşitleme](https://akifs38.github.io/silindir-seviye/)** — 2× ERTL 4–20 mA cetvel, DVP28SV + DVP04AD-S, DOP-107EV ekran simülasyonu; [mobil doküman](https://akifs38.github.io/silindir-seviye/dokuman.html) (`silindir-seviye/`)
 - 🐢 **[Vesikalık Anahtarlık · Dalyan](https://akifs38.github.io/vesikalik-cerceve/)** — 35×45 mm fotoğraflı, klipsli, vidasız 3D baskı anahtarlık; Caretta, bulut, mavi yengeç, kaya mezarı, güneş…, arka yazı, tarayıcıda STL (`vesikalik-cerceve/`)
 
-## Frikik (`frikik/`, kaynağı `frikik-src/`)
+## Frikik (`oyunlar/frikik/`, kaynağı `frikik-src/`)
 
-Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1, çevrimiçi düello ve 6'ya 6 Atkı Ligi; hepsi tek menüden seçilir. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `frikik/` klasörüne yazar; `frikik/` elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
+Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1, çevrimiçi düello ve 6'ya 6 Atkı Ligi; hepsi tek menüden seçilir. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `oyunlar/frikik/` klasörüne yazar; orası elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
 
-### Atkı Ligi (`frikik/lig/`, kaynağı `frikik-src/public/lig/`)
+### Atkı Ligi (`oyunlar/frikik/lig/`, kaynağı `frikik-src/public/lig/`)
 
-Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node frikik-src/test-lig/mac.mjs` (denge) ve `node frikik-src/test-lig/oyun.cjs` (tarayıcı). Frikik menüsünden açılır, “Ana menü” ile geri dönülür. `futbol/` yalnız yönlendirme sayfasıdır.
+Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node frikik-src/test-lig/mac.mjs` (denge) ve `node frikik-src/test-lig/oyun.cjs` (tarayıcı). Frikik menüsünden açılır, “Ana menü” ile geri dönülür. `futbol/`, `frikik/` ve kökteki `istikbal/` yalnız yönlendirme sayfalarıdır.

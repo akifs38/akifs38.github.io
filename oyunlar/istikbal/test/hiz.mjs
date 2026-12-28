@@ -1,4 +1,4 @@
-/* Akıcılık ayarı sınaması:  node istikbal/test/hiz.mjs   Sahte telefonlarda dener. */
+/* Akıcılık ayarı sınaması:  node oyunlar/istikbal/test/hiz.mjs   Sahte telefonlarda dener. */
 const { Hiz } = await import('../js/hiz.js?v=8'); let kotu = 0;
 const es = ms => Math.max(16.67, ms); /* ekran 60 Hz */
 const TEL = {

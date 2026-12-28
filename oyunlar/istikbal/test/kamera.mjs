@@ -1,4 +1,4 @@
-/* Uçuş kamerası sınaması: node istikbal/test/kamera.mjs */
+/* Uçuş kamerası sınaması: node oyunlar/istikbal/test/kamera.mjs */
 import * as T from '../lib/three.module.min.js';
 import { UcusKamera } from '../js/kamera.js?v=8';
 let kotu = 0; const de = (ad, ok, d) => { if (!ok) kotu++; console.log((ok ? 'tamam ' : 'HATA  ') + ad + '  ' + d); };

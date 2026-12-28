@@ -1,4 +1,4 @@
-/* Ses sınaması: her durumu OfflineAudioContext ile üretir, sayıyla denetler.  node istikbal/test/ses.cjs
+/* Ses sınaması: her durumu OfflineAudioContext ile üretir, sayıyla denetler.  node oyunlar/istikbal/test/ses.cjs
    CIKTI=<klasör> verilirse durumlar .wav olarak da yazılır. ESKI=<ses.js> verilirse eski sürümle aynı durumlar ölçülür. */
 const http = require('http'), fs = require('fs'), yol = require('path'), { chromium } = require('playwright');
 const KOK = yol.resolve(__dirname, '../..'), TIP = { '.html': 'text/html', '.js': 'text/javascript' }, CIKTI = process.env.CIKTI, ESKI = process.env.ESKI; let kotu = 0;

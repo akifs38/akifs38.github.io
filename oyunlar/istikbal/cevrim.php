@@ -37,7 +37,7 @@ $kimlik = function ($k) { return is_string($k) && preg_match('/^[a-f0-9]{12}$/',
 function gecici() { $t = rtrim(sys_get_temp_dir(), '/') . '/gok-cevrim-' . substr(md5(__DIR__), 0, 10); return (@is_dir($t) || @mkdir($t, 0700)) && @is_writable($t) ? $t : null; }
 function kalici() {
   $t = getenv('GOK_VERI') ?: __DIR__ . '/cevrim-veri';
-  if (!@is_dir($t)) { if (!@mkdir($t, 0700)) return null; @file_put_contents($t . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); @file_put_contents($t . '/index.html', ''); }
+  if (!@is_dir($t)) { if (!@mkdir($t, 0700)) return null; @copy(dirname(__DIR__, 2) . '/istikbal/cevrim-veri/oyuncular.php', $t . '/oyuncular.php'); /* oyun oyunlar/ altına taşındı: eski defter bir kez alınır */ @file_put_contents($t . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); @file_put_contents($t . '/index.html', ''); }
   return @is_writable($t) ? $t : null;
 }
 $yer = gecici() ?? kalici();

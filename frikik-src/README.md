@@ -19,12 +19,12 @@ npm run server         # oyun sunucusu: 8080
 npm test               # fizik, duran top, maç ve ağ sınamaları
 npm run typecheck
 npm run build          # dist/ + dist-server/server.cjs
-npm run release        # sayfayı ../frikik klasörüne derler
+npm run release        # sayfayı ../oyunlar/frikik klasörüne derler
 ```
 
 ## Yayına alma
 
-**1. Düz web alanı (cPanel, PHP).** `frikik/` klasörünü yükle, başka ayar yok. `config.json` içinde `directory: "cevrim.php"` yazar:
+**1. Düz web alanı (cPanel, PHP).** `oyunlar/frikik/` klasörünü yükle, başka ayar yok. `config.json` içinde `directory: "cevrim.php"` yazar:
 oyuncular PHP rehberinden birbirini bulur, maç iki tarayıcı arasında (WebRTC) oynanır, bağlanamazlarsa paketler PHP üzerinden geçer.
 Hakem, daveti gönderenin tarayıcısıdır; yani bu yolda **davet edene güvenilir** ve ortak sıralama kapalıdır.
 
