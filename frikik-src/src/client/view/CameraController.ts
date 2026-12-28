@@ -19,7 +19,9 @@ export class CameraController {
     const { p } = s.ball, bx = s.spot.x, bz = s.spot.z, d = Math.hypot(bx, bz), P = this.wantP, T = this.wantT, tall = this.cam.aspect < 1, fly = s.phase >= Phase.Flight, dx = -Math.sin(yaw), dz = Math.cos(yaw), pen = s.cfg.kind === 'penalty'; this.ball.lerp(ball, Math.min(1, dt * 14)); this.stiff = 5; this.orbit += dt;
     if (this.name === 'behind') {
       // aiming: the ball sits low, the goal and the wall fill the upper half; the lens follows part of the aim
-      const back = pen ? 4.6 : 4.9, gx = -bx / d, gz = -bz / d, ax = lerp(gx, -dx, 0.55), az = lerp(gz, -dz, 0.55), l = Math.hypot(ax, az), side = tall ? 0.35 : 0.75; P.set(bx - ax / l * back - az / l * side, tall ? 2.05 : 1.72, bz - az / l * back + ax / l * side); T.set(bx + ax / l * d * 0.8, tall ? 0.55 : 1.0, bz + az / l * d * 0.8); this.wantF = this.fit(34, clamp(9.4 - top, 8.4, 9.4), d + back);
+      const back = tall ? (pen ? 5.4 : 6.1) : pen ? 6.6 : 8.2, gx = -bx / d, gz = -bz / d, ax = lerp(gx, -dx, 0.55), az = lerp(gz, -dz, 0.55), l = Math.hypot(ax, az), side = tall ? 0.35 : 0.8; P.set(bx - ax / l * back - az / l * side, tall ? 2.05 : 1.65, bz - az / l * back + ax / l * side); T.set(bx + ax / l * d * 0.8, tall ? 0.55 : 1.0, bz + az / l * d * 0.8); this.wantF = this.fit(tall ? 34 : pen ? 31 : 27, clamp(9.4 - top, 8.4, 9.4), d + back);
+      // the ball stands clear of the controls at the lower edge
+      if (!fly) { const down = Math.atan2(P.y - 0.11, back), pitch = down - Math.atan((tall ? 0.2 : 0.4) * Math.tan(this.wantF * Math.PI / 360)); T.y = P.y - Math.hypot(T.x - P.x, T.z - P.z) * Math.tan(pitch); }
       if (fly) { const k = smooth(s.t / 1.1); P.x = lerp(P.x, p.x * 0.55, k * 0.3); P.z = lerp(P.z, Math.max(P.z * 0.72, 8), k); P.y += k * 0.5; T.lerp(this.ball, 0.55); T.y = Math.max(0.7, T.y); this.wantF = lerp(this.wantF, this.fit(30, 9.4, Math.max(9, P.z)), k); this.stiff = 4; }
     } else if (this.name === 'side') { const sg = bx > 1 ? -1 : 1, mid = bz * 0.5; P.set(sg * (d * 0.62 + 7), 2.6, mid + 1); T.set(fly ? this.ball.x * 0.5 : bx * 0.5, 1.4, fly ? lerp(mid, this.ball.z, 0.55) : mid); this.wantF = this.fit(30, d * 0.85, d * 0.62 + 7); if (tall) { P.x *= 1.25; this.wantF = this.fit(34, d * 0.72, d * 0.78 + 7); } }
     else if (this.name === 'broadcast') { P.set(37, 15.5, 19 + bz * 0.25); T.set(this.ball.x * 0.35, 0.6, lerp(bz * 0.42, this.ball.z, fly ? 0.45 : 0.1)); this.wantF = this.fit(20, d * 0.95 + 5, 40); }
@@ -33,8 +35,8 @@ export class CameraController {
   }
   /** 1 v 1: behind the own half, so that "up" on the stick is always towards the goal */
   match(s: MatchSim, me: number, ball: Vector3, dt: number): void {
-    const p = s.players[s.active[me as 0 | 1]], dir = s.target(me) < 0 ? -1 : 1, tall = this.cam.aspect < 1; this.ball.lerp(ball, Math.min(1, dt * 5)); const fx = lerp(this.ball.x, p?.x ?? 0, 0.35), fz = lerp(this.ball.z, p?.z ?? 0, 0.35), h = tall ? 11.5 : 8.4, back = tall ? 10.5 : 12.4; this.stiff = 3.4;
-    this.wantP.set(fx * 0.72, h, fz - dir * back); this.wantT.set(fx * 0.82, 0.3, fz + dir * (tall ? 3.6 : 3.4)); this.wantF = this.fit(tall ? 44 : 36, tall ? 10.5 : 17, 14);
+    const p = s.players[s.active[me as 0 | 1]], dir = s.target(me) < 0 ? -1 : 1, tall = this.cam.aspect < 1; this.ball.lerp(ball, Math.min(1, dt * 5)); const fx = lerp(this.ball.x, p?.x ?? 0, 0.35), fz = lerp(this.ball.z, p?.z ?? 0, 0.35), h = tall ? 9.6 : 6.4, back = tall ? 11.2 : 12.6; this.stiff = 3.4;
+    this.wantP.set(fx * 0.72, h, fz - dir * back); this.wantT.set(fx * 0.82, 0.3, fz + dir * (tall ? 5.2 : 5.6)); this.wantF = this.fit(tall ? 44 : 34, tall ? 10.5 : 16, 14);
     if (s.phase === MPhase.Goal && s.t > 0.7) { const w = s.players.find(q => q.act === 7); if (w) { this.orbit += dt * 0.5; this.wantP.set(w.x + Math.sin(this.orbit) * 3.8, 1.3, w.z + Math.cos(this.orbit) * 3.8); this.wantT.set(w.x, 1.25, w.z); this.wantF = this.fit(38, 2.6, 3.8); } } this.move(dt);
   }
   /** the menu backdrop: a slow walk past the goal */
