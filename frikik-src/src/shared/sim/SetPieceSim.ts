@@ -36,7 +36,7 @@ export class SetPieceSim {
     const z = clamp(s.z, 6, 38), x = clamp(s.x, -26, 26), inBox = z < PITCH.boxL + 0.8 && Math.abs(x) < PITCH.boxW / 2 + 0.3; return { x, z: inBox ? PITCH.boxL + 0.8 : z, wall: Math.round(clamp(s.wall, 0, 6)) };
   }
   place(s: Spot): void {
-    this.spot = SetPieceSim.clampSpot(this.cfg.kind, s); const b = this.ball; Object.assign(b, newBall()); b.p.x = this.spot.x; b.p.z = this.spot.z; this.phase = Phase.Aim; this.t = 0; this.shot = null; this.outcome = 0; this.report = null; this.held = 0; this.crossed = 0; this.touched = 0;
+    this.rng = new Rng(this.cfg.seed); this.spot = SetPieceSim.clampSpot(this.cfg.kind, s); const b = this.ball; Object.assign(b, newBall()); b.p.x = this.spot.x; b.p.z = this.spot.z; this.phase = Phase.Aim; this.t = 0; this.shot = null; this.outcome = 0; this.report = null; this.held = 0; this.crossed = 0; this.touched = 0;
     this.wall.build(b, this.spot.wall, new Rng((this.cfg.layout ?? this.cfg.seed) ^ 0x2545f491), this.cfg.wallJumps !== false); this.ai?.ready(b, this.wall.covers); this.keeper.reset(this.ai ? this.ai.startX : 0, this.cfg.kind === 'penalty' ? 0.12 : 0.5); this.pose({ technique: 'curve', run: 0, yaw: Math.atan2(-b.p.x, b.p.z) } as ShotCommand);
   }
   /** where the shooter waits, for a given aim */

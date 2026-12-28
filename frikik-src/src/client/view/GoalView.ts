@@ -31,4 +31,5 @@ export class GoalView {
     }
   }
   reset(): void { for (const P of this.panels) { P.p.set(P.home); P.o.set(P.home); P.geo.attributes.position!.needsUpdate = true; } this.awake = 0.1; }
+  dispose(): void { this.group.removeFromParent(); const seen = new Set<object>(); this.group.traverse(o => { const m = o as Mesh; if (!m.isMesh) return; m.geometry.dispose(); const a = m.material as MeshStandardMaterial; if (seen.has(a)) return; seen.add(a); a.map?.dispose(); a.alphaMap?.dispose(); a.dispose(); }); }
 }

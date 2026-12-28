@@ -4,6 +4,7 @@ import { cleanName, DEFAULT_OPTIONS } from '../../shared/net/protocol.ts';
 import { type Level, LEVELS } from '../../shared/systems/Keeper.ts';
 import { BALLS } from '../view/BallView.ts';
 import { DEFAULT_LOOK, KITS, PATTERNS } from '../view/kit.ts';
+import { edge } from './Hud.tsx';
 import { Btn, Icon, live, Page, Pick } from './bits.tsx';
 import { app, online, profile, type Screen, settings, stats, toast } from './store.ts';
 
@@ -40,7 +41,7 @@ export function OnlineScreen(): ReactNode {
 export function RoomScreen(): ReactNode {
   const r = online.use(s => s.room) as RoomInfo | null, me = online.use(s => s.me), net = live.engine?.net; if (!r) return null; const host = r.host === me, mine = r.seats.find(s => s.id === me), other = r.seats.find(s => s.id !== me), can = !!other?.ready, o = r.options, opt = (p: Partial<typeof o>): void => net?.setOptions(r.mode, { ...o, ...p });
   return <Page title="Oda" back={() => { net?.leave(); go('online'); }}><div className="code"><span>Oda kodu</span><b>{r.code}</b><Btn icon="copy" onClick={() => { navigator.clipboard?.writeText(r.code).then(() => toast('Kod kopyalandı'), () => toast(`Kod: ${r.code}`)); }}>Kopyala</Btn></div>
-    <ul className="seats">{[0, 1].map(i => { const s = r.seats[i]; return <li key={i} className={s ? (s.ready ? 'ok' : '') : 'free'}>{s ? <><i style={{ background: s.look?.shirt ?? '#888' }} /><b>{s.name}</b><small>{!s.online ? 'Bağlantısı koptu' : s.ready ? 'Hazır' : s.id === r.host ? 'Oda sahibi' : 'Hazır değil'}{s.ping > 0 && `, ${s.ping} ms`}</small></> : <><i /><b>Boş yer</b><small>Kodu arkadaşına söyle</small></>}</li>; })}</ul>
+    <ul className="seats">{[0, 1].map(i => { const s = r.seats[i]; return <li key={i} className={s ? (s.ready ? 'ok' : '') : 'free'}>{s ? <><i style={{ background: edge(s.look?.shirt ?? '#888888') }} /><b>{s.name}</b><small>{!s.online ? 'Bağlantısı koptu' : s.ready ? 'Hazır' : s.id === r.host ? 'Oda sahibi' : 'Hazır değil'}{s.ping > 0 && `, ${s.ping} ms`}</small></> : <><i /><b>Boş yer</b><small>Kodu arkadaşına söyle</small></>}</li>; })}</ul>
     {host ? <><Pick label="Oyun" value={r.mode} options={(['duel', 'penalty', 'match'] as const).map(m => [m, MODE_NAMES[m]] as [OnlineMode, string])} on={m => net?.setOptions(m, o)} />{r.mode === 'match' ? <Pick label="Süre" value={o.seconds} options={[[120, '2 dakika'], [180, '3 dakika'], [300, '5 dakika']]} on={seconds => opt({ seconds })} /> : r.mode === 'duel' ? <><Pick label="Kişi başı vuruş" value={o.shots} options={[[3, '3'], [5, '5'], [10, '10']]} on={shots => opt({ shots })} /><Pick label="Yer değiştirme" value={o.turn} options={[[1, 'Her vuruşta'], [3, '3 vuruşta'], [5, '5 vuruşta']]} on={turn => opt({ turn })} /></> : null}</> : <p>{MODE_NAMES[r.mode]}{r.mode === 'match' ? `, ${o.seconds / 60} dakika` : r.mode === 'duel' ? `, kişi başı ${o.shots} vuruş` : ', beşer penaltı'}</p>}
     <div className="row">{host ? <Btn kind="pri" disabled={!can} onClick={() => net?.start()}>{other ? (can ? 'Başlat' : 'Rakip hazır değil') : 'Rakip bekleniyor'}</Btn> : <Btn kind="pri" onClick={() => net?.ready(!mine?.ready)}>{mine?.ready ? 'Hazır değilim' : 'Hazırım'}</Btn>}</div></Page>;
 }

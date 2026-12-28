@@ -64,7 +64,7 @@ export class SetPieceMode extends Play {
 
   protected override result(r: ShotReport): void {
     const mine = this.role === 'shooter', g = r.outcome === 'goal'; this.count(r, this.o.kind, mine); this.cheer(r, mine); let gained = 0;
-    if (this.o.game === 'challenge') { this.streak = g ? this.streak + 1 : 0; gained = Math.round(r.points * comboFactor(this.streak)); this.points += gained; if (g) this.goals++; } else if (this.o.game === 'shootout') { const i = mine ? 0 : 1; this.marks[i].push(g ? 1 : 0); if (g) this.score[i]++; } else if (mine) { if (g) this.goals++; this.points += r.points; }
+    if (this.o.game === 'challenge') { this.streak = g ? this.streak + 1 : 0; gained = Math.round(r.points * comboFactor(this.streak)); this.points += gained; if (g) this.goals++; } else if (this.o.game === 'shootout') { const i = mine ? 0 : 1; this.marks[i].push(g ? 1 : 0); if (g) this.score[i]++; } else if (mine) { if (g) this.goals++; this.points += r.points; } else if (r.outcome === 'save') this.goals++;
     hud.set({ banner: OUTCOME_TEXT[r.outcome], sub: gained && g && this.streak > 1 ? `${this.streak} gol üst üste` : '', points: this.points, combo: this.streak, gained, score: this.o.game === 'shootout' ? [...this.score] : [this.goals, this.round + 1], marks: hud.get().marks ? [[...this.marks[0]], [...this.marks[1]]] : null });
   }
   private decided(): boolean { const [a, b] = this.marks, n = 5, [x, y] = this.score, la = Math.max(0, n - a.length), lb = Math.max(0, n - b.length); if (a.length < n || b.length < n) return x > y + lb || y > x + la; return a.length === b.length && x !== y; }
@@ -82,7 +82,7 @@ export class SetPieceMode extends Play {
     const alpha = this.advance(dt, () => { v.beforeTick(s); s.step(this.role === 'keeper' ? this.hands.take(i, s.keeper.x) : null); if (s.phase !== Phase.Aim && (s.phase !== Phase.Done || s.t < 1.6)) rec.record(s); });
     v.update(dt, s, alpha); v.lens.setPiece(s, v.ballPos, (s.shot ?? this.aim.cmd).yaw, dt, 0); if (s.phase === Phase.RunUp) this.steps(dt, s.sx, s.sz, s.sv);
     if (aiming) { const m = settings.get().aim, reach = this.o.game === 'challenge' ? Math.min(0.5, m === 'off' ? 0 : 0.5) : m === 'full' ? 1 : m === 'short' ? 0.45 : 0; if (reach) v.aim.show(s, this.aim.cmd, reach, v.camera.position, performance.now() / 1000); else v.aim.hide(); }
-    if (s.phase !== hud.get().phase) hud.set({ phase: s.phase }); if (s.phase === Phase.Done && !this.over) { this.wait += dt; if (!this.shown && this.wait > 0.85) { this.shown = true; hud.set({ report: s.report, analysis: true, canReplay: true, banner: '' }); if (settings.get().replay && s.outcome === 1) this.startReplay(['side', 'keeper']); } if (this.wait > (this.o.game === 'training' ? 5 : 4.4)) this.next(); }
+    if (s.phase !== hud.get().phase) hud.set({ phase: s.phase }); if (s.phase === Phase.Done && !this.over) { this.wait += dt; if (!this.shown && this.wait > 0.85) { this.shown = true; hud.set({ report: s.report, analysis: true, canReplay: true, banner: '', sub: '' }); if (settings.get().replay && s.outcome === 1) this.startReplay(['side', 'keeper']); } if (this.wait > (this.o.game === 'training' ? 5 : 4.4)) this.next(); }
   }
   protected override afterReplay(): void { this.wait = 1; hud.set({ report: this.sim.report, analysis: true }); }
 }

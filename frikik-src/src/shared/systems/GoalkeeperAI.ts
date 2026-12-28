@@ -9,10 +9,10 @@ import { type Keeper, Mode } from './Keeper.ts';
  */
 export class GoalkeeperAI {
   private rng: Rng; private since = -1; private seen = v3(); private sv = v3(); private bend = 0; private px = 0; private py = 0; private pt = 9; private errX = 0; private errY = 0; private look = 0; private guess = 0; private spot = 0; private extra = 0;
-  constructor(private k: Keeper, seed: number) { this.rng = new Rng(seed); }
+  constructor(private k: Keeper, private readonly seed: number) { this.rng = new Rng(seed); }
 
   /** new situation: choose the starting spot. cover: x of the goal area that the wall already hides, or null */
-  ready(ball: Ball, cover: number | null): void {
+  ready(ball: Ball, cover: number | null): void { /* the same start every time: a replay must not depend on how long the player aimed */ this.rng = new Rng(this.seed);
     const { goal, skill } = this.k, z = (ball.p.z - goal.z) * goal.dir, half = goal.size.w / 2; this.since = -1; this.pt = 9; this.guess = 0; this.extra = 0;
     // middle of the angle the shooter sees, shifted to the side the wall leaves open
     const mid = ball.p.x * clamp(0.9 / Math.max(z, 1), 0, 0.3), shift = cover === null ? 0 : -Math.sign(cover) * 0.55, off = this.rng.gauss((1 - skill.positioning) * 0.9);
