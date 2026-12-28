@@ -23,9 +23,9 @@ export const TECH: Record<TechniqueId, Technique> = {
   curve: { min: 14, max: 30.5, elev: [4, 32], side: 0.42, bias: 0.05, lift: 0.14, liftBias: 0.04, grip: 0.4, error: 0.55, speedError: 0.02, wake: false, run: 38 },
   knuckle: { min: 17, max: 32, elev: [4, 24], side: 0.015, bias: 0, lift: 0.015, liftBias: 0, grip: 0.4, error: 0.6, speedError: 0.02, wake: true, run: 12 },
   low: { min: 14, max: 33, elev: [0, 5], side: 0.14, bias: 0, lift: 0.05, liftBias: -0.1, grip: 0.38, error: 0.45, speedError: 0.02, wake: false, run: 24 },
-  chip: { min: 8, max: 19, elev: [18, 52], side: 0.16, bias: 0, lift: 0.12, liftBias: 0.3, grip: 0.5, error: 0.5, speedError: 0.025, wake: false, run: 16 },
-  outside: { min: 14, max: 31, elev: [3, 26], side: 0.36, bias: 0.06, lift: 0.1, liftBias: 0.03, grip: 0.38, error: 0.78, speedError: 0.03, wake: false, run: 6 },
-  placed: { min: 11, max: 25.5, elev: [1, 28], side: 0.24, bias: 0, lift: 0.1, liftBias: 0.02, grip: 0.4, error: 0.3, speedError: 0.012, wake: false, run: 30 },
+  chip: { min: 8, max: 20, elev: [18, 52], side: 0.16, bias: 0, lift: 0.12, liftBias: 0.3, grip: 0.5, error: 0.5, speedError: 0.025, wake: false, run: 16 },
+  outside: { min: 14, max: 31, elev: [3, 26], side: 0.38, bias: 0.06, lift: 0.1, liftBias: 0.03, grip: 0.38, error: 0.78, speedError: 0.03, wake: false, run: 16 },
+  placed: { min: 11, max: 25.5, elev: [1, 28], side: 0.34, bias: 0.04, lift: 0.1, liftBias: 0.02, grip: 0.4, error: 0.3, speedError: 0.012, wake: false, run: 30 },
 };
 
 export interface ShotCommand {
@@ -37,6 +37,11 @@ export interface ShotCommand {
   /** −1 … 1: + backspin, − topspin */ lift: number;
   /** −1 … 1 around the natural run-up of the technique */ run: number;
 }
+/**
+ * The foot that strikes: 1 right, −1 left. The inside of the right foot bends the ball to the left and its outside bends it to
+ * the right, so a bend the right foot cannot give is struck with the left one. Everything else is struck with the right.
+ */
+export const footOf = (c: Pick<ShotCommand, 'technique' | 'side'>): 1 | -1 => c.technique === 'outside' ? (c.side < -0.05 ? -1 : 1) : c.technique === 'curve' || c.technique === 'placed' ? (c.side > 0.05 ? -1 : 1) : 1;
 export const neutralShot = (): ShotCommand => ({ technique: 'curve', power: 0.75, yaw: 0, elev: 14 * DEG, side: 0, lift: 0, run: 0 });
 
 /** Limits a command to what a player can do. Used by the server on everything a client sends. */

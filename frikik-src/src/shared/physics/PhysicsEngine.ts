@@ -60,7 +60,7 @@ export class PhysicsEngine {
       if (air && spin > 0.5) { const m = q * liftCoefficient(s) / spin; ax += m * (w.y * v.z - w.z * v.y); ay += m * (w.z * v.x - w.x * v.z); az += m * (w.x * v.y - w.y * v.x); }
       if (air && b.wake && s < 0.09 && speed > 13) {
         // unsteady wake: two slow, seeded oscillations across the flight direction
-        const a = b.wake & 1023, c = (b.wake >>> 10) & 1023, d = (b.wake >>> 20) & 1023, t = b.air, amp = RHO * speed * speed * 0.36 * (1 - s / 0.09) * Math.min(1, t * 5) * Math.min(1, (speed - 13) / 6);
+        const a = b.wake & 1023, c = (b.wake >>> 10) & 1023, d = (b.wake >>> 20) & 1023, t = b.air, amp = RHO * speed * speed * 0.44 * (1 - s / 0.09) * Math.min(1, t * 5) * Math.min(1, (speed - 13) / 6);
         const lx = amp * (Math.sin(t * (7.5 + a * 0.005) + c) * 0.75 + Math.sin(t * (13 + d * 0.006) + a) * 0.45), ly = amp * 0.6 * (Math.sin(t * (6.5 + c * 0.005) + d) * 0.8 + Math.sin(t * (12 + a * 0.005) + c * 2) * 0.4), hs = Math.hypot(v.x, v.z) || 1;
         ax += lx * v.z / hs; az -= lx * v.x / hs; ay += ly;
       }

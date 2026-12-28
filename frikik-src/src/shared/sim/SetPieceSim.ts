@@ -4,7 +4,7 @@ import { type Ball, type Contact, type Goal, newBall, packBall, Part, PhysicsEng
 import { FreeKickController } from '../systems/FreeKickController.ts';
 import { GoalkeeperAI } from '../systems/GoalkeeperAI.ts';
 import { HUMAN_KEEPER, Keeper, KEEPER_SKILL, type Level, Mode } from '../systems/Keeper.ts';
-import { applyLaunch, kick, sanitizeShot, type ShotCommand, TECH, TECHNIQUES } from '../systems/ShootingSystem.ts';
+import { footOf, applyLaunch, kick, sanitizeShot, type ShotCommand, TECH, TECHNIQUES } from '../systems/ShootingSystem.ts';
 
 export type SetPieceKind = 'freekick' | 'penalty';
 export interface Spot { x: number; z: number; wall: number }
@@ -37,10 +37,10 @@ export class SetPieceSim {
   }
   place(s: Spot): void {
     this.rng = new Rng(this.cfg.seed); this.spot = SetPieceSim.clampSpot(this.cfg.kind, s); const b = this.ball; Object.assign(b, newBall()); b.p.x = this.spot.x; b.p.z = this.spot.z; this.phase = Phase.Aim; this.t = 0; this.shot = null; this.outcome = 0; this.report = null; this.held = 0; this.crossed = 0; this.touched = 0;
-    this.wall.build(b, this.spot.wall, new Rng((this.cfg.layout ?? this.cfg.seed) ^ 0x2545f491), this.cfg.wallJumps !== false); this.ai?.ready(b, this.wall.covers); this.keeper.reset(this.ai ? this.ai.startX : 0, this.cfg.kind === 'penalty' ? 0.12 : 0.5); this.pose({ technique: 'curve', run: 0, yaw: Math.atan2(-b.p.x, b.p.z) } as ShotCommand);
+    this.wall.build(b, this.spot.wall, new Rng((this.cfg.layout ?? this.cfg.seed) ^ 0x2545f491), this.cfg.wallJumps !== false); this.ai?.ready(b, this.wall.covers); this.keeper.reset(this.ai ? this.ai.startX : 0, this.cfg.kind === 'penalty' ? 0.12 : 0.5); this.pose({ technique: 'curve', side: 0, run: 0, yaw: Math.atan2(-b.p.x, b.p.z) } as ShotCommand);
   }
-  /** where the shooter waits, for a given aim */
-  pose(c: Pick<ShotCommand, 'technique' | 'run' | 'yaw'>): void { if (this.phase !== Phase.Aim) return; const a = c.yaw - (TECH[c.technique].run + c.run * 24) * DEG, d = RUN[this.cfg.kind], { p } = this.ball; this.sx = p.x - Math.sin(a) * d; this.sz = p.z + Math.cos(a) * d; this.sf = Math.atan2(p.x - this.sx, p.z - this.sz); this.sv = 0; set3(this.start, this.sx, 0, this.sz); }
+  /** where the shooter waits, for a given aim: a right-footed strike starts left of the ball, a left-footed one right of it */
+  pose(c: Pick<ShotCommand, 'technique' | 'run' | 'yaw' | 'side'>): void { if (this.phase !== Phase.Aim) return; const a = c.yaw + (footOf(c) * TECH[c.technique].run - c.run * 24) * DEG, d = RUN[this.cfg.kind], { p } = this.ball; this.sx = p.x - Math.sin(a) * d; this.sz = p.z + Math.cos(a) * d; this.sf = Math.atan2(p.x - this.sx, p.z - this.sz); this.sv = 0; set3(this.start, this.sx, 0, this.sz); }
 
   shoot(raw: unknown): boolean {
     if (this.phase !== Phase.Aim) return false; const c = sanitizeShot(raw as ShotCommand); if (!c) return false; this.pose(c); this.shot = c; this.phase = Phase.RunUp; this.t = 0; return true;
