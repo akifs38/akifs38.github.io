@@ -9,7 +9,7 @@ Derleme yok, kütüphane yok. Dosyayı değiştir, yükle.
 
 | Yol | Ne |
 |---|---|
-| `index.html` | Büyük düğmeli ana pano. Yeni bir site eklemek için `#dort` içindeki `<a class="b">` satırını çoğalt, rengini `--r` ile ver. |
+| `index.html` | Ana sayfa. Stili ve betiği kendi içindedir, öbür sayfaları etkilemez. Görselleri `gorsel/ana/` altındadır; dördü `egitim/` ekranlarından alınmıştır. Açılıştaki örnek makine `adim()` ile yürür, çizim `ciz()` içinde aynı mantıktan üretilir. Görev yolu `oa-egitim-v3` kaydını yalnız okur. Yeni bir araç eklemek için `.lst`, oyun için `.kucuk` listesine bir `<li>` ekle. |
 | `egitim/` | Eğitim bölümü |
 | `3b/` | STL üreten sayfalar: iki yüzlü isim, gölge lambası, yüz vazosu |
 | `kuslar/` | Adını göğe yazan kuş sürüsü (WebGL). `?ad=AYŞE` ile istenen ad açılır, adsız hâli AKİF yazar. |

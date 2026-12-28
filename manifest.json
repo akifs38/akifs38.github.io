@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#d8dad5",
-  "theme_color": "#2a3238",
+  "background_color": "#0B1018",
+  "theme_color": "#0B1018",
   "lang": "tr",
   "icons": [
     { "src": "/gorsel/ikon-180.png", "sizes": "180x180", "type": "image/png" },
