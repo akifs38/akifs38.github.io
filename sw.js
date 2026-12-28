@@ -1,9 +1,9 @@
 /* Otomasyon Akademi service worker.
    Yalnız kök sayfa, /egitim/, /3b/ (listesi), /kuslar/, /kimlik/, OYUN listesindeki sayfalar, /yazi/ ve /gorsel/ ile ilgilenir. /stok, /kaplama, /istikbal ve
    öbür projelere hiç dokunmaz. Hep önce ağ: yeni yayın hemen görünür, internet yoksa son kopya açılır. */
-const DEPO = 'oa-pano-6';
-const OYUN = ['frikik', 'futbol', 'kapmaca', 'duello', 'terazi', 'kum', 'laterna', 'pasta', 'islik', 'tabela', 'hayalet'];
-const DOSYA = ['/', '/manifest.json', '/yazi/yazi.css', '/egitim/', '/egitim/stil.css', '/kuslar/', '/kuslar/manifest.json', '/kimlik/', '/kimlik/tara.js', '/kimlik/sayfa.js', ...OYUN.map(a => `/${a}/`), '/duello/kural.js', '/islik/modem.js',
+const DEPO = 'oa-pano-7';
+const OYUN = ['frikik', 'kapmaca', 'duello', 'terazi', 'kum', 'laterna', 'pasta', 'islik', 'tabela', 'hayalet'];
+const DOSYA = ['/', '/manifest.json', '/yazi/yazi.css', '/egitim/', '/egitim/stil.css', '/kuslar/', '/kuslar/manifest.json', '/kimlik/', '/kimlik/tara.js', '/kimlik/sayfa.js', ...OYUN.map(a => `/${a}/`), '/frikik/lig/', '/duello/kural.js', '/islik/modem.js',
   ...['cekirdek', 'tezgah', 'kumanda', 'hava', 'plc', 'robot', 'icerik', 'ders', 'giris'].map(a => `/egitim/${a}.js`),
   ...['barlow-latin-400', 'barlow-latin-600', 'barlow-latin-ext-400', 'barlow-latin-ext-600', 'barlow-condensed-latin-500', 'barlow-condensed-latin-600', 'barlow-condensed-latin-ext-500', 'barlow-condensed-latin-ext-600'].map(a => `/yazi/${a}-normal.woff2`)];
 const bizim = p => p === '/' || p === '/index.html' || p === '/manifest.json' || p === '/3b/' || /^\/(egitim|kuslar|kimlik|yazi|gorsel)\//.test(p) || OYUN.includes(p.split('/')[1]);

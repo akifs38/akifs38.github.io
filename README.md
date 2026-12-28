@@ -59,8 +59,8 @@ Her görevin kendi sınavı ve çözümü vardır. İlerleme ziyaretçinin taray
 
 ## Frikik (`frikik/`, kaynağı `frikik-src/`)
 
-Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1 ve çevrimiçi düello. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `frikik/` klasörüne yazar; `frikik/` elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
+Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1, çevrimiçi düello ve 6'ya 6 Atkı Ligi; hepsi tek menüden seçilir. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `frikik/` klasörüne yazar; `frikik/` elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
 
-## Atkı Ligi (`futbol/`)
+### Atkı Ligi (`frikik/lig/`, kaynağı `frikik-src/public/lig/`)
 
-Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node futbol/test/mac.mjs` (denge) ve `node futbol/test/oyun.cjs` (tarayıcı).
+Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node frikik-src/test-lig/mac.mjs` (denge) ve `node frikik-src/test-lig/oyun.cjs` (tarayıcı). Frikik menüsünden açılır, “Ana menü” ile geri dönülür. `futbol/` yalnız yönlendirme sayfasıdır.

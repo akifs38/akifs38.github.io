@@ -1,6 +1,7 @@
 # Frikik
 
 Tarayıcıda oynanan 3 boyutlu futbol: yedi teknikli serbest vuruş, penaltı, 1'e 1 maç, antrenman ve gerçek çevrimiçi oyun.
+Menüdeki **Atkı Ligi** (6'ya 6 maç ve lig) ayrı, derlemesiz bir sayfadır: `public/lig/`, sınamaları `test-lig/`. İki oyun motor paylaşmaz, aynı anda bellekte durmaz.
 Takım, arma, reklam ve oyuncu adları uydurmadır. **Gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez.**
 
 | | |
