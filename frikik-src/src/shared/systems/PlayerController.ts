@@ -13,6 +13,7 @@ export const WALK = 1.7, RUN = 5.4, SPRINT = 7.6;
 export class PlayerController {
   x = 0; z = 0; y = 0; vx = 0; vz = 0; vy = 0; /** body heading, 0 looks along +z */ face = 0;
   act: number = Act.None; at = 0; stamina = 1; /** metres run, drives the stride */ stride = 0; /** seconds until he may touch the ball again */ cool = 0;
+  /** share of the normal top speed */ pace = 1;
   constructor(public id: number, public team: number) { }
   place(x: number, z: number, face: number): void { this.x = x; this.z = z; this.y = this.vx = this.vz = this.vy = 0; this.face = face; this.act = 0; this.at = 0; this.cool = 0; }
   get speed(): number { return Math.hypot(this.vx, this.vz); }
@@ -25,7 +26,7 @@ export class PlayerController {
     this.cool = Math.max(0, this.cool - DT); if (this.act) { this.at += DT; if (this.at >= ACT_TIME[this.act]!) { this.act = this.act === Act.Slide ? Act.Rise : Act.None; this.at = 0; } }
     let m = Math.hypot(i.mx, i.mz); const mx = m > 0.05 ? i.mx / m : 0, mz = m > 0.05 ? i.mz / m : 0; m = clamp(m, 0, 1); if (m < 0.05) m = 0;
     const sprint = i.sprint && m > 0.6 && this.stamina > 0.05 && !i.control; this.stamina = clamp(this.stamina + (sprint ? -0.085 : 0.05) * DT, 0, 1);
-    let top = (i.control ? 3.2 : m < 0.45 ? WALK + (RUN - WALK) * m / 0.45 * 0.5 : RUN) * (m < 0.45 && i.control ? 0.6 : 1); if (sprint) top = SPRINT * (0.86 + 0.14 * this.stamina); if (hasBall) top *= 0.9;
+    let top = (i.control ? 3.2 : m < 0.45 ? WALK + (RUN - WALK) * m / 0.45 * 0.5 : RUN) * (m < 0.45 && i.control ? 0.6 : 1); if (sprint) top = SPRINT * (0.86 + 0.14 * this.stamina); if (hasBall) top *= 0.9; top *= this.pace;
     const locked = this.act !== Act.None, sp = this.speed;
     if (this.act === Act.Slide) { const d = Math.max(0, sp - 7.5 * DT); if (sp > 0) { this.vx *= d / sp; this.vz *= d / sp; } }
     else if (this.act === Act.Stumble || this.act === Act.Rise || this.act === Act.Celebrate) { this.vx = approach(this.vx, 0, 7 * DT); this.vz = approach(this.vz, 0, 7 * DT); }

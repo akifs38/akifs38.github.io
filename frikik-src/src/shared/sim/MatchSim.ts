@@ -15,7 +15,7 @@ export interface MatchConfig { seed: number; seconds: number; level: Level; /** 
 export const MPhase = { Kickoff: 0, Play: 1, Goal: 2, Restart: 3, End: 4 } as const;
 export interface TeamStats { shots: number; onTarget: number; saves: number; passes: number; tackles: number; fouls: number; best: number }
 export type MatchEvent = { t: 'kick'; power: number; id: number } | { t: 'touch'; id: number } | { t: 'pass'; id: number } | { t: 'tackle'; id: number; won: boolean } | { t: 'foul'; id: number } | { t: 'contact'; c: Contact } | { t: 'catch'; team: number } | { t: 'goal'; team: number; speed: number } | { t: 'phase'; phase: number };
-const CHARGE = 0.85;
+const CHARGE = 0.85, RANK: Record<Level, number> = { beginner: 0, intermediate: 1, advanced: 2, professional: 3 }, /** a ball this far from the man who has it can be picked up without a tackle, metres; weak computer players guard it badly */ LOOSE = 1.35, LOOSE_AI = [0.45, 0.6, 0.8, 1.1], PACE = [0.82, 0.91, 0.98, 1.02], /** shot error of the computer's players */ WILD = [2.2, 1.5, 1.1, 1];
 
 /** 1 v 1 on a small walled pitch: each side steers one of its field players at a time, the other and the goalkeeper act on their own. */
 export class MatchSim {
@@ -29,9 +29,12 @@ export class MatchSim {
     const hz = ARENA.l / 2; this.goals = [{ z: hz, dir: -1, size: SMALL_GOAL }, { z: -hz, dir: 1, size: SMALL_GOAL }]; this.engine.goals = [...this.goals]; this.engine.boards = { hx: ARENA.w / 2, hz, h: ARENA.wall }; this.rng = new Rng(cfg.seed); this.clock = cfg.seconds;
     const st = (): TeamStats => ({ shots: 0, onTarget: 0, saves: 0, passes: 0, tackles: 0, fouls: 0, best: 0 }); this.stats = [st(), st()];
     // team 0 defends goals[0] (+z) and attacks towards −z
-    for (let t = 0; t < 2; t++) { for (let i = 0; i < (cfg.sides[t] === 'none' ? 0 : cfg.perTeam); i++) { const p = new PlayerController(this.players.length, t); this.players.push(p); for (const [r, part, e] of [[0.13, Part.Leg, 0.35], [0.2, Part.Torso, 0.3], [0.115, Part.Head, 0.5]] as const) this.bodies.push({ a: v3(), b: v3(), r, v: v3(), owner: p.id, part, e }); this.aiT.push(0); this.aiD.push(0); } const k = cfg.keepers[t] ? new Keeper(this.goals[t]!, KEEPER_SKILL[cfg.level], 100 + t) : null; this.keepers.push(k); this.ais.push(k ? new GoalkeeperAI(k, cfg.seed ^ (t * 7919 + 13)) : null); }
+    for (let t = 0; t < 2; t++) { for (let i = 0; i < (cfg.sides[t] === 'none' ? 0 : cfg.perTeam); i++) { const p = new PlayerController(this.players.length, t); if (cfg.sides[t] === 'ai') p.pace = PACE[this.rank(t)]!; this.players.push(p); for (const [r, part, e] of [[0.13, Part.Leg, 0.35], [0.2, Part.Torso, 0.3], [0.115, Part.Head, 0.5]] as const) this.bodies.push({ a: v3(), b: v3(), r, v: v3(), owner: p.id, part, e }); this.aiT.push(0); this.aiD.push(0); } const k = cfg.keepers[t] ? new Keeper(this.goals[t]!, KEEPER_SKILL[this.levelOf(t)], 100 + t) : null; this.keepers.push(k); this.ais.push(k ? new GoalkeeperAI(k, cfg.seed ^ (t * 7919 + 13)) : null); }
     this.pend = this.players.map(() => [0, 0, 0, 0, 0]); this.lineUp(0);
   }
+  /** the chosen level belongs to the computer's team; the men and the goalkeeper on the player's side are always good */
+  private levelOf(t: number): Level { return this.cfg.sides[t] === 'human' && this.cfg.sides[1 - t] === 'ai' ? 'advanced' : this.cfg.level; }
+  private rank(t: number): number { return RANK[this.levelOf(t)]; }
   team(t: number): PlayerController[] { return this.players.filter(p => p.team === t); }
   /** z of the goal the team attacks */
   target(t: number): number { return t === 0 ? -ARENA.l / 2 : ARENA.l / 2; }
@@ -83,7 +86,7 @@ export class MatchSim {
       const q = this.pend[p.id]!; if (p.act === Act.Tackle || p.act === Act.Slide) { if (live) this.challenge(p); continue; } if (!q[3]) continue; if (p.at < (ACT_HIT[p.act] ?? 0) && p.act) continue; q[3] = 0; const b = this.ball; if (!live || this.held >= 0 || !p.act || Math.hypot(b.p.x - p.x, b.p.z - p.z) > 1.35 || b.p.y > 2.4 + p.y) continue;
       const mates = this.team(p.team), pressure = this.players.some(o => o.team !== p.team && Math.hypot(o.x - p.x, o.z - p.z) < 1.2) ? 1.6 : 1; p.cool = 0.35; this.owner = -1; this.lastTouch = p.id;
       if (q[0] === Act.Pass) { this.stats[p.team]!.passes++; const m = PassingSystem.target(p, q[1], mates), thr = q[2] === 1; if (m) { const to = PassingSystem.lead(m, b, thr ? 2.5 : 4.2, thr, this.target(p.team)); PassingSystem.release(b, clamp(to.x, -ARENA.w / 2 + 0.6, ARENA.w / 2 - 0.6), clamp(to.z, -ARENA.l / 2 + 0.8, ARENA.l / 2 - 0.8), thr ? 2.5 : 4.2, this.rng, 0.022 * pressure); if (this.cfg.sides[p.team] === 'human') this.active[p.team] = m.id; } else PassingSystem.release(b, p.x + Math.sin(q[1]) * 9, p.z + Math.cos(q[1]) * 9, 3, this.rng, 0.03); this.on?.({ t: 'pass', id: p.id }); }
-      else this.strike(p, q[1], q[2], pressure, p.act === Act.Header);
+      else this.strike(p, q[1], q[2], pressure * (this.cfg.sides[p.team] === 'ai' ? WILD[this.rank(p.team)]! : 1), p.act === Act.Header);
     }
   }
   private strike(p: PlayerController, dir: number, power: number, pressure: number, header: boolean): void {
@@ -97,7 +100,9 @@ export class MatchSim {
 
   private challenge(p: PlayerController): void {
     const b = this.ball, slide = p.act === Act.Slide, fx = Math.sin(p.face), fz = Math.cos(p.face), r = slide ? 1.15 : 0.95, tx = p.x + fx * (slide ? 0.75 : 0.5), tz = p.z + fz * (slide ? 0.75 : 0.5), o = this.players[this.owner]; if (p.at < ACT_HIT[p.act]! || p.at > (slide ? 0.5 : 0.24) || this.pend[p.id]![4]) { if (p.at < 0.03) this.pend[p.id]![4] = 0; return; }
-    if (b.p.y < 0.6 && Math.hypot(b.p.x - tx, b.p.z - tz) < r * 0.8 && this.held < 0) {
+    // sliding in from behind, the legs of the man on the ball are in the way
+    const through = slide && !!o && o.team !== p.team && Math.sin(o.face) * (o.x - p.x) + Math.cos(o.face) * (o.z - p.z) > 0.8 * Math.hypot(o.x - p.x, o.z - p.z) && Math.hypot(o.x - p.x, o.z - p.z) < Math.hypot(b.p.x - p.x, b.p.z - p.z);
+    if (!through && b.p.y < 0.6 && Math.hypot(b.p.x - tx, b.p.z - tz) < r * 0.8 && this.held < 0) {
       // the man on the ball shields it: from behind the chance is small
       const back = o ? clamp((Math.sin(o.face) * (o.x - p.x) + Math.cos(o.face) * (o.z - p.z)) / (Math.hypot(o.x - p.x, o.z - p.z) || 1), -1, 1) : -1, win = this.rng.next() < (slide ? 0.78 : 0.66) - Math.max(0, back) * 0.3; this.pend[p.id]![4] = 1;
       if (win) { this.owner = -1; this.lastTouch = p.id; const k = slide ? 6.5 : 3.4; b.v.x = fx * k + this.rng.gauss(0.8); b.v.z = fz * k + this.rng.gauss(0.8); b.v.y = slide ? 0.8 : 0.2; if (o) { o.cool = 0.5; if (slide || this.rng.next() < 0.3) o.start(Act.Stumble); } if (!slide) p.cool = 0.12; this.stats[p.team]!.tackles++; }
@@ -112,13 +117,13 @@ export class MatchSim {
   private touch(p: PlayerController, i: MatchInput): void {
     if (this.held >= 0 || this.pend[p.id]![3]) return; const o = this.players[this.owner];
     // shielding: a man who has the ball within reach keeps it; it must be won by a tackle or because his touch ran too far
-    if (o && o !== p) { const od = Math.hypot(this.ball.p.x - o.x, this.ball.p.z - o.z), pd = Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z); if (o.team === p.team || (!o.down && (od < 0.8 || pd > od * 0.6))) return; }
+    if (o && o !== p) { const od = Math.hypot(this.ball.p.x - o.x, this.ball.p.z - o.z), pd = Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z); if (o.team === p.team || (!o.down && (od < (this.cfg.sides[o.team] === 'ai' ? LOOSE_AI[this.rank(o.team)]! : LOOSE) || pd > od * 0.6))) return; }
     const q = BallController.dribble(p, this.ball, i, this.owner === p.id); if (q < 0) { if (this.owner === p.id && Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z) > 2.6) this.owner = -1; return; } this.owner = p.id; this.lastTouch = p.id; this.shotTeam = -1; this.on?.({ t: 'touch', id: p.id });
   }
 
   // ------------------------------------------------------------------ team-mates and computer opponents
   private think(p: PlayerController, lead: boolean): MatchInput {
-    const i = noInput(), b = this.ball, dir = this.target(p.team) < 0 ? -1 : 1, lv = { beginner: 0, intermediate: 1, advanced: 2, professional: 3 }[this.cfg.level], ai = this.cfg.sides[p.team] !== 'human', L = this.team(p.team), o = this.players[this.owner], go = (x: number, z: number, s = 1, near = 0.4): void => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d > near) { const k = Math.min(1, d / 1.6) * s; i.mx = dx / d * k; i.mz = dz / d * k; } };
+    const i = noInput(), b = this.ball, dir = this.target(p.team) < 0 ? -1 : 1, lv = this.rank(p.team), ai = this.cfg.sides[p.team] !== 'human', L = this.team(p.team), o = this.players[this.owner], go = (x: number, z: number, s = 1, near = 0.4): void => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d > near) { const k = Math.min(1, d / 1.6) * s; i.mx = dx / d * k; i.mz = dz / d * k; } };
     this.aiT[p.id]! -= DT; const turn = this.aiT[p.id]! <= 0; if (turn) { this.aiT[p.id] = [0.42, 0.3, 0.21, 0.15][lv]! * this.rng.range(0.8, 1.3); this.aiD[p.id] = this.rng.next(); } const luck = this.aiD[p.id]!;
     if (this.phase === MPhase.Kickoff && this.kickoff !== p.team && !this.cfg.practice) return i;
     if (this.owner === p.id) {
@@ -135,10 +140,10 @@ export class MatchSim {
     if (first && this.held < 0) {
       // run to where the ball will be; press the man on the ball from the goal side
       const t = o ? 0.25 : clamp(Math.hypot(b.p.x - p.x, b.p.z - p.z) / 7, 0, 1), d = Math.hypot(b.p.x - p.x, b.p.z - p.z), gap = o ? [0.9, 0.7, 0.45, 0.25][lv]! : 0, gx = -b.p.x, gz2 = own - b.p.z, gl = Math.hypot(gx, gz2) || 1; go(b.p.x + b.v.x * t + gx / gl * gap, b.p.z + b.v.z * t + gz2 / gl * gap, 1, 0.12); i.sprint = d > 3 && luck < 0.45 + lv * 0.18;
-      if (ai && o && turn && p.free && d < 1.15 && luck < 0.3 + lv * 0.12) this.lunge(p, Act.Tackle); return i;
+      if (ai && o && turn && p.free && d < [1.4, 1.35, 1.3, 1.3][lv]! && luck < [0.34, 0.5, 0.72, 0.9][lv]!) this.lunge(p, Act.Tackle); return i;
     }
     // cover: between the ball and the own goal
-    go(clamp(b.p.x * 0.45 + (p.id % 2 ? 1.5 : -1.5), -8, 8), clamp(b.p.z + (own - b.p.z) * 0.5, -ARENA.l / 2 + 4, ARENA.l / 2 - 4), 0.95, 0.6); return i;
+    const near = ai ? [0.5, 0.45, 0.32, 0.24][lv]! : 0.4, mid = ai ? [0.45, 0.55, 0.72, 0.8][lv]! : 0.6; go(clamp(b.p.x * mid + (p.id % 2 ? 1 : -1) * (1.7 - lv * 0.35), -8, 8), clamp(b.p.z + (own - b.p.z) * near, -ARENA.l / 2 + 4, ARENA.l / 2 - 4), 0.95, 0.6); return i;
   }
 
   private keep(live: boolean): void {
