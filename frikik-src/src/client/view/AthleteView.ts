@@ -1,6 +1,6 @@
 import { Bone, BufferGeometry, type Camera, Color, DoubleSide, Float32BufferAttribute, Group, Matrix4, type Material, MeshStandardMaterial, NoColorSpace, Object3D, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, type Texture, TextureLoader, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { MeshoptDecoder } from '../lib/meshopt-decoder.js';
 import type { Look } from '../../shared/net/protocol.ts';
 import { AnimationController, type Motion } from './AnimationController.ts';
 import { paintKit } from './kit.ts';

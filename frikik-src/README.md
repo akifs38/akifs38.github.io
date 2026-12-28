@@ -101,4 +101,5 @@ Kaleci topun gideceği yeri bilmez: gecikmeli ve hatalı gözlemlerden tahmin ed
 - İnsan modeli: MakeHuman verisi, CC0. `tools/build_athlete.py` ile düzenlendi.
 - Hareketler: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Kesitler ara3d (MIT) paketinden.
 - Yazı tipi: Sofia Sans Extra Condensed, SIL OFL (`public/font/OFL.txt`).
+- Model çözücü: meshoptimizer (MIT) paketinin düz JavaScript hali, `src/client/lib`. WebAssembly sürümü bilerek kullanılmaz; bazı güvenlik kuralları onu engeller.
 - Sesler dosya değildir, çalışırken üretilir.
