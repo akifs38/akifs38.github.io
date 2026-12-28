@@ -57,6 +57,10 @@ Her görevin kendi sınavı ve çözümü vardır. İlerleme ziyaretçinin taray
 - 📏 **[Silindir Sağ–Sol Seviye Eşitleme](https://akifs38.github.io/silindir-seviye/)** — 2× ERTL 4–20 mA cetvel, DVP28SV + DVP04AD-S, DOP-107EV ekran simülasyonu; [mobil doküman](https://akifs38.github.io/silindir-seviye/dokuman.html) (`silindir-seviye/`)
 - 🐢 **[Vesikalık Anahtarlık · Dalyan](https://akifs38.github.io/vesikalik-cerceve/)** — 35×45 mm fotoğraflı, klipsli, vidasız 3D baskı anahtarlık; Caretta, bulut, mavi yengeç, kaya mezarı, güneş…, arka yazı, tarayıcıda STL (`vesikalik-cerceve/`)
 
+## Frikik (`frikik/`, kaynağı `frikik-src/`)
+
+Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1 ve çevrimiçi düello. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `frikik/` klasörüne yazar; `frikik/` elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
+
 ## Atkı Ligi (`futbol/`)
 
 Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node futbol/test/mac.mjs` (denge) ve `node futbol/test/oyun.cjs` (tarayıcı).

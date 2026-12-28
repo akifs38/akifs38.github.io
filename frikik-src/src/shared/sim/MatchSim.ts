@@ -49,12 +49,12 @@ export class MatchSim {
     for (let t = 0; t < 2; t++) {
       const h = inputs[t], L = this.team(t); if (!L.length) continue; const human = this.cfg.sides[t] === 'human';
       if (human) this.choose(t, h ?? noInput());
-      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.clean(h) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); }
+      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.clean(h) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); if (this.phase === MPhase.Kickoff && p.team !== this.kickoff && !this.cfg.practice) { /* outside the circle until the ball is in play */ const d = Math.hypot(p.x, p.z); if (d < 4.2) { const k = 4.2 / (d || 1); p.x *= k; p.z = d ? p.z * k : this.target(p.team) < 0 ? 4.2 : -4.2; } } }
       if (!human) this.active[t] = this.nearest(L).id;
     }
     this.separate(); this.colliders(); this.keep(live); this.resolvePending(live);
     if (this.held >= 0) this.carry(); else { this.all.length = 0; for (const c of this.bodies) if (c.owner !== this.owner && c.owner !== this.lastTouch || this.ball.v.y > 2.5 && this.ball.air > 0.25) this.all.push(c); for (const k of this.keepers) if (k) this.all.push(...k.bodies); this.engine.step(this.ball, DT, this.all, this.contact); }
-    if (this.phase === MPhase.Kickoff && live && len3(this.ball.v) > 0.3) { this.phase = MPhase.Play; this.t = 0; this.on?.({ t: 'phase', phase: this.phase }); }
+    if (this.phase === MPhase.Kickoff && live && (this.cfg.practice ? len3(this.ball.v) > 0.3 : Math.hypot(this.ball.p.x, this.ball.p.z) > 0.95 || this.t > 9)) { this.phase = MPhase.Play; this.t = 0; this.on?.({ t: 'phase', phase: this.phase }); }
     this.referee();
   }
   private finish(): void { if (this.phase === MPhase.End) return; this.phase = MPhase.End; this.t = 0; this.on?.({ t: 'phase', phase: this.phase }); }
