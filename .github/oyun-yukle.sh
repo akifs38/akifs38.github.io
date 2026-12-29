@@ -9,7 +9,7 @@ kirp() { printf '%s' "$1" | tr -d '\r\n\t ' ; }
 SUNUCU=$(kirp "$FTP_SUNUCU"); SUNUCU=${SUNUCU#*://}; SUNUCU=${SUNUCU#*@}; SUNUCU=${SUNUCU%%/*}
 [[ $SUNUCU == *:21 ]] && SUNUCU=${SUNUCU%:21}
 KENDI=${SITE#*://}; KENDI=${KENDI%%/*}; KENDI=${FTP_YEDEK:-${KENDI%%:*}}
-AYAR=$(mktemp); chmod 600 "$AYAR"; trap 'rm -f "$AYAR" "$AYAR.c"' EXIT
+AYAR=$(mktemp); chmod 600 "$AYAR"; trap 'rm -f "$AYAR"' EXIT
 k() { printf '%s' "$1" | tr -d '\r\n' | sed 's/[\\"]/\\&/g'; }
 printf 'user = "%s:%s"\n' "$(k "$(kirp "$FTP_KULLANICI")")" "$(k "$FTP_SIFRE")" > "$AYAR"
 BAG=()
@@ -39,18 +39,24 @@ esac
 for f in index.php istikbal frikik; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı oyunlar klasörüne açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; }; done
 if grep -qxE '(\./)?(index\.html|sw\.js)' <<< "$L"; then echo "::error::FTP hesabı bütün siteye açılıyor. Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; fi
 
-canli() { curl -sSf --max-time 120 --retry 2 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$AYAR.c" 2>/dev/null && cmp -s "$AYAR.c" "oyunlar/$1"; }
+# verilen dosyalardan canlıdakiyle aynı olmayanları yazar; sekizi birlikte denetlenir
+export SITE
+bak1() { local t; t=$(mktemp); curl -sSf --max-time 120 --retry 2 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$t" 2>/dev/null && cmp -s "$t" "oyunlar/$1" || printf '%s\n' "$1"; rm -f "$t"; }
+export -f bak1
+farkli() { grep -v '\.php$' | xargs -r -d '\n' -P 8 -n 1 bash -c 'bak1 "$1"' _; }
 H=$(git ls-files oyunlar | sed 's#^oyunlar/##' | grep -vE '(^|/)test/|\.md$')
 S='(^|/)index\.(html|php)$'
 mapfile -t D < <(grep -vE "$S" <<< "$H"; grep -E "$S" <<< "$H")
 Y=()
 # php sitede çalışır, içeriği karşılaştırılamaz: hep gönderilir
-for f in "${D[@]}"; do if [[ $f == *.php ]] || ! canli "$f"; then Y+=("$f"); fi; done
+F=$(printf '%s\n' "${D[@]}" | farkli)
+for f in "${D[@]}"; do if [[ $f == *.php ]] || grep -qxF -- "$f" <<< "$F"; then Y+=("$f"); fi; done
 echo "Gidecek dosya: ${#Y[@]}"
 for f in "${Y[@]}"; do a=${f##*/}; echo "  $f"; ftp --ftp-create-dirs -T "oyunlar/$f" "ftp://$SUNUCU/$f.yeni" -Q "-RNFR $a.yeni" -Q "-RNTO $a" -o /dev/null; done
 
 B=0
-for f in "${D[@]}"; do [[ $f == *.php ]] || canli "$f" || { echo "::error::Canlıda farklı kaldı: $f"; B=1; }; done
+F=$(printf '%s\n' "${D[@]}" | farkli)
+if [ -n "$F" ]; then sed 's/^/::error::Canlıda farklı kaldı: /' <<< "$F"; B=1; fi
 c() { curl -sS --max-time 30 "$SITE/$1" | grep -q "$2" || { echo "::error::$1 cevap vermiyor"; B=1; }; }
 c istikbal/cevrim.php '"santral":1'; c frikik/cevrim.php '"frikik":1'; c '' '</html>'
 [ $B = 0 ] && echo "Canlı site güncel."
