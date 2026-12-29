@@ -32,7 +32,7 @@ KAPI=21; [[ $KENDI == *:* ]] && KAPI=${KENDI##*:}
 L=; R=1
 for h in "$SUNUCU" sert "$KENDI"; do
   BAG=(); [ "$h" = sert ] && { h=$SERT:$KAPI; BAG=(--connect-to "$h:${KENDI%%:*}:$KAPI"); }
-  R=0; L=$(ftp -l "ftp://$h/") || R=$?
+  R=0; L=$(ftp --max-time 45 --retry 1 -l "ftp://$h/") || R=$?
   L=$(tr -d '\r' <<< "$L"); SUNUCU=$h
   case $R in 0|67) break;; esac
   echo "::notice::Sunucu denemesi olmadı (curl $R)."
@@ -48,9 +48,10 @@ esac
 for f in $OLMALI; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı doğru klasöre açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü $KLASOR olmalı."; exit 1; }; done
 if grep -qxE "(\./)?($OLMAMALI)" <<< "$L"; then echo "::error::FTP hesabı bir üst klasöre açılıyor. Hiçbir şey yüklenmedi. Hesabın klasörü $KLASOR olmalı."; exit 1; fi
 
+echo "$(date -u +%T) Bağlandı, canlıdaki dosyalarla karşılaştırılıyor."
 # verilen dosyalardan canlıdakiyle aynı olmayanları yazar; sekizi birlikte denetlenir
 export SITE ONEK
-bak1() { local t; t=$(mktemp); curl -sSf --max-time 120 --retry 2 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$t" 2>/dev/null && cmp -s "$t" "$ONEK$1" || printf '%s\n' "$1"; rm -f "$t"; }
+bak1() { local t; t=$(mktemp); curl -sSf --connect-timeout 10 --max-time 60 --retry 1 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$t" 2>/dev/null && cmp -s "$t" "$ONEK$1" || printf '%s\n' "$1"; rm -f "$t"; }
 export -f bak1
 farkli() { grep -v '\.php$' | xargs -r -d '\n' -P 8 -n 1 bash -c 'bak1 "$1"' _; }
 H=$(git ls-files "${LISTE[@]}" | sed "s#^$ONEK##" | grep -vE '(^|/)test/|\.md$')
@@ -60,9 +61,10 @@ Y=()
 # php sitede çalışır, içeriği karşılaştırılamaz: hep gönderilir
 F=$(printf '%s\n' "${D[@]}" | farkli)
 for f in "${D[@]}"; do if [[ $f == *.php ]] || grep -qxF -- "$f" <<< "$F"; then Y+=("$f"); fi; done
-echo "Gidecek dosya: ${#Y[@]}"
+echo "$(date -u +%T) Gidecek dosya: ${#Y[@]}"
 for f in "${Y[@]}"; do a=${f##*/}; echo "  $f"; ftp --ftp-create-dirs -T "$ONEK$f" "ftp://$SUNUCU/$f.yeni" -Q "-RNFR $a.yeni" -Q "-RNTO $a" -o /dev/null; done
 
+echo "$(date -u +%T) Gönderildi, canlı site denetleniyor."
 B=0
 F=$(printf '%s\n' "${D[@]}" | farkli)
 if [ -n "$F" ]; then sed 's/^/::error::Canlıda farklı kaldı: /' <<< "$F"; B=1; fi

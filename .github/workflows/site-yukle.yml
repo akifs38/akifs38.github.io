@@ -41,7 +41,7 @@ permissions:
 
 concurrency:
   group: site-yukle
-  cancel-in-progress: false
+  cancel-in-progress: true # yeni sürüm gelince eski yükleme bırakılır; yarım kalan dosya .yeni adında kalır, siteyi etkilemez
 
 jobs:
   yukle:
