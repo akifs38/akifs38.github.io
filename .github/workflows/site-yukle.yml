@@ -1,0 +1,58 @@
+name: Siteyi yükle
+
+# Ana sayfa, eğitim ve araçlar değişince değişen dosyaları otomasyonakademi.com'a yükler. Oyunları oyun-yukle.yml yükler.
+# Yüklenecek klasörlerin listesi .github/yukle.sh içindedir; yeni klasör eklenince hem oraya hem buradaki paths listesine yazılır.
+# Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
+#   FTP_SUNUCU, SITE_KULLANICI, SITE_SIFRE (hesap public_html klasörüne açılmalı). Girilmemişse iş hiçbir şey yapmadan biter.
+# Tek daldan yüklenir: eski bir dal canlıdaki yeni sürümün üzerine yazmasın.
+
+on:
+  push:
+    branches: [claude/exciting-rubin-xhqq5l]
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'gorsel/**'
+      - 'yazi/**'
+      - 'egitim/**'
+      - 'eski/**'
+      - '3b/**'
+      - 'kuslar/**'
+      - 'kimlik/**'
+      - 'kapmaca/**'
+      - 'duello/**'
+      - 'terazi/**'
+      - 'kum/**'
+      - 'laterna/**'
+      - 'pasta/**'
+      - 'islik/**'
+      - 'tabela/**'
+      - 'hayalet/**'
+      - 'istikbal/**'
+      - 'frikik/**'
+      - 'futbol/**'
+      - '.github/yukle.sh'
+      - '.github/workflows/site-yukle.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-yukle
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Yükle
+        env:
+          HEDEF: site
+          FTP_SUNUCU: ${{ secrets.FTP_SUNUCU }}
+          FTP_KULLANICI: ${{ secrets.SITE_KULLANICI }}
+          FTP_SIFRE: ${{ secrets.SITE_SIFRE }}
+        run: bash .github/yukle.sh

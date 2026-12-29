@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
-# oyunlar/ klasörünü canlı siteye FTPS ile yükler: yalnız değişen dosyalar gider, hiçbir şey silinmez.
-# FTP hesabı doğrudan sitedeki oyunlar klasörüne açılmalı; başka klasöre açılırsa hiçbir şey yüklemeden durur.
-# Dosya önce .yeni adıyla gider, bitince yer değiştirir: oynayan kimse yarım dosya almaz. index.html ve index.php en son gider.
+# Canlı siteye FTPS ile yükler: yalnız değişen dosyalar gider, hiçbir şey silinmez.
+#   HEDEF=oyunlar  oyunlar/ klasörü, FTP hesabı public_html/oyunlar klasörüne açılır
+#   HEDEF=site     ana sayfa ve aşağıdaki listedeki klasörler, FTP hesabı public_html klasörüne açılır
+# Hesap beklenen klasöre açılmıyorsa hiçbir şey yüklemeden durur.
+# Dosya önce .yeni adıyla gider, bitince yer değiştirir: siteyi açan kimse yarım dosya almaz. index.html ve index.php en son gider.
 set -euo pipefail
-SITE=${SITE:-https://otomasyonakademi.com/oyunlar}
+HEDEF=${HEDEF:-oyunlar}
+case $HEDEF in
+  oyunlar) SITE=${SITE:-https://otomasyonakademi.com/oyunlar}; ONEK=oyunlar/; KLASOR=public_html/oyunlar; OLMALI='index.php istikbal frikik'; OLMAMALI='index\.html|sw\.js|public_html'; LISTE=(oyunlar);;
+  # Depoda siteye ait olmayan projeler de var. Sitede yalnız bu listedekiler durur; yeni bir sayfa eklenince buraya da yazılır.
+  site) SITE=${SITE:-https://otomasyonakademi.com}; ONEK=; KLASOR=public_html; OLMALI='index.html sw.js egitim oyunlar'; OLMAMALI='public_html'
+    LISTE=(index.html sw.js manifest.json gorsel yazi egitim eski 3b kuslar kimlik kapmaca duello terazi kum laterna pasta islik tabela hayalet istikbal frikik futbol);;
+  *) echo "::error::Bilinmeyen hedef: $HEDEF"; exit 1;;
+esac
 if [ -z "${FTP_SUNUCU:-}" ] || [ -z "${FTP_KULLANICI:-}" ] || [ -z "${FTP_SIFRE:-}" ]; then echo "::notice::FTP bilgileri henüz girilmemiş, yükleme atlandı."; exit 0; fi
 kirp() { printf '%s' "$1" | tr -d '\r\n\t ' ; }
 SUNUCU=$(kirp "$FTP_SUNUCU"); SUNUCU=${SUNUCU#*://}; SUNUCU=${SUNUCU#*@}; SUNUCU=${SUNUCU%%/*}
@@ -36,28 +45,29 @@ case $R in
     echo "::error::Sunucunun sertifikası bu adla tutmuyor. Hiçbir şey yüklenmedi. Sertifikadaki ad: ${AD:-okunamadı}"; exit 1;;
   *) echo "::error::FTP sunucusu cevap vermiyor (curl $R)."; exit 1;;
 esac
-for f in index.php istikbal frikik; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı oyunlar klasörüne açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; }; done
-if grep -qxE '(\./)?(index\.html|sw\.js)' <<< "$L"; then echo "::error::FTP hesabı bütün siteye açılıyor. Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; fi
+for f in $OLMALI; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı doğru klasöre açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü $KLASOR olmalı."; exit 1; }; done
+if grep -qxE "(\./)?($OLMAMALI)" <<< "$L"; then echo "::error::FTP hesabı bir üst klasöre açılıyor. Hiçbir şey yüklenmedi. Hesabın klasörü $KLASOR olmalı."; exit 1; fi
 
 # verilen dosyalardan canlıdakiyle aynı olmayanları yazar; sekizi birlikte denetlenir
-export SITE
-bak1() { local t; t=$(mktemp); curl -sSf --max-time 120 --retry 2 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$t" 2>/dev/null && cmp -s "$t" "oyunlar/$1" || printf '%s\n' "$1"; rm -f "$t"; }
+export SITE ONEK
+bak1() { local t; t=$(mktemp); curl -sSf --max-time 120 --retry 2 -H 'Cache-Control: no-cache' "$SITE/$1?x=$RANDOM$RANDOM" -o "$t" 2>/dev/null && cmp -s "$t" "$ONEK$1" || printf '%s\n' "$1"; rm -f "$t"; }
 export -f bak1
 farkli() { grep -v '\.php$' | xargs -r -d '\n' -P 8 -n 1 bash -c 'bak1 "$1"' _; }
-H=$(git ls-files oyunlar | sed 's#^oyunlar/##' | grep -vE '(^|/)test/|\.md$')
-S='(^|/)index\.(html|php)$'
+H=$(git ls-files "${LISTE[@]}" | sed "s#^$ONEK##" | grep -vE '(^|/)test/|\.md$')
+S='(^|/)index\.(html|php)$|^sw\.js$'
 mapfile -t D < <(grep -vE "$S" <<< "$H"; grep -E "$S" <<< "$H")
 Y=()
 # php sitede çalışır, içeriği karşılaştırılamaz: hep gönderilir
 F=$(printf '%s\n' "${D[@]}" | farkli)
 for f in "${D[@]}"; do if [[ $f == *.php ]] || grep -qxF -- "$f" <<< "$F"; then Y+=("$f"); fi; done
 echo "Gidecek dosya: ${#Y[@]}"
-for f in "${Y[@]}"; do a=${f##*/}; echo "  $f"; ftp --ftp-create-dirs -T "oyunlar/$f" "ftp://$SUNUCU/$f.yeni" -Q "-RNFR $a.yeni" -Q "-RNTO $a" -o /dev/null; done
+for f in "${Y[@]}"; do a=${f##*/}; echo "  $f"; ftp --ftp-create-dirs -T "$ONEK$f" "ftp://$SUNUCU/$f.yeni" -Q "-RNFR $a.yeni" -Q "-RNTO $a" -o /dev/null; done
 
 B=0
 F=$(printf '%s\n' "${D[@]}" | farkli)
 if [ -n "$F" ]; then sed 's/^/::error::Canlıda farklı kaldı: /' <<< "$F"; B=1; fi
 c() { curl -sS --max-time 30 "$SITE/$1" | grep -q "$2" || { echo "::error::$1 cevap vermiyor"; B=1; }; }
-c istikbal/cevrim.php '"santral":1'; c frikik/cevrim.php '"frikik":1'; c '' '</html>'
+c '' '</html>'
+if [ $HEDEF = oyunlar ]; then c istikbal/cevrim.php '"santral":1'; c frikik/cevrim.php '"frikik":1'; else c egitim/ '</html>'; c oyunlar/ '</html>'; fi
 [ $B = 0 ] && echo "Canlı site güncel."
 exit $B
