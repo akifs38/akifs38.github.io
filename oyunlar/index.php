@@ -39,7 +39,10 @@ usort($L, function ($a, $b) { return $b['t'] <=> $a['t'] ?: strcmp($a['adres'], 
 ?><!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oyunlar | Otomasyon Akademi</title><meta name="description" content="Telefonda ve bilgisayarda, tarayıcıda oynanan oyunlar.">
-<meta name="theme-color" content="#d8dad5"><link rel="canonical" href="https://otomasyonakademi.com/oyunlar/">
+<meta name="theme-color" content="#d8dad5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://otomasyonakademi.com/oyunlar/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/oyunlar/"><meta property="og:title" content="Oyunlar"><meta property="og:description" content="Kurulum yok, tarayıcıda açılır."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/paylasim.png"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../gorsel/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../gorsel/ikon-180.png"><link rel="stylesheet" href="../yazi/yazi.css">
 <style>

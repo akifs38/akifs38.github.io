@@ -16,6 +16,9 @@ $harita = []; foreach (glob(__DIR__ . '/js/*.js') as $d) { $a = basename($d); $h
 <title>Notlar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1a2032">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Notlar"><link rel="icon" href="ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="stylesheet" href="../yazi/yazi.css"><link rel="stylesheet" href="<?= $s('stil.css') ?>">
 </head>
