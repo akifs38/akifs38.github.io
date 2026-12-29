@@ -33,6 +33,8 @@ foreach (altlar(__DIR__) as $ad) {
   $kapak = null; foreach (['kapak.jpg', 'kapak.webp', 'kapak.png'] as $f) if (is_file("$k/$f")) { $kapak = $adres . $f . '?' . filemtime("$k/$f"); break; }
   $L[] = ['isim' => $isim, 'not' => $not, 'renk' => $renk, 'adres' => $adres, 'kapak' => $kapak, 't' => (int) filemtime($g)];
 }
+/* Kökte duran küçük oyunlar; adresleri eskiden beri orada, kapakları /gorsel/ içinde */
+$K = array_filter(['kapmaca' => ['Harf kapmaca', '2 kişi, 1 telefon'], 'duello' => ['Robot düellosu', '2 kişi, bağlantıyla'], 'terazi' => ['Terazi', '2 kişi, 1 bilye'], 'kum' => ['Kum', 'Eğince adın akar'], 'kuslar' => ['Kuşlar', 'Adını göğe yazar'], 'laterna' => ['Laterna', 'Yazını çalar'], 'pasta' => ['Pasta', 'Mumlarını üfle'], 'islik' => ['Islık', 'Sesle mesaj yollar'], 'tabela' => ['Dev tabela', 'Telefonlar yan yana'], 'hayalet' => ['Hayalet yazı', 'Resimde çıkmaz']], function ($a) { return giris(__DIR__ . "/../$a") !== null; }, ARRAY_FILTER_USE_KEY);
 usort($L, function ($a, $b) { return $b['t'] <=> $a['t'] ?: strcmp($a['adres'], $b['adres']); });
 ?><!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -58,6 +60,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-column
 .o:active .cam{transform:translateY(2px);box-shadow:0 1px 3px #0006}
 .ad{display:block;margin:12px 4px 0;font:600 32px/1.05 var(--dar)}.not{display:block;margin:3px 4px 0;text-wrap:pretty}.gun{display:block;margin:4px 4px 0;font-size:15px;color:#4c575d}
 .bos{margin:30px 4px;font-size:19px}
+h2{margin:38px 4px 14px;font:600 32px/1 var(--dar)}.kc{gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr))}.kc .cam{padding:5px;border-radius:11px}.kc .cam>*{border-width:3px}.kc .ad{font-size:24px;margin-top:9px}.kc .not{font-size:16px}
 @media (hover:hover){.o:hover .ad{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
 </style></head><body><main>
 <header><h1>Oyunlar</h1><a href="../">Ana sayfa</a></header>
@@ -66,4 +69,9 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-column
 <?php foreach ($L as $i => $o): ?>
 <li><a class="o" href="<?= e($o['adres']) ?>" style="--r:<?= e($o['renk']) ?>"><span class="cam"><?php if ($o['kapak']): ?><img src="<?= e($o['kapak']) ?>" alt="" width="1200" height="630"<?= $i > 1 ? ' loading="lazy"' : '' ?>><?php else: ?><span class="yok" aria-hidden="true"><?= e($o['isim']) ?></span><?php endif ?></span><strong class="ad"><?= e($o['isim']) ?></strong><?php if ($o['not'] !== ''): ?><span class="not"><?= e($o['not']) ?></span><?php endif ?><span class="gun">Güncellendi: <?= tarih($o['t']) ?></span></a></li>
 <?php endforeach ?></ul>
-<?php endif ?></main></body></html>
+<?php endif ?>
+<?php if ($K): ?><h2>Küçük oyunlar</h2><ul class="kc">
+<?php foreach ($K as $a => $o): ?>
+<li><a class="o" href="../<?= $a ?>/"><span class="cam"><img src="../gorsel/<?= $a ?>.<?= $a === 'kuslar' ? 'jpg' : 'png' ?>" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><strong class="ad"><?= e($o[0]) ?></strong><span class="not"><?= e($o[1]) ?></span></a></li>
+<?php endforeach ?></ul><?php endif ?>
+</main></body></html>

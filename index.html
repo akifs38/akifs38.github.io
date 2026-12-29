@@ -1,253 +1,65 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Otomasyon Akademi: PLC, kumanda devresi, pnömatik ve robot simülasyonu</title>
-<meta name="description" content="Kumanda devresini kablola, merdiven programını yaz, silindiri sür, robotu programla. Telefonda ve bilgisayarda, tarayıcıda çalışan Türkçe endüstriyel otomasyon simülasyonları. Üyelik yok.">
-<meta name="theme-color" content="#0B1018"><link rel="canonical" href="https://otomasyonakademi.com/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/"><meta property="og:title" content="Otomasyon Akademi"><meta property="og:description" content="Kumanda, PLC, pnömatik ve robotu tarayıcıda kur, çalıştır."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/ana/paylasim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<title>Otomasyon Akademi: PLC, kumanda, pnömatik ve robot eğitimi, oyunlar, araçlar</title>
+<meta name="description" content="Kumanda devresini kablola, merdiven programını yaz, silindiri sür, robotu programla. Yanında oyunlar ve işe yarayan araçlar. Telefonda ve bilgisayarda, tarayıcıda çalışır. Üyelik yok.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://otomasyonakademi.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/"><meta property="og:title" content="Otomasyon Akademi"><meta property="og:description" content="Eğitim, oyunlar ve araçlar. Tarayıcıda açılır."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/ana/giris.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="gorsel/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="gorsel/ikon-180.png"><link rel="manifest" href="manifest.json">
 <link rel="preload" href="yazi/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="yazi/yazi.css">
-<script>/* eski bağlantılar: /?tab=plc gibi */(function(){var t=new URLSearchParams(location.search).get('tab');if(t)location.replace('egitim/#'+({plc:'plc',pneum:'hava',bench:'kumanda',robot:'robot'}[t]||''))})()</script>
+<script>/* eski bağlantılar: /?tab=plc ve /#atolye gibi */(function(){var t=new URLSearchParams(location.search).get('tab'),y=t?'egitim/#'+({plc:'plc',pneum:'hava',bench:'kumanda',robot:'robot'}[t]||''):{'#atolye':'araclar/','#oyunlar':'oyunlar/','#istikbal':'oyunlar/istikbal/','#futbol':'oyunlar/frikik/','#simulasyonlar':'egitim/','#kutuphane':'egitim/#ders'}[location.hash];if(y)location.replace(y)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Otomasyon Akademi","url":"https://otomasyonakademi.com/","inLanguage":"tr"}</script>
 <style>
-/* Yalnız ana sayfanın stili. Öbür sayfalar kendi dosyasını kullanır. */
-:root{color-scheme:dark;--zemin:#0B1018;--zemin2:#111925;--yuzey:#172230;--yazi:#F3F6FA;--yazi2:#9AA8B8;--vurgu:#F28C28;--cizgi:rgba(255,255,255,.08);--cizgi2:rgba(255,255,255,.16);--tel:#64748A;--hava:#5AA9E6;--dar:"Barlow Condensed","Arial Narrow",sans-serif;--kenar:20px;--ease:cubic-bezier(.22,1,.36,1)}
+/* Giriş: üç büyük düğme, başka bir şey yok. Ekranı doldurur, kaydırma gerekmez. */
+:root{color-scheme:light;--ara:10px;--ease:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{background:var(--zemin);scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17px/1.55 Barlow,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
-a{color:inherit;text-decoration:none}a,button{touch-action:manipulation}img,svg{display:block;max-width:100%}img{height:auto}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2{font-weight:600;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}h2{font-size:clamp(32px,4.2vw,54px)}h3{font:600 clamp(28px,2.6vw,36px)/1.1 Barlow,sans-serif;letter-spacing:-.015em}
-:focus-visible{outline:2px solid var(--vurgu);outline-offset:4px;border-radius:4px}
-.kap{width:100%;max-width:1288px;margin-inline:auto;padding-inline:max(var(--kenar),env(safe-area-inset-left)) max(var(--kenar),env(safe-area-inset-right))}
-.gri{color:var(--yazi2)}.ik{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.atla{position:absolute;left:12px;top:-60px;z-index:30;background:var(--vurgu);color:var(--zemin);padding:12px 18px;border-radius:4px;font-weight:600}.atla:focus{top:10px}
-/* düğme ve bağlantı */
-.dg{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--cizgi2);border-radius:6px;font-weight:600;font-size:17px;line-height:1.2;text-align:center;transition:background-color .18s,border-color .18s,transform .12s}
-.dg:active{transform:scale(.98)}.dg.ana{background:var(--vurgu);border-color:var(--vurgu);color:var(--zemin)}
-.git{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--yazi)}.git::after{content:"";width:18px;height:12px;background:currentColor;-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat;color:var(--vurgu);transition:transform .22s var(--ease);flex:none}
-:root{--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h15M11.500 1.500 16 6l-4.500 4.500'/%3E%3C/svg%3E")}
-@media(hover:hover){.dg:hover{border-color:rgba(255,255,255,.34);background:var(--yuzey)}.dg.ana:hover{background:#FF9E40;border-color:#FF9E40}.git:hover::after,a:hover>.git::after{transform:translateX(5px)}}
-/* üst çubuk */
-#ust{position:sticky;top:0;z-index:20;background:var(--zemin);border-bottom:1px solid var(--cizgi);padding-top:env(safe-area-inset-top)}
-#ust .kap{display:flex;align-items:center;height:60px;gap:14px}
-.marka{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap;margin-right:auto}.marka img{width:30px;height:30px;border-radius:6px}
-#menu a{display:flex;align-items:center}#basla{display:none}
-#ac{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;padding:0}#ac path{transition:transform .22s var(--ease),opacity .15s;transform-origin:12px 12px}
-#ac[aria-expanded=true] path:nth-child(1){transform:translateY(5px) rotate(45deg)}#ac[aria-expanded=true] path:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
-@media(max-width:999px){#menu{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 60px);overflow:auto;background:var(--zemin);border-bottom:1px solid var(--cizgi2);padding:6px var(--kenar) 22px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s var(--ease),visibility 0s .2s}#menu.acik{visibility:visible;opacity:1;transform:none;transition-delay:0s}#menu a:not(.dg){min-height:56px;font-size:21px;font-weight:600;border-bottom:1px solid var(--cizgi)}#menu .dg{margin-top:18px;width:100%;justify-content:center}}
-@media(min-width:1000px){#ust .kap{height:72px}#ac,#menu .dg{display:none}#menu{display:flex;gap:4px;margin-right:auto}.marka{margin-right:clamp(8px,2.4vw,36px)}#menu a{min-height:44px;padding:0 clamp(7px,1vw,14px);color:var(--yazi2);font-size:clamp(15px,1.15vw,16px);white-space:nowrap;transition:color .15s}#menu a:hover,#menu a[aria-current]{color:var(--yazi)}#basla{display:inline-flex;min-height:44px;padding:0 clamp(14px,1.4vw,20px);font-size:16px;white-space:nowrap}}
-/* açılış */
-#acilis{padding-block:34px 56px;display:grid;gap:36px}
-h1{font-size:clamp(39px,11.4vw,54px)}h1 span{display:block}
-#acilis .soz p{margin-top:18px;color:var(--yazi2);font-size:18px;max-width:46ch;text-wrap:pretty}#acilis .iki{display:grid;gap:10px;margin-top:26px}
-#tezgah{background:var(--zemin2);border:1px solid var(--cizgi);border-radius:8px;overflow:hidden}
-#tezgah svg.cz{width:100%;height:auto}
-.cz text{font:600 21px var(--dar);fill:#D5DDE6}.cz .kk{font-weight:500;font-size:19px;fill:var(--yazi2)}
-.t{fill:none;stroke:var(--tel);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .12s}.t.ka{stroke-width:5}.t.a{stroke:var(--vurgu)}.t.nl{stroke:var(--hava)}
-.kt{transition:stroke .12s,transform .1s}.bb{fill:transparent;transition:fill .12s,stroke .12s}.bb.a{fill:rgba(242,140,40,.22)}.nk{fill:var(--tel)}.nk.a{fill:var(--vurgu)}
-.gv{fill:#C3CDD8;stroke:#0B1018;stroke-width:2.500;stroke-linejoin:round}.gd{fill:#3A4859}.gl{fill:none;stroke:#8A99AB;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.pr{fill:#E8EDF2;stroke:#0B1018;stroke-width:2}
-#kumanda{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--cizgi)}
-#kumanda button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:6px;color:var(--yazi);font:600 17px Barlow,sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s,transform .1s}#kumanda button:active{transform:translateY(1px);background:#1F2D3E}
-#kumanda i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 16px/1 Barlow,sans-serif;color:#fff}#s1 i{background:#1C8A50}#s2 i{background:#CC3333}
-#hal{flex:1 1 100%;font-size:16px;line-height:1.4;color:var(--yazi2);min-height:2.8em;padding:0 2px}
-@media(max-width:639px){.cz text{font-size:24px}.cz .kk{font-size:22px}}
-/* simülasyonlar */
-section{padding-block:64px;border-top:1px solid var(--cizgi)}.giris{max-width:62ch}.giris p{margin-top:16px;color:var(--yazi2);font-size:18px;text-wrap:pretty}
-#mod{display:grid;gap:60px;margin-top:44px}
-.m .rs{display:block;border-radius:6px;overflow:hidden;background:#FDFDF9}.m .rs img{width:100%}.m .pnl{display:none}
-.m .bas{display:flex;align-items:center;gap:12px}.m .bas .ik{width:30px;height:30px;color:var(--vurgu)}
-.m .yz{margin-top:20px}.m p{margin-top:10px;color:var(--yazi2);max-width:56ch;text-wrap:pretty}.m .ne{color:var(--yazi)}.m .git{margin-top:8px}
-.terim table{width:100%;border-collapse:collapse;margin-top:18px;font:500 18px/1.25 var(--dar)}.terim th,.terim td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--cizgi);vertical-align:top;font-weight:500}.terim thead th{color:var(--yazi2);font-size:16px}.terim td{color:var(--yazi2)}.terim tbody th{color:var(--yazi);font-weight:600}
-/* kütüphane */
-#kutuphane{background:var(--zemin2)}#dersler{margin-top:30px;border-top:1px solid var(--cizgi2)}
-#dersler a{display:grid;gap:2px;padding:17px 34px 18px 0;border-bottom:1px solid var(--cizgi2);position:relative}#dersler strong{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em;font-weight:600}#dersler span{color:var(--yazi2)}
-#dersler a::after{content:"";position:absolute;right:4px;top:26px;width:18px;height:12px;background:var(--yazi2);-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat;transition:transform .22s var(--ease),background-color .15s}
-@media(hover:hover){#dersler a:hover::after{transform:translateX(4px);background:var(--vurgu)}}
-/* nasıl çalışır: tek kablo, üç klemens */
-#adim{margin-top:38px;position:relative}#adim li{position:relative;padding:0 0 44px 46px}#adim li:last-child{padding-bottom:0}
-#adim li::before{content:"";position:absolute;left:12px;top:14px;bottom:-14px;width:3px;background:var(--vurgu)}#adim li:last-child::before{display:none}
-#adim .kl{position:absolute;left:0;top:3px;width:27px;height:27px;border-radius:50%;background:var(--zemin);border:3px solid var(--vurgu);z-index:1}#adim li:last-child .kl{background:var(--vurgu)}
-#adim h3{font-size:clamp(26px,2.4vw,32px)}#adim li>p:not(.satir){color:var(--yazi2);margin-top:8px;max-width:52ch}
-#adim blockquote,.satir{margin:16px 0 0;background:var(--yuzey);border-radius:6px;padding:16px 18px;color:var(--yazi);max-width:560px;font-size:17px;line-height:1.5}.satir span{color:var(--yazi)}#adim blockquote cite{display:block;font-style:normal;color:var(--yazi2);font-size:15px;margin-bottom:6px}
-.satir{display:grid;gap:14px}.satir svg{width:100%;max-width:330px}.satir.tamam{background:#176B40;color:#fff;font-weight:600}
-/* yol */
-#yol{background:var(--zemin2)}#klemens{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border:solid var(--cizgi2);border-width:1px 0 0 1px}
-#klemens a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 10px;height:100%;min-height:66px;padding:10px 10px 10px 12px;border:solid var(--cizgi2);border-width:0 1px 1px 0;font:600 18px/1.15 var(--dar);transition:background-color .15s}
-#klemens i{width:16px;height:16px;border-radius:50%;border:2px solid var(--tel);position:relative}#klemens .y i{background:var(--vurgu);border-color:var(--vurgu)}#klemens .y i::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--zemin);border-width:0 2px 2px 0;transform:rotate(42deg)}
-#klemens b{font-weight:500;color:var(--yazi2)}#klemens a>span{grid-column:1/-1}@media(hover:hover){#klemens a:hover{background:var(--yuzey)}}
-#durum{margin-top:26px;display:grid;gap:18px}#durum dl{display:flex;flex-wrap:wrap;gap:8px 26px}#durum dl a{display:flex;gap:8px;align-items:center;min-height:44px}#durum dt{color:var(--yazi2)}#durum dd{font-weight:600;font-variant-numeric:tabular-nums}
-/* araçlar ve oyunlar */
-#atolye .duz{display:grid;gap:52px;margin-top:36px}#atolye h3{font-size:26px}
-.lst a{display:flex;align-items:center;gap:16px;min-height:68px;padding:10px 0;border-bottom:1px solid var(--cizgi)}.lst .ik,.kucuk .ik{color:var(--yazi2);transition:color .15s;stroke-width:3.200}.lst .ik{width:32px;height:32px}.lst strong{display:block;font-weight:600;line-height:1.3}.lst small{display:block;font-size:16px;color:var(--yazi2);line-height:1.35}
-@media(hover:hover){.lst a:hover .ik,.kucuk a:hover .ik{color:var(--vurgu)}}
-.kapaklar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.kapaklar img{width:100%;border-radius:6px;background:var(--yuzey)}.kapaklar strong{display:block;margin-top:10px;font-weight:600;line-height:1.25}.kapaklar small{display:block;font-size:16px;line-height:1.35;color:var(--yazi2)}
-.kucuk{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:14px}.kucuk a{display:flex;align-items:center;gap:12px;min-height:60px;line-height:1.25}.kucuk .ik{width:28px;height:28px}.kucuk small{display:block;font-size:15px;color:var(--yazi2)}.kucuk strong{font-weight:600}
-/* kapanış: bir merdiven satırı */
-#son{padding-block:76px}#son h2{font-size:clamp(35px,5.6vw,72px)}#son h2 span{display:block}#son h2 span+span{color:var(--yazi2)}
-#basamak{margin-top:34px;display:flex;align-items:center}#basamak svg{display:none}#basamak .dg{flex:1}
-footer{border-top:1px solid var(--cizgi);background:var(--zemin2);padding-block:44px calc(32px + env(safe-area-inset-bottom));font-size:16px}
-footer .kap{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:34px 18px}footer .kim{grid-column:1/-1}footer .kim p{color:var(--yazi2);margin-top:8px;max-width:40ch}footer h2{font-size:16px;letter-spacing:0;color:var(--yazi2);font-weight:400;margin-bottom:4px;line-height:1.4}footer li a{display:flex;align-items:center;min-height:44px}@media(hover:hover){footer li a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--vurgu)}}
-@media(min-width:560px){#acilis .iki{display:flex;flex-wrap:wrap}#hal{flex:1 1 220px;min-height:0;order:3}#kumanda button{flex:0 0 auto;padding:0 20px}}
-@media(min-width:640px){:root{--kenar:32px}#klemens{grid-template-columns:repeat(4,1fr)}.kucuk{grid-template-columns:repeat(3,1fr)}footer .kap{grid-template-columns:repeat(3,1fr);justify-content:normal}}
-@media(min-width:760px){section{padding-block:88px}#mod{grid-template-columns:1fr 1fr;gap:64px 40px;align-items:start}.kum{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:40px}.kum .rs{grid-area:1/2/3/3;align-self:start}.kum .yz{grid-area:1/1/2/2;margin-top:0}.kum .pnl{display:block;grid-area:2/1/3/2;align-self:end;margin-top:28px}#dersler{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}#durum{grid-template-columns:auto 1fr;align-items:center;gap:36px}}
-@media(min-width:700px) and (max-width:999px) and (max-height:500px){#acilis{grid-template-columns:1fr 1fr;gap:28px;padding-block:24px 40px}h1{font-size:34px}#acilis .soz p{margin-top:12px;font-size:17px}#acilis .iki{margin-top:18px}}
-@media(min-width:1000px){html{scroll-padding-top:96px}section{padding-block:112px}
-#acilis{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:56px 88px;min-height:min(800px,calc(100svh - 73px))}h1{font-size:clamp(50px,5vw,72px)}#acilis .soz p{margin-top:26px;font-size:20px}#acilis .iki{margin-top:36px}
-#mod{grid-template-columns:repeat(12,minmax(0,1fr));gap:104px 0;margin-top:64px}
-.kum{grid-template-columns:subgrid;column-gap:0}.kum .rs{grid-area:1/7/3/13}.kum .yz{grid-area:1/1/2/7;margin:0;padding-right:72px}.kum h3{font-size:46px}.kum p{font-size:19px}.kum .pnl{display:block;grid-area:2/1/3/5;align-self:end;margin-right:12px}
-.plc{grid-area:2/1/3/8}.hav{grid-area:2/9/4/13}.rob{grid-area:3/1/5/8}.terim{grid-area:4/9/5/13}.hav{margin-top:72px}
-#kutuphane .kap,#nasil .kap{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}#dersler{margin-top:0;grid-template-columns:1fr 1fr}#nasil .giris{position:sticky;top:112px}#adim{margin-top:6px}#adim li{padding-bottom:64px;padding-left:64px}
-#klemens{grid-template-columns:repeat(8,1fr)}#klemens a{min-height:104px;align-content:space-between;padding:14px}
-#atolye .duz{grid-template-columns:4fr 7fr;gap:80px;margin-top:56px}
-#son{padding-block:128px 120px}#basamak{margin-top:64px}#basamak svg{display:block;flex:1;height:96px}#basamak .dg{flex:none;min-height:64px;padding:0 34px;font-size:19px}#basamak::after{content:"";width:34px;height:3px;background:var(--vurgu)}
-footer .kap{grid-template-columns:5fr 2fr 2fr 2fr}footer .kim{grid-column:auto}}
-@media(min-width:1000px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.m,#adim li,#atolye .duz>*{animation:gir linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes gir{from{opacity:.25;transform:translateY(28px)}}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-</style></head><body>
-<a class="atla" href="#icerik">İçeriğe geç</a>
-<header id="ust"><div class="kap">
-<a class="marka" href="./" aria-label="Otomasyon Akademi, ana sayfa"><img src="gorsel/ikon.svg" width="30" height="30" alt="">Otomasyon Akademi</a>
-<nav id="menu" aria-label="Ana menü"><a href="./" aria-current="page">Ana Sayfa</a><a href="egitim/">Eğitimler</a><a href="#simulasyonlar">Simülasyonlar</a><a href="egitim/#ders">Teknik Kütüphane</a><a href="#atolye">Araçlar ve oyunlar</a><a class="dg ana dv" href="egitim/#kumanda/lamba">Eğitime Başla</a></nav>
-<a class="dg ana dv" id="basla" href="egitim/#kumanda/lamba">Eğitime Başla</a>
-<button id="ac" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18"/><path d="M3 17h18"/></svg></button>
-</div></header>
-<main id="icerik">
-<div id="acilis" class="kap">
-<div class="soz"><h1><span>Endüstriyel Otomasyonu</span><span>Deneyimleyerek Öğren.</span></h1>
-<p>PLC programlama, elektrik kumanda devreleri, pnömatik ve robotik sistemleri interaktif simülasyonlarla keşfet. Teoriyi pratiğe dönüştür.</p>
-<div class="iki"><a class="dg ana" href="#simulasyonlar">Simülasyonları Keşfet</a><a class="dg" href="egitim/">Eğitimlere Göz At</a></div></div>
-<figure id="tezgah">
-<svg class="cz" viewBox="0 0 640 588" role="img" aria-label="Çalışan örnek: mühürleme devresi PLC girişini, PLC çıkışı silindiri sürer. Silindir parçayı iter, robot alıp kutuya koyar.">
-<text x="24" y="28">L+ 24 V</text><path class="t ka a" d="M24 42H616"/><path class="t ka nl" d="M24 296H214"/><text x="24" y="322">0 V</text>
-<path class="t a" d="M76 42V74"/><path class="t kt" data-l="n" id="ks2" d="M76 108L86 72M76 74H88"/><path class="t" d="M50 90H42M50 90H80" stroke-dasharray="5 6"/><path class="t" d="M34 80H42V100H34"/><text x="96" y="98">S2</text>
-<path class="t" data-l="n" d="M76 108V146M76 126H166V146"/><circle class="nk" data-l="n" cx="76" cy="126" r="5"/>
-<path class="t kt" data-l="s" id="ks1" d="M76 182L58 148"/><path class="t" d="M34 154H42V174H34M42 164H62" /><text x="88" y="172">S1</text>
-<path class="t kt" data-l="k" id="kk1" d="M166 182L148 148"/><text x="178" y="172">K1</text>
-<path class="t" data-l="m" d="M76 182V222M76 202H166V182"/><circle class="nk" data-l="m" cx="76" cy="202" r="5"/>
-<path class="t bb" data-l="m" d="M44 222H108V256H44z"/><text x="76" y="246" text-anchor="middle">K1</text><path class="t" data-l="m" d="M76 256V292"/>
-<path class="t ka" d="M276 78V160M276 196V278" stroke="var(--tel)"/><path class="t" d="M612 78V160M612 196V278"/>
-<path class="t" data-l="k" d="M276 126H336M356 126H436"/><path class="t" data-l="k" d="M336 108V144M356 108V144"/><path class="t" data-l="q0" d="M436 108V144M456 108V144M434 148L458 104M456 126H548"/><path class="t" data-l="q0" d="M556 108q-14 18 0 36M584 108q14 18 0 36M592 126H612"/>
-<text x="346" y="98" text-anchor="middle">I0.0</text><text class="kk" x="346" y="166" text-anchor="middle">K1</text><text x="446" y="98" text-anchor="middle">I0.1</text><text class="kk" x="446" y="166" text-anchor="middle">B1</text><text x="570" y="98" text-anchor="middle">Q0.0</text><text class="kk" x="570" y="166" text-anchor="middle">Y1</text>
-<path class="t" data-l="k" d="M276 244H336M356 244H436"/><path class="t" data-l="k" d="M336 226V262M356 226V262"/><path class="t" data-l="q1" d="M436 226V262M456 226V262M456 244H548"/><path class="t" data-l="q1" d="M556 226q-14 18 0 36M584 226q14 18 0 36M592 244H612"/>
-<text x="346" y="216" text-anchor="middle">I0.0</text><text class="kk" x="346" y="284" text-anchor="middle">K1</text><text x="446" y="216" text-anchor="middle">I0.1</text><text class="kk" x="446" y="284" text-anchor="middle">B1</text><text x="570" y="216" text-anchor="middle">Q0.1</text><text class="kk" x="570" y="284" text-anchor="middle">Robot</text>
-<g transform="translate(0 16)">
-<path class="gl" d="M14 543H626"/>
-<path class="t bb" data-l="q0" d="M28 404H54V430H28zM28 430L54 404"/><path class="gl" d="M54 398H122V436H54zM88 398V436M70 436V398M106 436V398M63 408L70 398 77 408M99 426L106 436 113 426M122 417l5-8 6 16 6-16 5 8"/><text x="26" y="458">Y1</text>
-<path class="t" id="hat" d="M70 398V378H14V525H30"/><path class="gl" d="M70 436V452M60 452H80L70 464z"/>
-<path id="dolu" fill="var(--hava)" opacity=".5" d="M30 510H38V540H30z"/><path class="gl" d="M170 509H30V541H170V531M170 519V509"/><path id="yay" class="gl" style="stroke-width:2" vector-effect="non-scaling-stroke" d="M0 0L.06-10 .17 10 .28-10 .39 10 .5-10 .61 10 .72-10 .83 10 .94-10 1 0"/>
-<g id="mil"><path class="gv" d="M36 510H46V540H36z"/><path fill="#C3CDD8" d="M46 521H184V529H46z"/><path class="gv" d="M182 512H192V538H182z"/></g>
-<g id="yigin"><path class="pr" d="M196 474H232V508H196zM196 440H232V474H196zM196 406H232V440H196zM196 372H232V406H196z"/></g><path id="yuk" class="pr" d="M0 0H36V34H0z" transform="translate(196 508)"/><path class="gl" d="M191 504V390M237 504V390"/><path fill="var(--zemin2)" d="M190 366H238V389H190z"/>
-<path id="parca" class="pr" d="M0 0H36V34H0z" style="display:none"/>
-<path class="gl" d="M338 543V552"/><rect class="t bb" data-l="b1" x="325" y="552" width="26" height="14"/><text class="kk" x="360" y="566">B1</text>
-<path class="gv gd" d="M582 542L592 452H616L626 542z"/>
-<g id="kol2"><path class="gv" d="M0-11L145-8A8 8 0 0 1 145 8L0 11A11 11 0 0 1 0-11z"/></g><g id="kol1"><path class="gv" d="M0-15L145-11A11 11 0 0 1 145 11L0 15A15 15 0 0 1 0-15z"/><circle cx="0" cy="0" r="7" class="gd"/><circle cx="145" cy="0" r="5" class="gd"/></g>
-<g id="tut"><circle r="5" class="gd"/><path fill="none" stroke="#8A99AB" stroke-width="5" stroke-linejoin="round" d="M0 5V13M-21 30V13H21V30"/></g>
-<path class="gv" style="fill:#27364A;stroke:#8A99AB" d="M450 506H514V542H450z"/></g>
-</svg>
-<div id="kumanda"><button id="s1" type="button"><i aria-hidden="true">I</i>S1 Start</button><button id="s2" type="button"><i aria-hidden="true">O</i>S2 Stop</button><p id="hal" role="status">S1’e bas: K1 mühürlenir, silindir iter, robot alır.</p></div>
-</figure></div>
-
-<section id="simulasyonlar"><div class="kap">
-<div class="giris"><h2>Simülasyonlar</h2><p>Kabloyu sen çekersin, programı sen yazarsın. Devre kurduğun gibi çalışır: kısa devre yaparsan sigorta atar, eksik bağlarsan motor dönmez.</p></div>
-<div id="mod">
-<article class="m kum"><a class="rs" href="egitim/#kumanda" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:759px)" srcset="gorsel/ana/kumanda-m.webp" width="780" height="1090"><img src="gorsel/ana/kumanda.webp" width="1240" height="1320" alt="" loading="lazy" decoding="async"></picture></a>
-<a class="rs pnl" href="egitim/#kumanda" tabindex="-1" aria-hidden="true"><img src="gorsel/ana/kumanda-pano.webp" width="760" height="590" alt="" loading="lazy" decoding="async"></a>
-<div class="yz"><div class="bas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 22v-6M12 16L6 9M3 12h4"/></svg><h3>Elektrik kumanda</h3></div><p>Tek lambadan yıldız üçgene 16 devre. Uçlara dokun, kablo döşensin; ana şalteri aç, butonlara bas.</p><p class="ne">Kontaktörü, termiği ve zaman rölesini gerçek panoya dokunmadan önce tanırsın.</p><a class="git" href="egitim/#kumanda">Kumanda devrelerini aç</a></div></article>
-<article class="m plc"><a class="rs" href="egitim/#plc" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:759px)" srcset="gorsel/ana/plc-m.webp" width="780" height="788"><img src="gorsel/ana/plc.webp" width="1240" height="944" alt="" loading="lazy" decoding="async"></picture></a>
-<div class="yz"><div class="bas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h4M11 9h4M8 6v6M11 6v6M15 9h5"/></svg><h3>PLC ve merdiven programı</h3></div><p>Siemens’teki gibi I0.0, Q0.0 adresleriyle LAD yaz. Su deposu, trafik lambası, garaj kapısı ve ayırma bandı programına göre çalışır.</p><p class="ne">Kontak, bobin, zamanlayıcı ve sayacın o anki durumunu satırın üstünde izlersin.</p><a class="git" href="egitim/#plc">Merdiven programı yaz</a></div></article>
-<article class="m hav"><a class="rs" href="egitim/#hava" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:759px)" srcset="gorsel/ana/hava-m.webp" width="780" height="740"><img src="gorsel/ana/hava.webp" width="1014" height="1620" alt="" loading="lazy" decoding="async"></picture></a>
-<div class="yz"><div class="bas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h12v7H2zM8 9v7M14 12h8M5 16v4M11 16v4"/></svg><h3>Pnömatik</h3></div><p>Tek etkili silindirden A+ B+ A− B− çevrimine 8 devre. Valf ile silindirin hortumlarını bağla, havayı aç.</p><p class="ne">Valf sembolünü okumayı, silindiri hareket ederken görerek öğrenirsin.</p><a class="git" href="egitim/#hava">Pnömatik devre kur</a></div></article>
-<article class="m rob"><a class="rs" href="egitim/#robot" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:759px)" srcset="gorsel/ana/robot-m.webp" width="780" height="657"><img src="gorsel/ana/robot.webp" width="1364" height="880" alt="" loading="lazy" decoding="async"></picture></a>
-<div class="yz"><div class="bas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h8M8 21v-5l5-7 6 2M13 9l-2-3M19 11l2-1M19 11l1 3"/></svg><h3>Robotik</h3></div><p>İki eksenli kola nokta öğret, PTP ve LIN komutlarıyla programla. Parçayı al, dikiş çek, duvarın üstünden aş.</p><p class="ne">Aynı iki nokta arasında PTP’nin neden yay çizdiğini, LIN’in neden düz gittiğini görürsün.</p><a class="git" href="egitim/#robot">Robotu programla</a></div></article>
-<article class="m terim"><div class="bas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.500 5v2c0 4-2 7-5 8.500M6 9.500c1 2.500 3 4.500 6 5.500M12 21l4.500-11L21 21M13.700 17h5.600"/></svg><h3>Teknik sözlük</h3></div><p>Mekanikten PLC’ye 75 terim, üç dilde.</p>
-<table><thead><tr><th scope="col">Türkçe</th><th scope="col">İngilizce</th><th scope="col">Almanca</th></tr></thead><tbody><tr><th scope="row">Redüktör</th><td lang="en">Gearbox</td><td lang="de">Getriebe</td></tr><tr><th scope="row">Kaplin</th><td lang="en">Coupling</td><td lang="de">Kupplung</td></tr><tr><th scope="row">Rulman</th><td lang="en">Bearing</td><td lang="de">Wälzlager</td></tr><tr><th scope="row">Triger kayış</th><td lang="en">Timing belt</td><td lang="de">Zahnriemen</td></tr><tr><th scope="row">Kontaktör</th><td lang="en">Contactor</td><td lang="de">Schütz</td></tr></tbody></table><a class="git" href="egitim/#ders/sozluk">Sözlükte ara</a></article>
-</div></div></section>
-
-<section id="kutuphane"><div class="kap"><div class="giris"><h2>Teknik Kütüphane</h2><p>Sensör bağlantısından motor akımına, iş başında lazım olan konular. Şemasıyla, hesabıyla, tablosuyla.</p><a class="git" href="egitim/#ders" style="margin-top:14px">Bütün dersler</a></div>
-<ul id="dersler"><li><a href="egitim/#ders/pnp"><strong>PNP mi NPN mi?</strong><span>Üç telli sensör PLC’ye nasıl bağlanır</span></a></li><li><a href="egitim/#ders/analog"><strong>4–20 mA ölçekleme</strong><span>Akım, ham değer, gerçek birim</span></a></li><li><a href="egitim/#ders/hiz"><strong>İnvertörle hız</strong><span>Frekans, kutup, V/f ve alan zayıflatma</span></a></li><li><a href="egitim/#ders/guvenlik"><strong>Makine güvenliği</strong><span>Gerekli seviye, durdurma, kilitleme</span></a></li><li><a href="egitim/#ders/hesap"><strong>Hesaplar</strong><span>Motor akımı, silindir kuvveti, kablo, bant hızı</span></a></li><li><a href="egitim/#ders/renk"><strong>Renkler ve numaralar</strong><span>Kablo, buton, lamba, kontak kodları</span></a></li></ul></div></section>
-
-<section id="nasil"><div class="kap"><div class="giris"><h2>Nasıl çalışır?</h2><p>Her görev aynı yoldan gider. Örnek: 5.&nbsp;devre, mühürleme.</p></div>
-<ol id="adim"><li><span class="kl" aria-hidden="true"></span><h3>Öğren</h3><p>Görevin ne istediğini ve devrenin neden öyle kurulduğunu oku.</p><blockquote><cite>Mühürleme, “Neden?”</cite>K1’in kendi 13-14 kontağı S1’e paralel bağlanır. Buton bırakılınca akım bu yoldan akar.</blockquote></li>
-<li><span class="kl" aria-hidden="true"></span><h3>Uygula</h3><p>Kabloları kendin bağla. Takılırsan “İpucu” sıradaki iki ucu gösterir.</p><div class="satir"><svg viewBox="0 0 330 78" aria-hidden="true"><path d="M44 40H140" stroke="#F28C28" stroke-width="4" stroke-linecap="round"/><path d="M140 40H286" stroke="#64748A" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><circle cx="36" cy="40" r="11" fill="#172230" stroke="#F28C28" stroke-width="4"/><circle cx="294" cy="40" r="11" fill="#172230" stroke="#64748A" stroke-width="4"/><g fill="#F3F6FA" font-family="Barlow Condensed,sans-serif" font-size="19" font-weight="600"><text x="16" y="18">S1 14</text><text x="272" y="18">K1 14</text></g></svg><span>S1 14 seçildi. Bağlanacağı uca dokun.</span></div></li>
-<li><span class="kl" aria-hidden="true"></span><h3>Geliştir</h3><p>Ana şalteri açınca devre sınanır. Doğruysa görev işaretlenir, sıradakine geçersin.</p><p class="satir tamam">Devre doğru, görev tamam. Şimdi butonlarla dene.</p></li></ol></div></section>
-
-<section id="yol"><div class="kap"><div class="giris"><h2>16 devrelik kumanda yolu</h2><p>İlk görev tek lamba. Son görev gerçek bir panonun kumanda sayfası: mühürleme, termik, çalışma ve arıza lambası bir arada.</p></div>
-<ol id="klemens"></ol>
-<div id="durum"><a class="dg" id="devam" href="egitim/#kumanda/lamba">İlk göreve başla</a><div><dl id="sayi"></dl><p class="gri">Üyelik yok. Yaptıkların bu cihazda kalır.</p></div></div></div></section>
-
-<section id="atolye"><div class="kap"><h2>Araçlar ve oyunlar</h2><div class="duz">
-<div><h3>Araçlar</h3><ul class="lst" style="margin-top:8px">
-<li><a href="https://otomasyonakademi.com/kaplama/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8H60M20 8V24M44 8V24M12 24H52M18 24V42M28 24V42M38 24V42M48 24V42M5 34V58H59V34M5 48c6-4 9 4 15 0s9 4 15 0 9 4 15 0 6 1 9 0"/></svg><span><strong>Nikel kaplama hattı</strong><small>Üç boyutlu tesis</small></span></a></li>
-<li><a href="3b/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58V6H56V58M4 58H60M8 16H56M25 11H39V22L32 30 25 22zM20 50H44M20 44H44M23 38H41"/></svg><span><strong>3B baskı</strong><small>STL üret, indir</small></span></a></li>
-<li><a href="kimlik/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 20V10H15M49 10H59V20M59 44V54H49M15 54H5V44M13 20H51V44H13zM19 38c0-4 2-6 5-6s5 2 5 6M24 25.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6M36 28H45M36 36H45"/></svg><span><strong>Kimlik tarama</strong><small>Tara, A4 PDF yap</small></span></a></li>
-<li><a href="https://akifs38.github.io/proje/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6H40L52 18V58H14zM40 6V18H52M22 30H44M22 39H44M22 48H34"/></svg><span><strong>Proje ve teklif</strong></span></a></li>
-<li><a href="https://akifs38.github.io/silindir-seviye/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14v36c0 4 8 8 18 8s18-4 18-8V14M14 14c0-4 8-8 18-8s18 4 18 8-8 8-18 8-18-4-18-8M14 36c0 4 8 7 18 7s18-3 18-7"/></svg><span><strong>Silindir seviye</strong></span></a></li>
-<li><a href="https://akifs38.github.io/vesikalik-cerceve/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 20H48V58H16zM32 20V12M32 12a4 4 0 1 0-.1-8 4 4 0 0 0 .1 8M32 30a5 5 0 1 0 .1 0M23 50c0-6 4-9 9-9s9 3 9 9"/></svg><span><strong>Fotoğraflı anahtarlık</strong></span></a></li></ul></div>
-<div><h3>Oyunlar</h3><div class="kapaklar"><a href="oyunlar/frikik/"><img src="gorsel/ana/frikik.webp" width="720" height="378" alt="" loading="lazy" decoding="async"><strong>Frikik ve Atkı Ligi</strong><small>Futbol, tek ya da iki kişi</small></a><a id="istikbal" href="oyunlar/istikbal/"><img src="gorsel/ana/istikbal.webp" width="720" height="378" alt="" loading="lazy" decoding="async"><strong>İstikbal</strong><small>Uçuş, yarış ve düello</small></a></div>
-<a class="git" id="oyunlar" href="oyunlar/" style="margin-top:12px">Bütün oyunlar</a>
-<ul class="kucuk">
-<li><a href="kapmaca/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6v16M14 22c-7 0-8 6-8 10M14 22c7 0 8 6 8 10M50 58V42M50 42c-7 0-8-6-8-10M50 42c7 0 8-6 8-10M25 41l7-18 7 18M28 35h8"/></svg><span><strong>Harf kapmaca</strong><small>2 kişi, 1 telefon</small></span></a></li>
-<li><a href="duello/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 24h18v18H6zM40 24h18v18H40zM12 24v-7M52 24v-7M12 32h5M47 32h5M9 42v8M21 42v8M43 42v8M55 42v8M28 33h8"/></svg><span><strong>Robot düellosu</strong><small>2 kişi, bağlantıyla</small></span></a></li>
-<li><a href="terazi/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 48L58 34M30 33a7 7 0 1 0-4-13 7 7 0 0 0 4 13M6 56V40M58 42V26"/></svg><span><strong>Terazi</strong><small>2 kişi, 1 bilye</small></span></a></li>
-<li><a href="kum/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6H50M14 58H50M18 6c0 14 12 18 12 26S18 44 18 58M46 6c0 14-12 18-12 26s12 12 12 26M26 52c2-5 10-5 12 0"/></svg><span><strong>Kum</strong><small>Eğince adın akar</small></span></a></li>
-<li><a href="kuslar/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 34c7-9 14-9 19 0 5-9 12-9 19 0M33 15c4-6 9-6 12 0 3-6 8-6 12 0M36 53c4-5 8-5 10 0 2-5 6-5 10 0M8 14c3-4 6-4 8 0 2-4 5-4 8 0"/></svg><span><strong>Kuşlar</strong><small>Adını göğe yazar</small></span></a></li>
-<li><a href="laterna/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8H34V56H8zM16 18h1M26 26h1M16 34h1M26 44h1M34 40h10M44 40V22M44 22h12"/></svg><span><strong>Laterna</strong><small>Yazını çalar</small></span></a></li>
-<li><a href="pasta/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V36H56V56zM8 44c6 6 10 0 16 0s10 6 16 0 10 0 16 0M20 36V24M32 36V24M44 36V24M20 16v-3M32 16v-3M44 16v-3"/></svg><span><strong>Pasta</strong><small>Mumlarını üfle</small></span></a></li>
-<li><a href="islik/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c0-12 8-20 20-20h6l8 6-8 4c0 14-8 20-20 20H6zM50 18c4 5 4 11 0 16M56 12c7 8 7 20 0 28"/></svg><span><strong>Islık</strong><small>Sesle mesaj yollar</small></span></a></li>
-<li><a href="tabela/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18H20V46H4zM24 18H40V46H24zM44 18H60V46H44zM9 32h6M29 32h6M49 32h6"/></svg><span><strong>Dev tabela</strong><small>Telefonlar yan yana</small></span></a></li>
-<li><a href="hayalet/"><svg class="ik" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 56V28a20 20 0 0 1 40 0v28l-7-6-6 6-7-6-7 6-6-6zM25 28v3M39 28v3"/></svg><span><strong>Hayalet yazı</strong><small>Resimde çıkmaz</small></span></a></li></ul></div>
-</div></div></section>
-
-<section id="son"><div class="kap"><h2><span>Otomasyonu sadece okuma.</span><span>Kendin kur, kendin dene, kendin öğren.</span></h2>
-<div id="basamak"><svg viewBox="0 0 760 96" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="none" stroke="#F28C28" stroke-width="3" stroke-linecap="round"><path d="M2 14V82" stroke-width="5"/><path d="M2 48H140M164 48H340M364 48H540M564 48H2000"/><path d="M140 28V68M164 28V68M340 28V68M364 28V68M540 28V68M564 28V68"/></g></svg><a class="dg ana dv" href="egitim/#kumanda/lamba" data-ilk="Ücretsiz Öğrenmeye Başla">Ücretsiz Öğrenmeye Başla</a></div></div></section>
+html{height:100%;background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#11151c;font:400 17px/1.35 Barlow,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) max(var(--ara),env(safe-area-inset-right)) max(var(--ara),env(safe-area-inset-bottom)) max(var(--ara),env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;height:56px;padding-inline:8px;flex:none}header img{border-radius:7px}
+h1{margin:0;font:600 19px/1 Barlow,sans-serif;letter-spacing:-.01em}
+main{flex:1;display:flex;flex-direction:column;gap:var(--ara)}
+.k{position:relative;isolation:isolate;flex:1 1 0;min-height:148px;overflow:hidden;border-radius:26px;padding:20px 22px;color:#fff;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:flex-grow .5s var(--ease),transform .18s var(--ease)}
+.k:active{transform:scale(.975)}.k:focus-visible{outline:4px solid #11151c;outline-offset:-10px}
+.k strong{display:block;font:600 clamp(42px,12.6vw,60px)/.98 Barlow,sans-serif;letter-spacing:-.035em}
+.k span{display:block;margin-top:8px;max-width:11.5em}
+.k svg{position:absolute;z-index:-1;right:0;bottom:0;width:56%;height:92%;overflow:visible}
+#e{background:#2145e6}#o{background:#0b6b3c}#a{background:#ffc437;color:#11151c}
+/* yan yana: yatık telefon, tablet, bilgisayar */
+@media(min-width:760px) and (min-aspect-ratio:1/1),(min-width:560px) and (max-height:480px){main{flex-direction:row}.k svg{right:0;left:0;width:100%;height:68%}}
+@media(min-width:760px) and (min-height:560px){:root{--ara:14px}header{height:68px;padding-inline:12px}h1{font-size:22px}.k{padding:34px 36px;border-radius:34px;font-size:20px}.k strong{font-size:clamp(56px,6.2vw,104px)}@media(max-aspect-ratio:1/1){.k strong{font-size:92px}.k span{font-size:24px}}.k span{margin-top:14px}}
+@media(min-width:560px) and (max-height:480px){header{height:46px}.k strong{font-size:38px}.k span{font-size:15px;margin-top:5px}}
+@media(hover:hover) and (min-width:760px) and (min-aspect-ratio:1/1){.k:hover{flex-grow:1.28}}
+/* çizimler: yalnız dönme ve kayma, hepsi 6 saniyelik döngü */
+.ek{transform-box:view-box}#kopru{transform:translateY(-126px)}
+@media(prefers-reduced-motion:no-preference){
+.k{animation:gel .6s var(--ease) both}#o{animation-delay:.07s}#a{animation-delay:.14s}@keyframes gel{from{opacity:0;transform:translateY(26px)}}
+#r1{animation:r1 6s ease-in-out infinite}#r2{animation:r2 6s ease-in-out infinite}#r3{animation:r3 6s ease-in-out infinite}
+@keyframes r1{0%,12%,100%{transform:rotate(0)}45%,62%{transform:rotate(15deg)}}@keyframes r2{0%,12%,100%{transform:rotate(0)}45%,62%{transform:rotate(-24deg)}}@keyframes r3{0%,12%,100%{transform:rotate(0)}45%,62%{transform:rotate(9deg)}}
+#top{animation:vur 6s linear infinite}@keyframes vur{0%,18%{transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.3,.5,.6,1)}27%{transform:translate(18px,-112px) scale(.82) rotate(200deg);animation-timing-function:linear}36%{transform:translate(92px,-196px) scale(.62) rotate(420deg);animation-timing-function:cubic-bezier(.4,0,.9,.6)}50%,86%{transform:translate(104px,-104px) scale(.6) rotate(560deg);opacity:1}90%{transform:translate(104px,-104px) scale(.6) rotate(560deg);opacity:0}91%{transform:translate(0,0) scale(1);opacity:0}96%,100%{transform:translate(0,0) scale(1);opacity:1}}
+#iz{stroke-dasharray:1;animation:iz 6s linear infinite}@keyframes iz{0%,18%{stroke-dashoffset:1;opacity:1}36%{stroke-dashoffset:0;opacity:1}60%,100%{stroke-dashoffset:0;opacity:0}}
+#kafa{animation:x 1s linear infinite alternate}@keyframes x{from{transform:translateX(-62px)}to{transform:translateX(62px)}}
+#kopru{animation:yk 8s steps(8,jump-none) infinite}@keyframes yk{from{transform:translateY(0)}to{transform:translateY(-126px)}}
+.kat rect{animation:kat 8s linear infinite}@keyframes kat{0%{opacity:0}1%,100%{opacity:1}}
+.kat rect:nth-child(1){animation:none}.kat rect:nth-child(2){animation-name:k2}.kat rect:nth-child(3){animation-name:k3}.kat rect:nth-child(4){animation-name:k4}.kat rect:nth-child(5){animation-name:k5}.kat rect:nth-child(6){animation-name:k6}.kat rect:nth-child(7){animation-name:k7}.kat rect:nth-child(8){animation-name:k8}
+@keyframes k2{0%,12%{opacity:0}12.500%,100%{opacity:1}}@keyframes k3{0%,24.500%{opacity:0}25%,100%{opacity:1}}@keyframes k4{0%,37%{opacity:0}37.500%,100%{opacity:1}}@keyframes k5{0%,49.500%{opacity:0}50%,100%{opacity:1}}@keyframes k6{0%,62%{opacity:0}62.500%,100%{opacity:1}}@keyframes k7{0%,74.500%{opacity:0}75%,100%{opacity:1}}@keyframes k8{0%,87%{opacity:0}87.500%,100%{opacity:1}}}
+</style></head>
+<body>
+<header><img src="gorsel/ikon.svg" width="30" height="30" alt=""><h1>Otomasyon Akademi</h1></header>
+<main>
+<a class="k" id="e" href="egitim/"><strong>Eğitim</strong><span>Kumanda, PLC, pnömatik, robot</span>
+<svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M-900 352H1200V520H-900z" fill="#1832ad"/><path d="M64 352V326H190V352" fill="#1832ad"/><path d="M262 352L274 306H336L348 352z" fill="#0c1a5e"/>
+<g id="r1" class="ek" style="transform-origin:305px 300px"><path d="M305 300L262 138" stroke="#ff8a1f" stroke-width="48" stroke-linecap="round"/>
+<g id="r2" class="ek" style="transform-origin:262px 138px"><path d="M262 138L128 178" stroke="#ff9f45" stroke-width="38" stroke-linecap="round"/>
+<g id="r3" class="ek" style="transform-origin:128px 178px"><path d="M128 178V232M104 262V236H152V262" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><rect x="105" y="264" width="46" height="46" rx="5" fill="#ffc437"/><circle cx="128" cy="178" r="15" fill="#0c1a5e"/></g>
+<circle cx="262" cy="138" r="20" fill="#0c1a5e"/></g><circle cx="305" cy="300" r="22" fill="#0c1a5e"/><circle cx="305" cy="300" r="8" fill="#ff8a1f"/></g></svg></a>
+<a class="k" id="o" href="oyunlar/"><strong>Oyun</strong><span>Futbol, uçuş, iki kişilik oyunlar</span>
+<svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M-900 250H1200V300H-900zM-900 350H1200V520H-900z" fill="#0f7a45"/>
+<path d="M176 250V84H380V250" fill="#0a5d34"/><path d="M193 92V250M218 92V250M243 92V250M268 92V250M293 92V250M318 92V250M343 92V250M176 116H380M176 142H380M176 168H380M176 194H380M176 220H380" stroke="#fff" stroke-opacity=".34" stroke-width="2.500"/><path d="M172 254V84H384V254" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="iz" pathLength="1" d="M190 330C196 250 208 140 294 122" fill="none" stroke="#ffc437" stroke-width="7" stroke-linecap="round"/>
+<g id="top" class="ek" style="transform-origin:190px 330px"><circle cx="190" cy="330" r="44" fill="#fff"/><path d="M190 309L209.500 323 202 346H178L170.500 323z" fill="#11151c"/><path d="M190 309V288M209.500 323L230 315M202 346L215 364M178 346L165 364M170.500 323L150 315" stroke="#11151c" stroke-width="5"/><path d="M178 288.500L190 296 202 288.500 190 286zM232 320L228 310 222 300 234 326zM148 320L152 310 158 300 146 326zM208 370L212 360 222 358zM172 370L168 360 158 358z" fill="#11151c"/></g></svg></a>
+<a class="k" id="a" href="araclar/"><strong>Araçlar</strong><span>3B baskı, kimlik tarama, proje ve teklif</span>
+<svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M112 356V96H372V356" fill="none" stroke="#11151c" stroke-width="20" stroke-linejoin="round"/><path d="M84 346H1200V520H84z" fill="#11151c"/><path d="M142 330H342V346H142z" fill="#e39a00"/>
+<g class="kat" fill="#2145e6"><rect x="192" y="312" width="100" height="19" rx="9.500"/><rect x="182" y="294" width="120" height="19" rx="9.500"/><rect x="177" y="276" width="130" height="19" rx="9.500"/><rect x="180" y="258" width="124" height="19" rx="9.500"/><rect x="190" y="240" width="104" height="19" rx="9.500"/><rect x="202" y="222" width="80" height="19" rx="9.500"/><rect x="207" y="204" width="70" height="19" rx="9.500"/><rect x="199" y="186" width="86" height="19" rx="9.500"/></g>
+<g id="kopru" class="ek"><path d="M112 276H372" stroke="#11151c" stroke-width="9"/><g id="kafa" class="ek"><rect x="217" y="250" width="50" height="40" rx="8" fill="#fff" stroke="#11151c" stroke-width="8"/><path d="M231 290H253L245 308H239z" fill="#11151c"/></g></g></svg></a>
 </main>
-<footer><div class="kap"><div class="kim"><a class="marka" href="./"><img src="gorsel/ikon.svg" width="30" height="30" alt="">Otomasyon Akademi</a><p>Kumanda, PLC, pnömatik ve robotu tarayıcıda kurup çalıştıran Türkçe öğrenme atölyesi.</p></div>
-<nav aria-label="Eğitim"><h2>Eğitim</h2><ul><li><a href="egitim/#kumanda">Kumanda</a></li><li><a href="egitim/#plc">PLC</a></li><li><a href="egitim/#hava">Pnömatik</a></li><li><a href="egitim/#robot">Robot</a></li></ul></nav>
-<nav aria-label="Kütüphane"><h2>Kütüphane</h2><ul><li><a href="egitim/#ders">Dersler</a></li><li><a href="egitim/#ders/hesap">Hesaplar</a></li><li><a href="egitim/#ders/sozluk">Sözlük</a></li></ul></nav>
-<nav aria-label="Öbür sayfalar"><h2>Öbür sayfalar</h2><ul><li><a href="oyunlar/">Oyunlar</a></li><li><a href="3b/">3B baskı</a></li><li><a href="kimlik/">Kimlik tarama</a></li><li><a href="https://akifs38.github.io/proje/">Proje ve teklif</a></li></ul></nav></div></footer>
-<script>
-(function(){var $=function(i){return document.getElementById(i)};
-/* mobil menü */
-var ac=$('ac'),mn=$('menu');function menu(v,odak){mn.classList.toggle('acik',v);ac.setAttribute('aria-expanded',v);ac.setAttribute('aria-label',v?'Menüyü kapat':'Menü');if(!v&&odak)ac.focus()}
-ac.onclick=function(){menu(!mn.classList.contains('acik'))};mn.onclick=function(e){if(e.target.closest('a'))menu(false)};
-addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('acik'))menu(false,true)});document.addEventListener('click',function(e){if(mn.classList.contains('acik')&&!e.target.closest('#ust'))menu(false)});
-/* görev yolu: /egitim/ sayfasının bu cihazda tuttuğu kayıt yalnız okunur */
-var G=[['lamba','Sinyal lambası'],['jog','Basınca yanan lamba'],['stop','Basınca sönen lamba'],['bobin','Kontaktör bobini'],['muhur','Mühürleme'],['isik','Çalışma lambası'],['termik','Termikli motor'],['ikiyer','İki yerden kumanda'],['ilerigeri','İleri geri'],['sirali','Sıralı kalkış'],['zaman','Gecikmeli lamba'],['yildiz','Yıldız üçgen'],['sensor','Endüktif sensör'],['acil','Acil stop ve alarm'],['faz','Faz koruma'],['tam','Tam motor kumandası']],
-B=[['kumanda','Kumanda',16],['plc','PLC',6],['hava','Pnömatik',8],['robot','Robot',5],['ders','Dersler',7]];
-function yol(){var k={};try{k=JSON.parse(localStorage.getItem('oa-egitim-v3'))||{}}catch(e){}var b=k.bitti||{},say={},ilk=0;Object.keys(b).forEach(function(a){if(b[a]){a=a.split(':')[0];say[a]=(say[a]||0)+1}});
-$('klemens').innerHTML=G.map(function(g,i){var y=b['kumanda:'+g[0]];return'<li><a href="egitim/#kumanda/'+g[0]+'"'+(y?' class="y"':'')+' aria-label="'+(i+1)+'. '+g[1]+(y?', tamam':'')+'"><i></i><b>'+(i+1)+'</b><span>'+g[1]+'</span></a></li>'}).join('');
-$('sayi').innerHTML=B.map(function(x){return'<div><a href="egitim/#'+x[0]+'"><dt>'+x[1]+'</dt><dd>'+Math.min(say[x[0]]||0,x[2])+' / '+x[2]+'</dd></a></div>'}).join('');
-while(ilk<16&&b['kumanda:'+G[ilk][0]])ilk++;var d=$('devam'),son=/^(kumanda|plc|hava|robot|ders)\/[a-z]+$/.test(k.son||'')?k.son:'';
-if(ilk===16){d.textContent='Sırada PLC var';d.href='egitim/#plc'}else{d.textContent=ilk?'Sıradaki görev: '+G[ilk][1]:'İlk göreve başla';d.href='egitim/#kumanda/'+G[ilk][0]}
-document.querySelectorAll('.dv').forEach(function(a){if(son){a.href='egitim/#'+son;if(!a.dataset.ilk)a.textContent='Devam et'}})}
-yol();addEventListener('pageshow',function(e){if(e.persisted)yol()});
-/* açılıştaki örnek makine. Q0.0 (silindir) = I0.0 ve I0.1 değil, Q0.1 (robot) = I0.0 ve I0.1. Çizim hep bu mantıktan üretilir. */
-var tz=$('tezgah'),hal=$('hal'),az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=tz.querySelectorAll('[data-l]'),ILK=hal.textContent,SX=604,SY=440,L=145,D=180/Math.PI;
-var k=false,s1=false,s2=false,b1=false,x=0,yuk=true,yx=0,dus=0,el=0,W=[338,446],R=-1,rt=0,rA,rQ,kalan=0,oto=false,elle=false,raf=0,on=0,gor=false,son='';
-/* el: 0 yok, 1 alma yerinde, 2 tutucuda. Adımlar: l düz gider, p eklemden gider, t tutar, v bırakır, b bekler */
-var P=[['b',0,0,.24],['l',338,494,.42],['t',0,0,.12],['l',338,430,.36],['p',482,430,.62],['l',482,492,.36],['v',0,0,.12],['l',482,430,.3],['p',338,446,.56]];
-function kol(p){var dx=p[0]-SX,dy=p[1]-SY,d=Math.min(Math.hypot(dx,dy),2*L-.01),a=Math.atan2(dy,dx);if(a<0)a+=2*Math.PI;var t=a+Math.acos(d/2/L);return[t,Math.atan2(p[1]-SY-L*Math.sin(t),p[0]-SX-L*Math.cos(t))]}
-function uc(q){return[SX+L*(Math.cos(q[0])+Math.cos(q[1])),SY+L*(Math.sin(q[0])+Math.sin(q[1]))]}
-function tr(i,t){$(i).setAttribute('transform',t)}
-function ciz(){var S={n:!s2,s:s1&&!s2,k:k,m:(s1||k)&&!s2,q0:k&&!b1,q1:k&&b1,b1:b1},z=JSON.stringify(S);
-if(z!==son){son=z;E.forEach(function(e){e.classList.toggle('a',S[e.dataset.l])});$('ks2').setAttribute('d',s2?'M76 108L98 78M76 74H88':'M76 108L86 72M76 74H88');$('ks1').setAttribute('d',s1?'M76 182V146':'M76 182L58 148');$('kk1').setAttribute('d',k?'M166 182V146':'M166 182L148 148');$('hat').classList.toggle('nl',S.q0);$('dolu').style.opacity=S.q0?.6:.14}
-var m=124*x,q=kol(W);tr('mil','translate('+m+' 0)');$('dolu').setAttribute('d','M31 510H'+(37+m)+'V540H31z');tr('yay','translate('+(48+m)+' 525) scale('+(121-m)+' 1)');tr('yigin','translate(0 '+34*dus+')');tr('yuk','translate('+(196+yx)+' 508)');$('yuk').style.display=yuk?'':'none';
-$('parca').style.display=el?'':'none';tr('parca',el===2?'translate('+(W[0]-18)+' '+(W[1]+14)+')':'translate(320 508)');
-tr('kol1','translate('+SX+' '+SY+') rotate('+q[0]*D+')');tr('kol2','translate('+(SX+L*Math.cos(q[0]))+' '+(SY+L*Math.sin(q[0]))+') rotate('+q[1]*D+')');tr('tut','translate('+W[0]+' '+W[1]+')')}
-function adim(dt){var h=k&&!b1&&yuk?1:0;x=h?Math.min(1,x+dt/.7):Math.max(0,x-dt/.3);if(yuk)yx=Math.max(yx,124*x);
-if(yuk&&yx>=124){yuk=false;yx=0;el=1;b1=true}
-if(!yuk&&x===0){dus=Math.min(1,dus+dt/.16);if(dus===1){dus=0;yuk=true}}
-if(R<0&&k&&b1){R=0;rt=0;rA=W;rQ=kol(W)}
-if(R>=0){var c=P[R],hd=[c[1],c[2]];rt+=dt;var u=Math.min(1,rt/c[3]),v=(1-Math.cos(Math.PI*u))/2;if(c[0]==='l')W=[rA[0]+(hd[0]-rA[0])*v,rA[1]+(hd[1]-rA[1])*v];if(c[0]==='p'){var g=kol(hd);W=u===1?hd:uc([rQ[0]+(g[0]-rQ[0])*v,rQ[1]+(g[1]-rQ[1])*v])}
-if(u===1){if(c[0]==='t'){el=2;b1=false}if(c[0]==='v'){el=0;if(oto&&--kalan<=0){k=false;oto=false;hal.textContent=ILK}}R++;rt=0;rA=W;rQ=kol(W);if(R===P.length)R=-1}}}
-function don(n){raf=0;var dt=Math.min(.05,(n-on)/1000);on=n;adim(dt);ciz();if(gor&&(k||x>0||!yuk||R>=0))raf=requestAnimationFrame(don)}
-function yuru(){if(!raf&&gor&&!az){on=performance.now();raf=requestAnimationFrame(don)}}
-function bas(n){var a=n===1;if(a){s1=true;k=!s2||k}else{s2=true;k=false}if(az){b1=a;el=a?1:0;yuk=true;x=0;W=a?[338,494]:[338,446]}ciz();yuru();setTimeout(function(){if(a)s1=false;else s2=false;ciz()},260)}
-$('s1').onclick=function(){elle=true;oto=false;bas(1);hal.textContent='K1 çekti. S1’i bıraktın, K1 kendi kontağıyla çekili kalıyor.'};
-$('s2').onclick=function(){elle=true;oto=false;bas(2);hal.textContent='S2 yolu kesti, K1 düştü. Robot elindeki işi bitirip durur.'};
-new IntersectionObserver(function(e){gor=e[e.length-1].isIntersecting;if(gor)yuru()},{threshold:.1}).observe(tz);
-/* kendi kendine kısa bir gösteri: telefonda bir, geniş ekranda üç parça, sonra durur */
-if(!az)var bk=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)return;bk.disconnect();setTimeout(function(){if(elle)return;oto=true;kalan=innerWidth<1000?1:3;bas(1);hal.textContent='Örnek çalışıyor. S2 durdurur.'},900)},{threshold:.6}),_=bk.observe(tz);
-ciz();
-if('serviceWorker'in navigator&&location.pathname==='/')navigator.serviceWorker.register('/sw.js').catch(function(){})})();
-</script></body></html>
+<script>if('serviceWorker'in navigator&&location.pathname==='/')navigator.serviceWorker.register('/sw.js').catch(function(){})</script>
+</body></html>

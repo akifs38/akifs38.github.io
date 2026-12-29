@@ -16,7 +16,7 @@ HEDEFLER = {
     # Depoda siteye ait olmayan projeler de var. Sitede yalnız bu listedekiler durur; yeni bir sayfa eklenince buraya da yazılır.
     'site': dict(site='https://otomasyonakademi.com', onek='', klasor='public_html',
                  olmali=['index.html', 'sw.js', 'egitim', 'oyunlar'], olmamali=['public_html'],
-                 liste='index.html sw.js manifest.json gorsel yazi egitim eski 3b kuslar kimlik kapmaca duello terazi kum '
+                 liste='index.html sw.js manifest.json gorsel yazi egitim eski 3b araclar kuslar kimlik kapmaca duello terazi kum '
                        'laterna pasta islik tabela hayalet istikbal frikik futbol'.split()),
 }
 # Barındırma sunucusunun FTP sertifikası sitenin adına değil *.prod.sxb1.secureserver.net adına kesilmiştir. Siteye bağlanılır,
