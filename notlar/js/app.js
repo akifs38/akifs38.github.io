@@ -173,8 +173,9 @@ async function keep(entry, how = "show") {
     return true;
   } catch (err) {
     flash("shake");
-    say("saklanamadı: " + (err.message || err), 9000);
-    return false;
+    const neden = "saklanamadı: " + (err.message || err);
+    say(neden, 9000);
+    return neden;
   }
 }
 // Several pictures at once all go in, in order. The last few are taped in one after another; a long run before them is not played out.
@@ -203,7 +204,7 @@ $("flat").addEventListener("lwa-press", (e) => {      // the pencilled frame on 
 function pickPictures() {
   const input = $("pics");
   input.value = "";
-  input.onchange = () => { const files = [...(input.files || [])].filter((f) => f.type.startsWith("image/")); if (files.length) addPictures(files); };
+  input.onchange = () => { const files = [...(input.files || [])].filter((f) => !f.type || f.type.startsWith("image/")); if (files.length) addPictures(files); };
   input.click();
 }
 // The add animation, over everything else. One at a time; a second win waits its turn.
@@ -242,11 +243,11 @@ function resimKoy(file) {
   if (file) wPic.src = wUrl; else wPic.removeAttribute("src");
   $("wAdd").textContent = file ? "resmi çıkar" : "resim ekle";
 }
-function writeWin(text = "", blob = null) {
+function writeWin(text = "", blob = null, hata = "") {
   if (ui.modal || book.state === "moving" || !wEl.hidden) return;
   ui.modal++;
   closeLook();
-  resimKoy(blob); wField.value = text; taslak(text);
+  resimKoy(blob); wField.value = text; taslak(text); $("wHata").textContent = hata;
   wEl.hidden = false;
   dokunma(wEl);
   wField.focus();
@@ -258,7 +259,7 @@ function endWrite(save) {
   wField.blur(); resimKoy(null); taslak("");
   if (!save || !(blob || text)) return;
   if (blob) say("saklanıyor…", 0);
-  keep(blob ? { kind: "screenshot", text, blob } : { kind: "note", text }).then((ok) => { if (!ok) writeWin(text, blob); else if (blob) say(""); });
+  keep(blob ? { kind: "screenshot", text, blob } : { kind: "note", text }).then((ok) => { if (ok !== true) { say(""); writeWin(text, blob, ok); } else if (blob) say(""); });
 }
 wField.addEventListener("input", () => taslak(wField.value));
 wField.addEventListener("keydown", (e) => {
@@ -366,6 +367,12 @@ initZoom({
     whenIdle(() => { setWins(app.wins, app.store, { jump: false }); flipTo(spreadOf(w)); panTo(pageOf(w), 620); });
   },
   say,
+  async picture(w, file) {                            // yazılmış nota sonradan resim: aynı yerde, sayfaya bantlanmış
+    say("resim saklanıyor\u2026", 0);
+    try { await app.store.addPicture(w, file); say(""); }
+    catch (e) { return say("resim eklenemedi: " + (e.message || e), 12000); }
+    whenIdle(() => setWins(app.wins, app.store, { jump: false }));
+  },
   async remove(w) {
     try { await app.store.remove(w); } catch (e) { whenIdle(() => setWins(app.wins, app.store, { jump: false })); return say("silinemedi: " + (e.message || e)); }
     app.wins = app.wins.filter((x) => x !== w);

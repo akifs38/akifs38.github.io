@@ -110,14 +110,21 @@ if ($yontem !== 'POST') son(['hata' => 'istek'], 405);
 if (($_SERVER['HTTP_X_NOT'] ?? '') !== '1') son(['hata' => 'kaynak'], 403);
 if (!empty($_SERVER['HTTP_ORIGIN']) && parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) son(['hata' => 'kaynak'], 403);
 
+/* ---- geçici sınama: gönderilen resim bozulmadan saklanıp geri okunuyor mu; notlara dokunmaz */
+if (isset($_GET['sina'])) {
+  if (!is_string($_GET['sina']) || !hash_equals('6c575314f4b7db6a7270af857b8a5bdff13cb7aaf50804f564121c6928240174', hash('sha256', $_GET['sina']))) son(['hata' => 'istek'], 400);
+  $r = file_get_contents('php://input', false, null, 0, RESIM_BOY + 1); $b = @getimagesizefromstring($r); yaz('s-sina', $r); $o = oku('s-sina'); @unlink(veri() . '/s-sina.php');
+  son(['geldi' => strlen($r), 'tur' => $b['mime'] ?? null, 'ayni' => $o === $r, 'sinir' => ini_get('post_max_size'), 'bellek' => ini_get('memory_limit')]);
+}
+
 /* ---- resim al */
 if (isset($_GET['resim'])) {
   if (!girisli()) son(['hata' => 'giris'], 401);
   $k = $_GET['resim']; if (!$kimlik($k)) son(['hata' => 'istek'], 400);
   $r = file_get_contents('php://input', false, null, 0, RESIM_BOY + 1);
   if ($r === false || strlen($r) > RESIM_BOY) son(['hata' => 'boy'], 413);
-  $b = @getimagesizefromstring($r); if (!$b || !in_array($b['mime'], ['image/png', 'image/jpeg', 'image/webp'], true)) son(['hata' => 'resim'], 400);
-  if (oku("n-$k") !== null) son(['hata' => 'var'], 409);
+  $b = @getimagesizefromstring($r); if (!$b || !in_array($b['mime'], ['image/png', 'image/jpeg', 'image/webp'], true)) son(['hata' => 'resim', 'geldi' => strlen($r)], 400);
+  if (!empty((okuj("n-$k") ?? [])['image'])) son(['hata' => 'var'], 409);   /* resimsiz bir nota sonradan resim konabilir */
   yaz("r-$k", $r); son(['tamam' => 1]);
 }
 
@@ -177,6 +184,10 @@ switch ($q['is']) {
     kilitle(); $v = okuj('n-' . $q['id']); if (!$v) son(['hata' => 'yok'], 404);
     if (isset($q['text'])) $v['text'] = $metin($q['text']);
     if (isset($q['createdAt'])) { if (!$gun($q['createdAt'])) son(['hata' => 'istek'], 400); $v['createdAt'] = $q['createdAt']; }
+    if (!empty($q['resim']) && empty($v['image'])) {
+      $r = oku('r-' . $q['id']); $b = $r === null ? null : @getimagesizefromstring($r); if (!$b) son(['hata' => 'resim'], 400);
+      $v['kind'] = 'screenshot'; $v['image'] = $q['id']; $v['width'] = $b[0]; $v['height'] = $b[1];
+    }
     yazj('n-' . $q['id'], $v); son(['not' => $v]);
 
   case 'sil':

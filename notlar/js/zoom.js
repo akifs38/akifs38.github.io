@@ -5,7 +5,7 @@ import { slotFor, patchCaption } from "./pages.js";
 import { whenIdle } from "./turn.js";
 
 const root = $("zoom"), dim = $("zDim"), card = $("zCard"), img = $("zImg"), note = $("zNote"), field = $("zField"),
-      count = $("zCount"), del = $("zDel"), sure = $("zSure"), day = $("zDate");
+      count = $("zCount"), del = $("zDel"), sure = $("zSure"), day = $("zDate"), add = $("zAdd"), pick = $("zPick");
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 let Z = null, api = null;
@@ -57,7 +57,7 @@ function start(id, draft) {
   field.placeholder = shot ? "not ekle" : "";
   field.value = draft ?? win.text;
   day.value = ymd(new Date(win.createdAt)); day.max = ymd(new Date());
-  sure.hidden = true; del.hidden = false;
+  sure.hidden = true; del.hidden = false; add.hidden = shot;
   tally();
   ui.modal++;
   root.hidden = false;
@@ -71,7 +71,7 @@ function start(id, draft) {
 
 function tally() { count.textContent = field.value.length > 3500 ? `${field.value.length} / ${field.maxLength}` : ""; }
 
-async function shut(save) {
+async function shut(save, resim) {
   if (!Z || Z.closing) return;
   const z = Z;
   z.closing = true;
@@ -98,6 +98,7 @@ async function shut(save) {
   const hata = await saving;
   if (hata instanceof Error) { api.say("kaydedilemedi: " + hata.message); openZoom(z.win.id, text); return; }
   if (when) await api.redate(z.win, when);
+  if (resim) await api.picture(z.win, resim);
 }
 
 async function tear() {
@@ -123,8 +124,13 @@ field.addEventListener("keydown", (e) => {
 day.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); shut(true); } });
 addEventListener("keydown", (e) => { if (Z && e.key === "Escape") { e.preventDefault(); shut(false); } }, true);
 dim.addEventListener("click", () => shut(true));
-del.addEventListener("click", () => { del.hidden = true; sure.hidden = false; });
-$("zNo").addEventListener("click", () => { del.hidden = false; sure.hidden = true; });
+add.addEventListener("click", () => {
+  pick.value = "";
+  pick.onchange = () => { const f = pick.files?.[0]; if (f && Z) shut(true, f); };
+  pick.click();
+});
+del.addEventListener("click", () => { add.hidden = del.hidden = true; sure.hidden = false; });
+$("zNo").addEventListener("click", () => { del.hidden = false; add.hidden = !!Z?.shot; sure.hidden = true; });
 $("zYes").addEventListener("click", tear);
 
 $("flat").addEventListener("lwa-press", (e) => {

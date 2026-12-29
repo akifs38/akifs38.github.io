@@ -55,7 +55,7 @@ $harita = []; foreach (glob(__DIR__ . '/js/*.js') as $d) { $a = basename($d); $h
   <div id="zCard"><img id="zImg" alt="" draggable="false"></div>
   <div id="zNote">
     <textarea id="zField" rows="2" maxlength="4000" placeholder="not ekle" aria-label="Not"></textarea>
-    <div id="zBar"><input id="zDate" type="date" aria-label="Notun günü"><span id="zCount"></span><button id="zDel" type="button">yırt at</button><span id="zSure" hidden>silinsin mi? <button id="zYes" type="button">evet</button> <button id="zNo" type="button">hayır</button></span><button id="zOk" type="button">tamam</button></div>
+    <div id="zBar"><input id="zDate" type="date" aria-label="Notun günü"><span id="zCount"></span><button id="zAdd" type="button">+ resim</button><button id="zDel" type="button">yırt at</button><span id="zSure" hidden>silinsin mi? <button id="zYes" type="button">evet</button> <button id="zNo" type="button">hayır</button></span><button id="zOk" type="button">tamam</button></div>
   </div>
 </div>
 <div id="write" class="hit" hidden>
@@ -63,6 +63,7 @@ $harita = []; foreach (glob(__DIR__ . '/js/*.js') as $d) { $a = basename($d); $h
     <div id="wTitle">yeni not</div>
     <img id="wPic" alt="Eklenecek resim" hidden>
     <textarea id="wField" rows="5" maxlength="4000" aria-label="Yeni not"></textarea>
+    <p id="wHata" role="alert"></p>
     <div id="wBar"><button id="wAdd" type="button">resim ekle</button><button id="wNo" type="button">vazgeç</button><button id="wOk" type="button">sakla</button></div>
   </div>
 </div>
@@ -89,6 +90,7 @@ $harita = []; foreach (glob(__DIR__ . '/js/*.js') as $d) { $a = basename($d); $h
 <input id="pick" type="file" accept=".json,application/json" hidden>
 <input id="pics" type="file" accept="image/*" multiple hidden>
 <input id="wPick" type="file" accept="image/*" hidden>
+<input id="zPick" type="file" accept="image/*" hidden>
 <noscript>Defter için tarayıcıda JavaScript açık olmalı.</noscript>
 <script type="importmap" nonce="<?= $tek ?>"><?= json_encode(['imports' => $harita], JSON_UNESCAPED_SLASHES) ?></script>
 <script type="module" src="<?= $s('js/kilit.js') ?>"></script>
