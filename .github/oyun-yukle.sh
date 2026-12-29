@@ -12,11 +12,17 @@ KENDI=${SITE#*://}; KENDI=${KENDI%%/*}; KENDI=${FTP_YEDEK:-${KENDI%%:*}}
 AYAR=$(mktemp); chmod 600 "$AYAR"; trap 'rm -f "$AYAR" "$AYAR.c"' EXIT
 k() { printf '%s' "$1" | tr -d '\r\n' | sed 's/[\\"]/\\&/g'; }
 printf 'user = "%s:%s"\n' "$(k "$(kirp "$FTP_KULLANICI")")" "$(k "$FTP_SIFRE")" > "$AYAR"
-ftp() { curl -sS --ssl-reqd --connect-timeout 20 --max-time 300 --retry 2 ${CURL_EK:-} -K "$AYAR" "$@"; }
+BAG=()
+ftp() { curl -sS --ssl-reqd --connect-timeout 20 --max-time 300 --retry 2 ${CURL_EK:-} "${BAG[@]}" -K "$AYAR" "$@"; }
 
-# Yazılan ad bulunamaz, cevap vermez ya da sertifikası tutmazsa sitenin kendi adı denenir. Sertifika denetimi hiç kapatılmaz.
+# Barındırma sunucusunun FTP sertifikası sitenin adına değil *.prod.sxb1.secureserver.net adına kesilmiştir.
+# Bu yüzden siteye bağlanılır, kimlik bu ada göre denetlenir. Sertifika denetimi hiç kapatılmaz. Site başka sunucuya taşınırsa burası değişir.
+SERT=${FTP_SERTIFIKA:-sunucu.prod.sxb1.secureserver.net}
+KAPI=21; [[ $KENDI == *:* ]] && KAPI=${KENDI##*:}
+# Sırayla: yazılan ad, sertifika adıyla site, sitenin kendi adı
 L=; R=1
-for h in "$SUNUCU" "$KENDI"; do
+for h in "$SUNUCU" sert "$KENDI"; do
+  BAG=(); [ "$h" = sert ] && { h=$SERT:$KAPI; BAG=(--connect-to "$h:${KENDI%%:*}:$KAPI"); }
   R=0; L=$(ftp -l "ftp://$h/") || R=$?
   L=$(tr -d '\r' <<< "$L"); SUNUCU=$h
   case $R in 0|67) break;; esac
@@ -26,7 +32,7 @@ case $R in
   0) ;;
   67) echo "::error::Sunucu bulundu ama kullanıcı adı ya da şifre kabul edilmedi."; exit 1;;
   6) echo "::error::FTP sunucusunun adı bulunamadı."; exit 1;;
-  60|35) AD=$(timeout 25 openssl s_client -starttls ftp -connect "$KENDI:21" -servername "$KENDI" </dev/null 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | tr -s '\n ' ' ' || true)
+  60|35) AD=$(timeout 25 openssl s_client -starttls ftp -connect "${KENDI%%:*}:$KAPI" -servername "${KENDI%%:*}" </dev/null 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | tr -s '\n ' ' ' || true)
     echo "::error::Sunucunun sertifikası bu adla tutmuyor. Hiçbir şey yüklenmedi. Sertifikadaki ad: ${AD:-okunamadı}"; exit 1;;
   *) echo "::error::FTP sunucusu cevap vermiyor (curl $R)."; exit 1;;
 esac
