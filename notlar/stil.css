@@ -222,7 +222,7 @@ textarea { user-select: text; -webkit-user-select: text; }
 #zDate { font: inherit; color: inherit; background: none; border: 0; padding: 0; outline: none; color-scheme: dark; cursor: pointer; }
 #zDate:hover, #zDate:focus { color: #fff; }
 
-#zBar #zOk { color: #1d2440; background: #f4ecd8; border-radius: 22px; padding: 0 20px; text-decoration: none; }
+#zBar #zOk { color: #1d2440; background: #f4ecd8; border-radius: 22px; padding: 0 14px; margin-left: auto; text-decoration: none; }
 #zBar #zOk:hover { color: #1d2440; background: #fff; }
 
 #zCount:empty { display: none; }
