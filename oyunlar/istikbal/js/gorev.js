@@ -1,7 +1,7 @@
 /* görevler */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, pistDunya, pistYerel, PIST } from './dunya.js?v=9';
-import { ilkAdim } from './turna.js?v=9';
+import { yukseklik, pistDunya, pistYerel, PIST } from './dunya.js?v=10';
+import { ilkAdim } from './turna.js?v=10';
 const V = (x, y, z) => new T.Vector3(x, y, z), kmh = v => Math.round(v * 3.6), sure = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`; export const ZIRVE = [21480, 10384], DEMIRKAZIK = [-4480, 91136], PY = 76.48;
 const yonu = (a, b) => (Math.atan2(b.x - a.x, -(b.z - a.z)) * 57.2958 + 360) % 360;
 const kapiYolu = (P, ust, taban = 0) => { const L = P.map(([x, z, e = 0]) => V(x, Math.max(taban, yukseklik(x, z) + ust + e), z)); for (let t = 0; t < 3; t++) for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; for (let k = 1; k < 8; k++) { const f = k / 8, y = yukseklik(a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f) + ust * .7, m = a.y + (b.y - a.y) * f; if (m < y) { const d = y - m; a.y += d * (1 - f); b.y += d * f; } } } return L; };

@@ -1,8 +1,8 @@
 /* Çarpışma: Yahyalı ve köylerinin binaları, camileri, minareleri; Kapuzbaşı ve Derebağ kaya duvarları; zemin eğimi.
    Ölçüler sahne.js ve yahyali.js içindeki kuruluştan türetilir (FIZIK.md). Her adımda yalnız uçağın bulunduğu 64 m'lik göze bakılır. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, VERI } from './dunya.js?v=9';
-import { selaleler } from './yahyali.js?v=9';
+import { yukseklik, VERI } from './dunya.js?v=10';
+import { selaleler } from './yahyali.js?v=10';
 const GOZ = 64, KAT = 65536, PAY = 11 /* uçağın yarı boyu kadar pay: göz listesi kanat ucunu da kapsar */, no = (x, z) => Math.floor(x / GOZ) * KAT + Math.floor(z / GOZ);
 /* zeminin yukarı bakan birim dikmesi */
 export function egim(x, z, o, e = 2) { const a = yukseklik(x - e, z) - yukseklik(x + e, z), b = yukseklik(x, z - e) - yukseklik(x, z + e), n = 1 / Math.sqrt(a * a + b * b + 4 * e * e); o[0] = a * n; o[1] = 2 * e * n; o[2] = b * n; return o; }

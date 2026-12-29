@@ -2,7 +2,7 @@
    Düz bir zeminde ve sonunda gerçek haritada uçurur; sınırların dışına çıkan her değer hata verir. */
 import fs from 'fs'; import zlib from 'zlib';
 globalThis.self ??= globalThis;
-const { Ucus, TIP, ADIM } = await import('../js/fizik.js?v=9'), { VERI, BOLGE, yukseklik } = await import('../js/dunya.js?v=9'), { kayaYuk } = await import('../js/carpisma.js?v=9');
+const { Ucus, TIP, ADIM } = await import('../js/fizik.js?v=10'), { VERI, BOLGE, yukseklik } = await import('../js/dunya.js?v=10'), { kayaYuk } = await import('../js/carpisma.js?v=10');
 const zemin = f => { for (const a in BOLGE) { const b = BOLGE[a], h = VERI.h[a] = new Float32Array(b.n ** 2); for (let j = 0; j < b.n; j++) for (let i = 0; i < b.n; i++) h[j * b.n + i] = f(b.x - b.s + 2 * b.s * i / (b.n - 1), b.z - b.s + 2 * b.s * j / (b.n - 1)); } }; zemin(() => 1000);
 let kotu = 0, say = 0; const f = (x, n = 1) => +(+x).toFixed(n), D = 57.2958, cl = (x, a, b) => x < a ? a : x > b ? b : x;
 const bak = (ad, x, alt, ust, birim = '') => { say++; const ok = x >= alt && x <= ust; if (!ok) kotu++; console.log(`${ok ? 'tamam' : 'HATA '}  ${ad}: ${f(x, 3)} ${birim}  [${f(alt, 2)} … ${f(ust, 2)}]`); };

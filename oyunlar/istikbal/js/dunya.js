@@ -1,7 +1,7 @@
 /* Dünya: yükseklik verisi, arazi, atmosfer, bulutlar, son görüntü.
    Birim metre. X doğu, Y yukarı (deniz seviyesinden), Z güney. Başlangıç noktası 35,2° D 38,625° K. */
 import * as T from '../lib/three.module.min.js';
-import { Golge } from './golge.js?v=9';
+import { Golge } from './golge.js?v=10';
 export const BOLGE = { ic: { x: 22600, z: -400, s: 20480, n: 1281, q: .125, t: 600 }, kap: { x: -30000, z: -3400, s: 10240, n: 641, q: .125, t: 600 }, yah: { x: 7680, z: 76500, s: 21504, n: 1345, q: .5, t: 200 }, dis: { x: 0, z: 24640, s: 81920, n: 1025, q: .25, t: 200 } };
 /* t: yükseklik dosyasının sıfırı, q: basamağı (m). ic Erciyes, kap Kapadokya, yah Yahyalı ve Aladağlar, dis hepsinin çevresi. Ayrıntılı bölgeler birbirine değmez. */
 const AYR = ['ic', 'kap', 'yah'];
@@ -41,7 +41,11 @@ export async function veriYukle(ilerle, buyuk) {
 }
 function ikiDogrusal(a, x, z) { const b = BOLGE[a], h = VERI.h[a], n = b.n, u = cl((x - b.x + b.s) / (2 * b.s) * (n - 1), 0, n - 1.001), v = cl((z - b.z + b.s) / (2 * b.s) * (n - 1), 0, n - 1.001), i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * n + i; return (h[k] * (1 - f) + h[k + 1] * f) * (1 - g) + (h[k + n] * (1 - f) + h[k + n + 1] * f) * g; }
 const icinde = (b, x, z) => ya(1, .965, Math.max(Math.abs(x - b.x), Math.abs(z - b.z)) / b.s);
-export function yukseklik(x, z) { for (const b of AYR) { const a = icinde(BOLGE[b], x, z); if (a >= 1) return ikiDogrusal(b, x, z); if (a > 0) { const d = ikiDogrusal('dis', x, z); return d + (ikiDogrusal(b, x, z) - d) * a; } } return ikiDogrusal('dis', x, z); }
+/* tatbikat alanı (alan.js): açıkken gerçek arazinin üstüne binen ince yükseklik, 'ic' bölgesinin içinde */
+export const ALAN = { acik: 0, x: 0, z: 0, s: 0, n: 0, h: null, f: 1.5 /* ayrıntı uzaklığı katı */ };
+function alanEk(x, z) { const s = ALAN.s, n = ALAN.n, u = (x - ALAN.x + s) / (2 * s) * (n - 1), v = (z - ALAN.z + s) / (2 * s) * (n - 1); if (!(u >= 0 && v >= 0 && u < n - 1 && v < n - 1)) return 0; const h = ALAN.h, i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * n + i; return (h[k] * (1 - f) + h[k + 1] * f) * (1 - g) + (h[k + n] * (1 - f) + h[k + n + 1] * f) * g; }
+export const yukseklik = (x, z) => ALAN.acik ? asil(x, z) + alanEk(x, z) : asil(x, z);
+function asil(x, z) { for (const b of AYR) { const a = icinde(BOLGE[b], x, z); if (a >= 1) return ikiDogrusal(b, x, z); if (a > 0) { const d = ikiDogrusal('dis', x, z); return d + (ikiDogrusal(b, x, z) - d) * a; } } return ikiDogrusal('dis', x, z); }
 export function sinif(x, z, kanal) { for (const a of AYR) { const b = BOLGE[a], u = (x - b.x + b.s) / (2 * b.s), v = (z - b.z + b.s) / (2 * b.s); if (u >= 0 && v >= 0 && u < 1 && v < 1) { const d = VERI.c[a]; return d.data[((v * d.height | 0) * d.width + (u * d.width | 0)) * 4 + kanal] / 255; } } return 0; }
 
 export const YOL = { x: 13750, z: 58300, s: 1280 };
@@ -124,10 +128,12 @@ export class Arazi {
     u.uPist.value = pistDoku(); this.u = u; { const d = VERI.yol, y = new T.DataTexture(new Uint8Array(d.data.buffer), d.width, d.height); y.magFilter = T.LinearFilter; y.minFilter = T.LinearMipmapLinearFilter; y.generateMipmaps = true; y.anisotropy = 8; y.needsUpdate = true; u.uYol = { value: y }; }
     const g = new T.PlaneGeometry(1, 1, this.N, this.N), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + .5, .5 - p.getY(i), 0);
     /* K: 'ic1' gibi bir ad, 0 yakın geçiş, 1 uzak, 2 çok uzak; sonda + varsa özel yer */
-    this.K = {}; this.ag = []; const kur = (ad, a, uz, ek) => { const b = BOLGE[a], m = new T.ShaderMaterial({ defines: { ...(uz ? { UZAK: 1 } : {}), ...(uz > 1 ? { COK: 1 } : {}), ...(b ? { TEK: 1 } : {}), ...(a === 'dis' ? { DIS: 1 } : {}), ...(ek ? { EK: 1 } : {}), ...(uz ? {} : golgeTanim()) }, uniforms: b ? { ...u, uH: u['h_' + a], uS: u['s_' + a], uYn: u['n_' + a], uB: { value: new T.Vector4(b.x, b.z, b.s, b.n) }, uLod: { value: a === 'yah' ? 2.5 : 3 } } : u, vertexShader: AV, fragmentShader: AF });
+    this.K = {}; this.ag = []; const kur = this.kur = (ad, a, uz, ek, ozel) => { const b = BOLGE[a], m = new T.ShaderMaterial({ defines: { ...(ozel ? { ALANLI: 1 } : {}), ...(uz ? { UZAK: 1 } : {}), ...(uz > 1 ? { COK: 1 } : {}), ...(b ? { TEK: 1 } : {}), ...(a === 'dis' ? { DIS: 1 } : {}), ...(ek ? { EK: 1 } : {}), ...(uz ? {} : golgeTanim()) }, uniforms: b ? { ...u, uH: u['h_' + a], uS: u['s_' + a], uYn: u['n_' + a], uB: { value: new T.Vector4(b.x, b.z, b.s, b.n) }, uLod: { value: a === 'yah' ? 2.5 : 3 }, ...ozel } : u, vertexShader: AV, fragmentShader: AF });
       const q = new T.InstancedBufferGeometry(); q.index = g.index; q.attributes.position = g.attributes.position; const y = new T.InstancedBufferAttribute(new Float32Array(3 * 400), 3).setUsage(T.DynamicDrawUsage); q.setAttribute('aYer', y); const o = new T.Mesh(q, m); o.frustumCulled = false; o.layers.mask = 0; o.renderOrder = -5; sahne.add(o); this.ag.push(o); this.K[ad] = { o, y, n: 0, kat: uz ? 2 : 4 }; };
     for (const a of ['dis', ...AYR]) for (const z of [0, 1, 2]) kur(a + z, a, z); for (const a of ['ic', 'yah']) for (const z of [0, 1]) kur(a + z + '+', a, z, 1); for (const z of [0, 1]) kur('karma' + z, 'karma', z, z);
     this.F = new T.Frustum(); this.M = new T.Matrix4(); this.kt = new T.Box3(); this.sinirlar(); }
+  /* tatbikat alanının yamaları: h yükseklik, n eğim (rg), çıplak toprak (b), gölge (a) */
+  alanKur(h, n) { this.kur('ic0*', 'ic', 0, 0, { uAlH: { value: h }, uAlN: { value: n }, uAlB: { value: new T.Vector4(ALAN.x, ALAN.z, ALAN.s, ALAN.n) }, uAlF: { value: ALAN.f } }); }
   /* her ağaç düğümünün en alçak ve en yüksek yeri: görüş dışı yamalar kesin ayıklanır */
   sinirlar() { let n = NB; const A = new Float32Array(n * n).fill(9e3), B = new Float32Array(n * n).fill(-9e3); for (const a in BOLGE) { const b = BOLGE[a], h = VERI.h[a], c = 2 * b.s / (b.n - 1), S = [b.x - b.s - OX, b.z - b.s - OZ].map(o => Array.from({ length: b.n }, (_, i) => { const t = (o + i * c) / YAPRAK, k = Math.floor(t); return [Math.min(n - 1, k), t === k && k ? k - 1 : Math.min(n - 1, k)]; })); for (let j = 0, k = 0; j < b.n; j++) for (let i = 0; i < b.n; i++, k++) { const v = h[k], [x0, x1] = S[0][i], [z0, z1] = S[1][j]; for (let z = z1; z <= z0; z++) for (let x = x1; x <= x0; x++) { const q = z * n + x; if (v < A[q]) A[q] = v; if (v > B[q]) B[q] = v; } } }
     this.S = [[A, B]]; while (n > 1) { const [a, b] = this.S.at(-1), m = n / 2, c = new Float32Array(m * m), d = new Float32Array(m * m); for (let z = 0; z < m; z++) for (let x = 0; x < m; x++) { const q = 2 * z * n + 2 * x; c[z * m + x] = Math.min(a[q], a[q + 1], a[q + n], a[q + n + 1]) ; d[z * m + x] = Math.max(b[q], b[q + 1], b[q + n], b[q + n + 1]); } this.S.push([c, d]); n = m; } }
@@ -138,12 +144,12 @@ export class Arazi {
   bolge(x, z, s) { for (const a of AYR) { const b = BOLGE[a], d = Math.max(Math.abs(x - b.x), Math.abs(z - b.z)); if (d >= b.s + s / 2) continue; return d + s / 2 <= .965 * b.s ? a : 'karma'; } return 'dis'; }
   sec(kam, yakin, uzak) { const cx = kam.position.x, cy = kam.position.y, cz = kam.position.z, alt = Math.max(0, (cy - yukseklik(cx, cz)) * .8), K = this.K, kt = this.kt, N = this.N; this.u.uAlt.value = alt; this.M.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse); this.F.setFromProjectionMatrix(this.M); for (const k in K) K[k].n = 0; let sira = 0, n0 = 0, n1 = 0;
     const koy = (ad, x, z, s) => { const k = K[ad]; if (k.n >= 400) return; if (!k.n) k.o.renderOrder = -5 + ++sira * .01; k.y.setXYZ(k.n++, x - s / 2 - cx, z - s / 2 - cz, s); };
-    const gez = (x, z, s, l) => { const dx = Math.max(Math.abs(x - cx) - s / 2, 0), dz = Math.max(Math.abs(z - cz) - s / 2, 0), dy = Math.hypot(dx, dz), d = Math.hypot(dy, alt), fy = Math.hypot(Math.abs(x - cx) + s / 2, Math.abs(z - cz) + s / 2), q = Math.max(0, l), m = NB >> q, i = Math.min(m - 1, (x - OX) * m / KOK | 0) + Math.min(m - 1, (z - OZ) * m / KOK | 0) * m, a = this.S[q][0][i] - fy * fy / 12742000 - 1, u = this.S[q][1][i] - dy * dy / 12742000 + 1;
+    const gez = (x, z, s, l) => { const dx = Math.max(Math.abs(x - cx) - s / 2, 0), dz = Math.max(Math.abs(z - cz) - s / 2, 0), dy = Math.hypot(dx, dz), d = Math.hypot(dy, alt), fy = Math.hypot(Math.abs(x - cx) + s / 2, Math.abs(z - cz) + s / 2), q = Math.max(0, l), m = NB >> q, i = Math.min(m - 1, (x - OX) * m / KOK | 0) + Math.min(m - 1, (z - OZ) * m / KOK | 0) * m, al = ALAN.acik && Math.abs(x - ALAN.x) < ALAN.s + s / 2 && Math.abs(z - ALAN.z) < ALAN.s + s / 2, a = this.S[q][0][i] - fy * fy / 12742000 - (al ? 5 : 1), u = this.S[q][1][i] - dy * dy / 12742000 + (al ? 11 : 1);
       kt.min.set(x - s / 2, a, z - s / 2); kt.max.set(x + s / 2, u, z + s / 2); if (!this.F.intersectsBox(kt)) return; const b = this.bolge(x, z, s);
       /* dis verisi 160 m aralıklı: ondan sık ağ aynı yüzeyi çizer. Ayrıntılı bölgede yakında 10 m'ye iner; binalar, yollar ve örtüler yüzeye tam oturur. */
-      if (s > (b === 'dis' ? 160 : 10) * N && d < s * KD) { const h = s / 4, p = cx < x ? -h : h, r = cz < z ? -h : h; gez(x + p, z + r, s / 2, l - 1); gez(x - p, z + r, s / 2, l - 1); gez(x + p, z - r, s / 2, l - 1); gez(x - p, z - r, s / 2, l - 1); return; }
+      if (s > (b === 'dis' ? 160 : al ? 2.5 : 10) * N && d < s * KD * (al ? ALAN.f : 1)) { const h = s / 4, p = cx < x ? -h : h, r = cz < z ? -h : h; gez(x + p, z + r, s / 2, l - 1); gez(x - p, z + r, s / 2, l - 1); gez(x + p, z - r, s / 2, l - 1); gez(x - p, z - r, s / 2, l - 1); return; }
       const e = OZEL[b], ek = e && Math.abs(x - e[0]) < e[2] + s / 2 && Math.abs(z - e[1]) < e[3] + s / 2 ? '+' : '', en = Math.hypot(dy, Math.max(0, cy - u, a - cy)), ux = Math.hypot(fy, Math.max(cy - a, u - cy));
-      if (en < uzak) { n1++; koy(b + 0 + ek, x, z, s); } if (ux > yakin) { n0++; koy(b + (en > COK && b !== 'karma' && !ek ? 2 : 1) + ek, x, z, s); } }; gez(BOLGE.dis.x, BOLGE.dis.z, KOK, Math.log2(NB));
+      if (en < uzak) { n1++; koy(b + 0 + (al && b === 'ic' ? '*' : ek), x, z, s); } if (ux > yakin) { n0++; koy(b + (en > COK && b !== 'karma' && !ek ? 2 : 1) + ek, x, z, s); } }; gez(BOLGE.dis.x, BOLGE.dis.z, KOK, Math.log2(NB));
     for (const k in K) { const q = K[k]; q.o.layers.mask = q.n ? q.kat : 0; q.o.geometry.instanceCount = q.n; if (q.n) { q.y.clearUpdateRanges(); q.y.addUpdateRange(0, q.n * 3); q.y.needsUpdate = true; } } this.say = [n0, n1]; } }
 function pistDoku() { /* pist numaraları: 07 ve 25, tek kanal */ const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 118px "Arial Narrow",Arial,sans-serif'; ['07', '25'].forEach((s, i) => { g.save(); g.translate(64 + 128 * i, 68); g.scale(.9, 1); g.fillText(s, 0, 0); g.restore(); }); const t = new T.CanvasTexture(c); t.flipY = false; t.anisotropy = 8; return t; }
 const f1 = v => v.toFixed(5), BG = a => `vec3(${f1(BOLGE[a].x)},${f1(BOLGE[a].z)},${f1(BOLGE[a].s)})`;
@@ -158,13 +164,22 @@ uniform float uN,uK,uAlt;varying vec3 vR;varying float vH;
 float bl(sampler2D t,vec2 w,vec3 b,int n){vec2 u=clamp((w-b.xy+b.z)/(2.*b.z)*float(n-1),0.,float(n)-1.001);ivec2 i=ivec2(u);vec2 f=u-vec2(i);
  return mix(mix(texelFetch(t,i,0).r,texelFetch(t,i+ivec2(1,0),0).r,f.x),mix(texelFetch(t,i+ivec2(0,1),0).r,texelFetch(t,i+ivec2(1,1),0).r,f.x),f.y);}
 #ifdef TEK
+#ifdef ALANLI
+uniform sampler2D uAlH;uniform vec4 uAlB;uniform float uAlF;
+float yuk(vec2 w){vec2 a=abs(w-uAlB.xy);return bl(uH,w,uB.xyz,int(uB.w))+(max(a.x,a.y)<uAlB.z?bl(uAlH,w,uAlB.xyz,int(uAlB.w)):0.);}
+#else
 float yuk(vec2 w){return bl(uH,w,uB.xyz,int(uB.w));}
+#endif
 #else
 float ic(vec2 w,vec3 b){vec2 a=abs(w-b.xy)/b.z;return smoothstep(1.,.965,max(a.x,a.y));}
 float yuk(vec2 w){float a=ic(w,${BG('ic')});if(a>=1.)return bl(h_ic,w,${BG('ic')},1281);float k=ic(w,${BG('kap')});if(k>=1.)return bl(h_kap,w,${BG('kap')},641);float y=ic(w,${BG('yah')});if(y>=1.)return bl(h_yah,w,${BG('yah')},1345);
  float d=bl(h_dis,w,${BG('dis')},1025);if(a>0.)d=mix(d,bl(h_ic,w,${BG('ic')},1281),a);if(k>0.)d=mix(d,bl(h_kap,w,${BG('kap')},641),k);if(y>0.)d=mix(d,bl(h_yah,w,${BG('yah')},1345),y);return d;}
 #endif
-void main(){float s=aYer.z,ad=s/uN;vec2 g=position.xy,r=aYer.xy+g*s;float d=length(vec3(r,uAlt)),m=clamp((d/(s*uK)-1.5)/.42,0.,1.);
+void main(){float s=aYer.z,ad=s/uN;vec2 g=position.xy,r=aYer.xy+g*s;float d=length(vec3(r,uAlt)),kk=uK;
+#ifdef ALANLI
+ {vec2 a=abs(r+uKam.xz-uAlB.xy)/uAlB.z;kk*=mix(uAlF,1.,smoothstep(.92,.99,max(a.x,a.y)));}
+#endif
+ float m=clamp((d/(s*kk)-1.5)/.42,0.,1.);
  vec2 o=step(.25,fract(floor(g*uN+.5)*.5));r-=o*ad*m;float h=yuk(r+uKam.xz);vH=h;vR=vec3(r.x,h-uKam.y,r.y);vec3 q=vR;q.y-=dot(r,r)/12742000.;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*q,1.);}`;
 const AF = GLSL + KGLSL + `
 varying vec3 vR;varying float vH;
@@ -172,6 +187,9 @@ varying vec3 vR;varying float vH;
 uniform sampler2D uS,uYn;uniform vec4 uB;uniform float uLod;
 #else
 uniform sampler2D s_ic,s_kap,s_yah,s_dis,n_ic,n_kap,n_yah,n_dis;
+#endif
+#ifdef ALANLI
+uniform sampler2D uAlN;uniform vec4 uAlB;
 #endif
 #ifdef EK
 uniform sampler2D uPist,uYol;
@@ -212,6 +230,10 @@ void main(){vec2 w=vR.xz+uKam.xz;float d=length(vR);vec2 dx=dFdx(w),dy=dFdy(w);v
  vec3 N=vec3(n.r*2.-1.,0.,n.g*2.-1.);N.y=sqrt(max(.04,1.-dot(N.xz,N.xz)));float su=smoothstep(.30,.16,n.b),ao=max(n.b,su),gol=n.a,eg=1.-N.y;
 #if !defined(DIS)&&!defined(COK)
  al=clamp(al+(al-bl)*.5*exp(-d/6000.)*smoothstep(8000.,6000.,d),al*.65,al*1.22);
+#endif
+#ifdef ALANLI
+ {vec4 a=texture2D(uAlN,((w-uAlB.xy+uAlB.z)/(2.*uAlB.z)*(uAlB.w-1.)+.5)/uAlB.w);vec2 e=(a.rg*255.-127.5)/127.*1.2;N=normalize(vec3(N.x/N.y-e.x,1.,N.z/N.y-e.y));gol*=a.a;eg=1.-N.y;ao*=.72+.28*a.a;
+  float t=a.b*smoothstep(.15,.6,a.b+(e1.b-.5)*.5+(e2.g-.5)*.4);al=mix(al,vec3(.255,.196,.135)*(.72+.5*e2.b),t*.88);}
 #endif
  float yesil=clamp((al.g-max(al.r,al.b)*.96)*14.,0.,1.);
  al*=mix(1.,.62+.76*e2.b,yo*.8)*(.88+.24*e3.a);

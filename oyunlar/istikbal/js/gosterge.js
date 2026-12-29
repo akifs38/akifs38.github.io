@@ -2,9 +2,9 @@
    Ucuz tutmak için: gölge bulanıklığı yok, yazılar koyu levha üstünde, serbest çizgiler iki kez (altta koyu ve kalın). Değişmeyen parçalar (levha, birimler, pusula bandı)
    ayrı tuvale bir kez çizilir; harita saniyede 12 kez yenilenir. Bir görev O.hudYok = 1 yazarsa gösterge hiç çizilmez, yalnız görevin kendi hud'u kalır. */
 import * as T from '../lib/three.module.min.js';
-import { FILO } from './filo.js?v=9';
-import { haritaCiz } from './kokpit.js?v=9';
-import { kmh, yonu } from './gorev.js?v=9';
+import { FILO } from './filo.js?v=10';
+import { haritaCiz } from './kokpit.js?v=10';
+import { kmh, yonu } from './gorev.js?v=10';
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = () => new T.Vector3, AD = '"Saira Semi Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif', LEVHA = '#0a1b30b8', KOYU = '#06111eb0', KIRMIZI = '#ff4136', BUZ = '#dbe6ee', ES = '#7fd4ff';
 let g, W, H, s, C, gp, L = null, yaziNo = 0, temiz = false; const pv = new T.Matrix4, qi = new T.Quaternion, q4 = new T.Vector4, v1 = V(), v2 = V(), az = matchMedia('(prefers-reduced-motion:reduce)');
 const tuval = (w, h, d) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * d); c.height = Math.ceil(h * d); const b = c.getContext('2d'); b.scale(d, d); return [c, b]; };
@@ -80,4 +80,4 @@ const YZ = [];
 function bitir() { g.globalAlpha = 1; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.shadowBlur = 0; g.lineWidth = 1; g.fillStyle = g.strokeStyle = '#fff'; }
 /* web yazı tipi sonradan gelirse değişmeyen parçalar yeniden çizilir */
 document.fonts?.addEventListener?.('loadingdone', () => yaziNo++);
-const Ey = { s: 0, r: 0, u: 0 }; { const e = document.createElement('div'); e.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)'; document.body.append(e); const o = () => { const c = getComputedStyle(e); Ey.s = parseFloat(c.paddingLeft) || 0; Ey.r = parseFloat(c.paddingRight) || 0; Ey.u = parseFloat(c.paddingTop) || 0; }; o(); addEventListener('resize', () => setTimeout(o, 60)); }
+export const Ey = { s: 0, r: 0, u: 0, a: 0 }; { const e = document.createElement('div'); e.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)'; document.body.append(e); const o = () => { const c = getComputedStyle(e); Ey.s = parseFloat(c.paddingLeft) || 0; Ey.r = parseFloat(c.paddingRight) || 0; Ey.u = parseFloat(c.paddingTop) || 0; Ey.a = parseFloat(c.paddingBottom) || 0; }; o(); addEventListener('resize', () => setTimeout(o, 60)); }
