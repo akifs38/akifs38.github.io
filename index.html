@@ -3,8 +3,8 @@
 <title>Otomasyon Akademi: PLC, kumanda, pnömatik ve robot eğitimi, oyunlar, araçlar</title>
 <meta name="description" content="Kumanda devresini kablola, merdiven programını yaz, silindiri sür, robotu programla. Yanında oyunlar ve işe yarayan araçlar. Telefonda ve bilgisayarda, tarayıcıda çalışır. Üyelik yok.">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://otomasyonakademi.com/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/"><meta property="og:title" content="Otomasyon Akademi"><meta property="og:description" content="Eğitim, oyunlar ve araçlar. Tarayıcıda açılır."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/ana/giris.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="gorsel/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="gorsel/ikon-180.png"><link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website"><meta property="og:url" content="https://otomasyonakademi.com/"><meta property="og:title" content="Otomasyon Akademi"><meta property="og:description" content="Eğitim, oyunlar ve araçlar. Tarayıcıda açılır."><meta property="og:image" content="https://otomasyonakademi.com/gorsel/ana/giris.png?v=11"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="gorsel/ikon.svg?v=11" type="image/svg+xml"><link rel="apple-touch-icon" href="gorsel/ikon-180.png?v=11"><link rel="manifest" href="manifest.json">
 <link rel="preload" href="yazi/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="yazi/yazi.css">
 <script>/* eski bağlantılar: /?tab=plc ve /#atolye gibi */(function(){var t=new URLSearchParams(location.search).get('tab'),y=t?'egitim/#'+({plc:'plc',pneum:'hava',bench:'kumanda',robot:'robot'}[t]||''):{'#atolye':'araclar/','#oyunlar':'oyunlar/','#istikbal':'oyunlar/istikbal/','#futbol':'oyunlar/frikik/','#simulasyonlar':'egitim/','#kutuphane':'egitim/#ders'}[location.hash];if(y)location.replace(y)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Otomasyon Akademi","url":"https://otomasyonakademi.com/","inLanguage":"tr"}</script>
@@ -14,7 +14,11 @@
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{height:100%;background:#fff;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#11151c;font:400 17px/1.35 Barlow,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) max(var(--ara),env(safe-area-inset-right)) max(var(--ara),env(safe-area-inset-bottom)) max(var(--ara),env(safe-area-inset-left))}
-header{display:flex;align-items:center;gap:10px;height:56px;padding-inline:8px;flex:none}header img{border-radius:7px}
+header{display:flex;align-items:center;gap:10px;height:56px;padding-inline:8px;flex:none}#logo{flex:none;border-radius:8.3px;overflow:hidden}
+/* logo bir robot tutucu: açılışta parçayı alır, kapanınca A harfi olur */
+#l1,#l2{transform-origin:50px 28px}#l1{animation:ls 1.5s .25s var(--ease) both}#l2{animation:lg 1.5s .25s var(--ease) both}#lp{animation:lp 1.5s .25s var(--ease) both}
+@keyframes ls{0%{transform:none}35%,60%{transform:rotate(13deg)}100%{transform:none}}@keyframes lg{0%{transform:none}35%,60%{transform:rotate(-13deg)}100%{transform:none}}@keyframes lp{0%,30%{transform:translateY(50px)}60%,100%{transform:none}}
+#not{margin-left:auto;height:44px;display:flex;align-items:center;padding:0 10px;color:#11151c;font-weight:600;text-decoration:none}#not[hidden]{display:none}
 h1{margin:0;font:600 19px/1 Barlow,sans-serif;letter-spacing:-.01em}
 main{flex:1;display:flex;flex-direction:column;gap:var(--ara)}
 .k{position:relative;isolation:isolate;flex:1 1 0;min-height:148px;overflow:hidden;border-radius:26px;padding:20px 22px;color:#fff;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:flex-grow .5s var(--ease),transform .18s var(--ease)}
@@ -43,7 +47,8 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--ara)}
 @keyframes k2{0%,12%{opacity:0}12.500%,100%{opacity:1}}@keyframes k3{0%,24.500%{opacity:0}25%,100%{opacity:1}}@keyframes k4{0%,37%{opacity:0}37.500%,100%{opacity:1}}@keyframes k5{0%,49.500%{opacity:0}50%,100%{opacity:1}}@keyframes k6{0%,62%{opacity:0}62.500%,100%{opacity:1}}@keyframes k7{0%,74.500%{opacity:0}75%,100%{opacity:1}}@keyframes k8{0%,87%{opacity:0}87.500%,100%{opacity:1}}}
 </style></head>
 <body>
-<header><img src="gorsel/ikon.svg" width="30" height="30" alt=""><h1>Otomasyon Akademi</h1></header>
+<header><svg id="logo" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#2145e6"/><rect id="lp" x="38.5" y="58" width="23" height="23" rx="4" fill="#ffc437"/><g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"><path id="l1" d="M50 28L23 80"/><path id="l2" d="M50 28L77 80"/></g><circle cx="50" cy="27" r="14" fill="#ff8a1f"/><circle cx="50" cy="27" r="5.2" fill="#2145e6"/></svg><h1>Otomasyon Akademi</h1><a id="not" href="notlar/" hidden>Notlar</a></header>
+<script>try{if(localStorage.getItem("oa.not")==="1")document.getElementById("not").hidden=false}catch(e){}</script>
 <main>
 <a class="k" id="e" href="egitim/"><strong>Eğitim</strong><span>Kumanda, PLC, pnömatik, robot</span>
 <svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M-900 352H1200V520H-900z" fill="#1832ad"/><path d="M64 352V326H190V352" fill="#1832ad"/><path d="M262 352L274 306H336L348 352z" fill="#0c1a5e"/>

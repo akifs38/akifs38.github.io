@@ -10,7 +10,8 @@
   "lang": "tr",
   "icons": [
     { "src": "/gorsel/ikon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/gorsel/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/gorsel/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/gorsel/ikon-maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     { "name": "Kumanda", "url": "/egitim/#kumanda" },

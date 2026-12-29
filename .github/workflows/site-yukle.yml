@@ -19,6 +19,7 @@ on:
       - 'eski/**'
       - '3b/**'
       - 'araclar/**'
+      - 'notlar/**'
       - 'kuslar/**'
       - 'kimlik/**'
       - 'kapmaca/**'
