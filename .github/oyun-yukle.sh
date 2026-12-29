@@ -5,13 +5,30 @@
 set -euo pipefail
 SITE=${SITE:-https://otomasyonakademi.com/oyunlar}
 if [ -z "${FTP_SUNUCU:-}" ] || [ -z "${FTP_KULLANICI:-}" ] || [ -z "${FTP_SIFRE:-}" ]; then echo "::notice::FTP bilgileri henüz girilmemiş, yükleme atlandı."; exit 0; fi
-SUNUCU=${FTP_SUNUCU#ftp://}; SUNUCU=${SUNUCU%%/*}
+kirp() { printf '%s' "$1" | tr -d '\r\n\t ' ; }
+SUNUCU=$(kirp "$FTP_SUNUCU"); SUNUCU=${SUNUCU#*://}; SUNUCU=${SUNUCU#*@}; SUNUCU=${SUNUCU%%/*}
+[[ $SUNUCU == *:21 ]] && SUNUCU=${SUNUCU%:21}
+KENDI=${SITE#*://}; KENDI=${KENDI%%/*}; KENDI=${FTP_YEDEK:-${KENDI%%:*}}
 AYAR=$(mktemp); chmod 600 "$AYAR"; trap 'rm -f "$AYAR" "$AYAR.c"' EXIT
-k() { printf '%s' "$1" | sed 's/[\\"]/\\&/g'; }
-printf 'user = "%s:%s"\n' "$(k "$FTP_KULLANICI")" "$(k "$FTP_SIFRE")" > "$AYAR"
+k() { printf '%s' "$1" | tr -d '\r\n' | sed 's/[\\"]/\\&/g'; }
+printf 'user = "%s:%s"\n' "$(k "$(kirp "$FTP_KULLANICI")")" "$(k "$FTP_SIFRE")" > "$AYAR"
 ftp() { curl -sS --ssl-reqd --connect-timeout 20 --max-time 300 --retry 2 ${CURL_EK:-} -K "$AYAR" "$@"; }
 
-L=$(ftp -l "ftp://$SUNUCU/" | tr -d '\r') || { echo "::error::FTP'ye bağlanılamadı. Sunucu adresini, kullanıcı adını ve şifreyi kontrol et."; exit 1; }
+# Yazılan ad bulunamaz, cevap vermez ya da sertifikası tutmazsa sitenin kendi adı denenir. Sertifika denetimi hiç kapatılmaz.
+L=; R=1
+for h in "$SUNUCU" "$KENDI"; do
+  R=0; L=$(ftp -l "ftp://$h/") || R=$?
+  L=$(tr -d '\r' <<< "$L"); SUNUCU=$h
+  case $R in 0|67) break;; esac
+  echo "::notice::Sunucu denemesi olmadı (curl $R)."
+done
+case $R in
+  0) ;;
+  67) echo "::error::Sunucu bulundu ama kullanıcı adı ya da şifre kabul edilmedi."; exit 1;;
+  6) echo "::error::FTP sunucusunun adı bulunamadı."; exit 1;;
+  60|35) echo "::error::Sunucunun sertifikası bu adla tutmuyor. Hiçbir şey yüklenmedi."; exit 1;;
+  *) echo "::error::FTP sunucusu cevap vermiyor (curl $R)."; exit 1;;
+esac
 for f in index.php istikbal frikik; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı oyunlar klasörüne açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; }; done
 if grep -qxE '(\./)?(index\.html|sw\.js)' <<< "$L"; then echo "::error::FTP hesabı bütün siteye açılıyor. Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; fi
 
