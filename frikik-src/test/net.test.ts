@@ -8,7 +8,7 @@ import { Hub, type Wire } from '../src/shared/net/Hub.ts';
 import { Predictor } from '../src/shared/net/Predictor.ts';
 import { decodeInputs, encodeInputs, type ClientMsg, type InputRow, type OnlineMode, PROTOCOL, type ServerMsg, SnapshotDecoder, SnapshotEncoder } from '../src/shared/net/protocol.ts';
 import { challengeStep, replayChallenge } from '../src/shared/sim/Challenge.ts';
-import { noInput } from '../src/shared/sim/MatchSim.ts';
+import { type MatchSim, noInput } from '../src/shared/sim/MatchSim.ts';
 import { SetPieceSim } from '../src/shared/sim/SetPieceSim.ts';
 import { overWall } from './lib/aim.ts';
 
@@ -19,9 +19,9 @@ test('wire formats', () => {
 
 /** two players on a simulated network: virtual time, delay, jitter */
 class Bot {
-  id = ''; msgs: ServerMsg[] = []; p: Predictor | null = null; you: 0 | 1 = 0; shooter = -1; mode: OnlineMode = 'duel'; result: Extract<ServerMsg, { t: 'end' }> | null = null; reports = 0; room = ''; end!: ReturnType<Hub['connect']>; dead = false; token = ''; err: number[] = []; aimAt = Infinity; spot = { x: 0, z: 20, wall: 0 }; wall = 0;
+  id = ''; msgs: ServerMsg[] = []; p: Predictor | null = null; you: 0 | 1 = 0; shooter = -1; mode: OnlineMode = 'duel'; result: Extract<ServerMsg, { t: 'end' }> | null = null; reports = 0; room = ''; end!: ReturnType<Hub['connect']>; dead = false; /** share of snapshots the line throws away */ busy = 0; token = ''; err: number[] = []; aimAt = Infinity; spot = { x: 0, z: 20, wall: 0 }; wall = 0;
   constructor(readonly net: Net, readonly name: string, readonly skill: (b: Bot) => InputRow) { this.link(); }
-  link(token?: string): void { this.dead = false; const bot = this, wire: Wire = { send: m => net(() => bot.on(m)), sendBin: b => net(() => bot.bin(b)), close: () => { } }, n = this.net; function net(f: () => void): void { n.later(() => { if (!bot.dead) f(); }); } this.end = this.net.hub.connect(wire); const e = this.end; this.send = m => this.net.later(() => e.message(JSON.parse(JSON.stringify(m)))); this.send({ t: 'hello', v: PROTOCOL, name: this.name, token }); }
+  link(token?: string): void { this.dead = false; const bot = this, wire: Wire = { send: m => net(() => bot.on(m)), sendBin: b => { if (bot.busy > 0 && bot.net.r.next() < bot.busy) return false; net(() => bot.bin(b)); return true; }, close: () => { } }, n = this.net; function net(f: () => void): void { n.later(() => { if (!bot.dead) f(); }); } this.end = this.net.hub.connect(wire); const e = this.end; this.send = m => this.net.later(() => e.message(JSON.parse(JSON.stringify(m)))); this.send({ t: 'hello', v: PROTOCOL, name: this.name, token }); }
   send!: (m: ClientMsg) => void;
   on(m: ServerMsg): void {
     this.msgs.push(m); if (m.t === 'welcome') { this.id = m.id; this.token = m.token; } if (m.t === 'room') this.room = m.room?.code ?? ''; if (m.t === 'pong') this.p?.pong(m.c, m.tick, this.net.ms); if (m.t === 'report') this.reports++; if (m.t === 'end') this.result = m;
@@ -32,10 +32,10 @@ class Bot {
   bin(b: ArrayBuffer): void { if (!this.p) return; const s = this.p.net.sim, x = s.ball.p.x, z = s.ball.p.z; this.p.snapshot(b, this.net.ms); this.err.push(Math.hypot(s.ball.p.x - x, s.ball.p.z - z)); }
   frame(): void { if (this.dead) return; if (this.net.n % 20 === 0) this.send({ t: 'ping', c: this.net.ms, rtt: this.p?.rtt ?? 0 }); if (this.shooter === this.you && this.net.ms > this.aimAt) { this.aimAt = Infinity; const r = this.net.r, side = r.next() < 0.5 ? -1 : 1; this.send({ t: 'shot', s: SetPieceSim.encode(overWall(this.spot, side * r.range(2.4, 3.2), r.range(0.8, 2), this.mode === 'penalty' ? 'placed' : 'curve', side * 0.6)) }); } this.p?.advance(this.net.ms, () => this.skill(this)); }
 }
-class Net { hub = new Hub({ random: () => this.r.next() }); ms = 1000; n = 0; r = new Rng(12); private q: { at: number; f: () => void }[] = []; bots: Bot[] = []; private lastAt = 0;
+class Net { hub = new Hub({ random: () => this.r.next() }); ms = 1000; n = 0; r = new Rng(12); private q: { at: number; f: () => void }[] = []; bots: Bot[] = []; private lastAt = 0; /** the page that runs the game stands still until then */ asleep = 0;
   constructor(public delay: number, public jitter: number) { }
   later(f: () => void): void { const at = Math.max(this.lastAt, this.ms + this.delay + this.r.next() * this.jitter); this.lastAt = at; this.q.push({ at, f }); }
-  run(ms: number, until?: () => boolean): void { const end = this.ms + ms; while (this.ms < end) { this.ms += 1000 / 60; this.n++; while (this.q[0] && this.q[0].at <= this.ms) this.q.shift()!.f(); this.hub.step(); for (const b of this.bots) b.frame(); if (until?.()) return; } } }
+  run(ms: number, until?: () => boolean): void { const end = this.ms + ms; while (this.ms < end) { this.ms += 1000 / 60; this.n++; while (this.q[0] && this.q[0].at <= this.ms) this.q.shift()!.f(); if (this.ms >= this.asleep) this.hub.step(); for (const b of this.bots) b.frame(); if (until?.()) return; } } }
 const keeper = (b: Bot): InputRow => { const s = b.p!.net.sim as SetPieceSim; if (b.shooter === b.you || s.phase !== 2) return keeperToRow({ x: 0, z: 0, dive: null }); const B = s.ball, t = B.p.z / -B.v.z; if (t > 0 && t < 0.55 && s.keeper.mode === 0) return keeperToRow({ x: 0, z: 0, dive: { x: B.p.x + B.v.x * t, y: Math.max(0.2, B.p.y + B.v.y * t - 4.9 * t * t) } }); return keeperToRow({ x: Math.sign(B.p.x + B.v.x * t - s.keeper.x) * 0.5, z: 0, dive: null }); };
 const runner = (b: Bot): InputRow => { const m = b.p!.net.sim; if (m instanceof SetPieceSim) return [0, 0, 0, 0, 0]; const p = m.players[m.active[b.you]]!, B = m.ball.p, own = m.owner === p.id, d = Math.hypot(B.x - p.x, B.z - p.z) || 1, gz = m.target(b.you), near = Math.abs(gz - p.z) < 14; return matchToRow({ ...noInput(), mx: own ? -p.x * 0.05 : (B.x - p.x) / d, mz: own ? Math.sign(gz) : (B.z - p.z) / d, sprint: !own, shoot: own && near && m.tick % 50 < 25, tackle: !own && d < 1.1 && m.tick % 45 < 3 }); };
 const pair = (net: Net, f: (b: Bot) => InputRow): [Bot, Bot] => { const L: [Bot, Bot] = [new Bot(net, 'Bir', f), new Bot(net, 'İki', f)]; net.bots = L; net.run(1600); return L; };
@@ -47,6 +47,23 @@ for (const [delay, jitter] of [[20, 5], [60, 30], [160, 80]] as const) test(`due
 });
 test('penalty shoot-out ends when it is decided', () => { const net = new Net(30, 10), [a, b] = pair(net, keeper); a.send({ t: 'create', mode: 'penalty' }); net.run(300); b.send({ t: 'join', code: a.room.toLowerCase() }); net.run(300); a.send({ t: 'start' }); net.run(200); assert.ok(a.msgs.some(m => m.t === 'error' && m.code === 'notready')); b.send({ t: 'ready', on: true }); net.run(200); a.send({ t: 'start' }); net.run(400000, () => !!b.result); const r = b.result!.result; console.log(`   ${r.score.join(' : ')} after ${r.tally.map(t => t.shots)} shots, saves ${r.tally.map(t => t.saves)}`); assert.notEqual(r.winner, -1); });
 for (const [delay, jitter] of [[25, 10], [120, 60]] as const) test(`1 v 1 at ${delay * 2} ms`, () => { const net = new Net(delay, jitter), [a, b] = pair(net, runner); a.send({ t: 'quick', mode: 'match' }); net.run(300); b.send({ t: 'quick', mode: 'match' }); net.run(420000, () => !!a.result); const r = a.result!.result, own = a.err.filter(e => e > 0.3).length; console.log(`   score ${r.score.join(' : ')}, shots ${r.match!.map(m => m.shots)}, lead ${a.p!.lead}, ball corrections over 30 cm: ${own} of ${a.err.length}, ${(a.p!.bytes / net.ms * 1000).toFixed(0)} B/s`); assert.deepEqual(r.score, b.result!.result.score); assert.ok(own / a.err.length < (delay > 100 ? 0.3 : 0.12)); });
+// the goalkeeper's steps reach the authority a little after they were made, so it goes back and plays again: the shot has to be in there
+const restless = (b: Bot): InputRow => { const s = b.p!.net.sim as SetPieceSim; return b.shooter !== b.you && s.phase < 2 ? keeperToRow({ x: Math.floor(s.tick / 9) % 2 ? 0.8 : -0.8, z: 0, dive: null }) : keeper(b); };
+for (const [delay, jitter] of [[5, 2], [60, 30], [160, 80]] as const) test(`no shot is lost to a restless goalkeeper at ${delay * 2} ms`, () => {
+  let shots = 0; for (let k = 0; k < 3; k++) { const net = new Net(delay, jitter); for (let i = 0; i < k * 7; i++) net.r.next(); const [a, b] = pair(net, restless); a.send({ t: 'invite', to: b.id, mode: 'duel' }); net.run(900); const i = b.msgs.find(m => m.t === 'invited') as Extract<ServerMsg, { t: 'invited' }>; b.send({ t: 'answer', id: i.id, yes: true }); net.run(400000, () => !!a.result && !!b.result); assert.ok(a.result); for (const m of a.msgs) if (m.t === 'report') { shots++; assert.notEqual(m.r.outcome, 'timeout'); } } assert.ok(shots >= 30);
+});
+const kickOff = (net: Net, a: Bot, b: Bot): void => { a.send({ t: 'create', mode: 'match' }); net.run(1500); b.send({ t: 'join', code: a.room }); net.run(1500); b.send({ t: 'ready', on: true }); net.run(1500); a.send({ t: 'start' }); net.run(1500); assert.ok(a.p && b.p); };
+test('the men keep running after the page that runs the game stood still', () => {
+  const net = new Net(60, 30), [a, b] = pair(net, runner); kickOff(net, a, b); net.run(6000); const s = [...net.hub.rooms.values()][0]!.session!;
+  net.asleep = net.ms + 4000; net.run(4000); net.run(1200); const t0 = s.net!.tick, gap = [a, b].map(q => q.p!.net.tick - t0); // a rewind of twelve ticks covers what arrives late
+  assert.ok(gap.every(g => g > -12 && g < 30), `ticks ahead ${gap}`);
+  let far = 0, n = 0; for (let k = 0; k < 300; k++) { net.run(17); const m = s.net!.sim as MatchSim; if (m.phase !== 1) continue; n++; if (m.players[m.active[1]]!.speed < 0.6) far++; } assert.ok(far < n * 0.35, `the steered man stood still in ${far} of ${n} ticks`);
+});
+test('a busy line that throws snapshots away does not leave a wrong picture', () => { const net = new Net(60, 30), [a, b] = pair(net, runner); kickOff(net, a, b); b.busy = 0.4; net.run(20000); b.busy = 0; net.run(500); b.err.length = 0; net.run(5000); const L = [...b.err].sort((x, y) => x - y), mid = L[L.length >> 1]!; assert.ok(L.length > 60 && mid < 0.4, `median ${mid.toFixed(2)} m`); });
+test('a hidden page makes the game wait, but not for ever', () => {
+  const net = new Net(30, 10), [a, b] = pair(net, runner); kickOff(net, a, b); const s = [...net.hub.rooms.values()][0]!.session!; b.send({ t: 'away', on: true }); net.run(300); const t = s.net!.tick; net.run(3000); assert.equal(s.net!.tick, t); b.send({ t: 'away', on: false }); net.run(1500); assert.ok(s.net!.tick > t + 50);
+  b.send({ t: 'away', on: true }); net.run(26000); assert.ok(!s.paused); const u = s.net!.tick; b.send({ t: 'away', on: false }); b.send({ t: 'away', on: true }); net.run(2000); assert.ok(s.net!.tick > u + 60);
+});
 test('a dropped player comes back to the same game, an absent one loses', () => {
   const net = new Net(30, 10), [a, b] = pair(net, runner); a.send({ t: 'quick', mode: 'match' }); net.run(300); b.send({ t: 'quick', mode: 'match' }); net.run(9000); b.dead = true; b.end.closed(); net.run(4000); assert.ok(a.msgs.some(m => m.t === 'event' && m.k === 'pause')); const t = a.p!.net.tick; b.p = null; b.link(b.token); net.run(3000); assert.ok(b.p && a.msgs.some(m => m.t === 'event' && m.k === 'resume')); assert.ok(a.p!.net.tick > t); const s = net.hub.rooms.values().next().value!.session!; assert.ok(Math.abs((b.p as Predictor).net.tick - s.net.tick) < 40);
   b.dead = true; b.end.closed(); net.run(30000, () => !!a.result); assert.equal(a.result!.result.reason, 'left'); assert.equal(a.result!.result.winner, 0); net.run(500); assert.equal(net.hub.members.size, 1);

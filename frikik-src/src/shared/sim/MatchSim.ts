@@ -8,8 +8,8 @@ import { PassingSystem } from '../systems/PassingSystem.ts';
 import { Act, ACT_HIT, PlayerController, type PlayerInput } from '../systems/PlayerController.ts';
 import { applyLaunch, kick, type ShotCommand } from '../systems/ShootingSystem.ts';
 
-export interface MatchInput extends PlayerInput { /** held to charge, released to shoot */ shoot: boolean; pass: boolean; through: boolean; tackle: boolean; slide: boolean; swap: boolean; jump: boolean }
-export const noInput = (): MatchInput => ({ mx: 0, mz: 0, sprint: false, control: false, ax: NaN, az: NaN, shoot: false, pass: false, through: false, tackle: false, slide: false, swap: false, jump: false });
+export interface MatchInput extends PlayerInput { /** held to charge, released to shoot */ shoot: boolean; pass: boolean; through: boolean; tackle: boolean; slide: boolean; swap: boolean; jump: boolean; /** held: the steered man runs at the ball and goes for it, his team-mate joins in */ press: boolean }
+export const noInput = (): MatchInput => ({ mx: 0, mz: 0, sprint: false, control: false, ax: NaN, az: NaN, shoot: false, pass: false, through: false, tackle: false, slide: false, swap: false, jump: false, press: false });
 export type Side = 'human' | 'ai' | 'none';
 export interface MatchConfig { seed: number; seconds: number; level: Level; /** who steers each team */ sides: [Side, Side]; perTeam: number; keepers: [boolean, boolean]; /** practice: no clock, no kick-offs, ball comes back */ practice?: boolean }
 export const MPhase = { Kickoff: 0, Play: 1, Goal: 2, Restart: 3, End: 4 } as const;
@@ -23,7 +23,7 @@ export class MatchSim {
   score: [number, number] = [0, 0]; clock: number; phase: number = MPhase.Kickoff; t = 0; tick = 0; rng: Rng; kickoff = 0; golden = 0;
   /** steered player of each team */ active: [number, number] = [0, 0]; owner = -1; lastTouch = -1; charge: [number, number] = [0, 0]; held = -1; heldT = 0;
   stats: [TeamStats, TeamStats]; on: ((e: MatchEvent) => void) | null = null;
-  private prev: [number, number] = [0, 0]; private pend: [number, number, number, number, number][] = []; private bodies: Capsule[] = []; private all: Capsule[] = []; private shotTeam = -1; private shotOn = 0; private stuck = 0; private rest: [number, number] = [0, 0]; private readonly grip = v3(); private aiT: number[] = []; private aiD: number[] = [];
+  private prev: [number, number] = [0, 0]; private pend: [number, number, number, number, number][] = []; private bodies: Capsule[] = []; private all: Capsule[] = []; private shotTeam = -1; private shotOn = 0; private stuck = 0; private rest: [number, number] = [0, 0]; private readonly grip = v3(); private aiT: number[] = []; private aiD: number[] = []; /** the team is told to press, this tick */ private hunt: [boolean, boolean] = [false, false];
 
   constructor(readonly cfg: MatchConfig) {
     const hz = ARENA.l / 2; this.goals = [{ z: hz, dir: -1, size: SMALL_GOAL }, { z: -hz, dir: 1, size: SMALL_GOAL }]; this.engine.goals = [...this.goals]; this.engine.boards = { hx: ARENA.w / 2, hz, h: ARENA.wall }; this.rng = new Rng(cfg.seed); this.clock = cfg.seconds;
@@ -51,8 +51,8 @@ export class MatchSim {
     if (this.phase === MPhase.Play && !this.cfg.practice) { this.clock = Math.max(0, this.clock - DT); if (this.clock <= 0 && !this.golden && this.held < 0) { if (this.score[0] === this.score[1]) { this.golden = 1; this.clock = 0; } else this.finish(); } else if (this.golden && this.t > 90) this.finish(); }
     for (let t = 0; t < 2; t++) {
       const h = inputs[t], L = this.team(t); if (!L.length) continue; const human = this.cfg.sides[t] === 'human';
-      if (human) this.choose(t, h ?? noInput());
-      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.clean(h) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); if (this.phase === MPhase.Kickoff && p.team !== this.kickoff && !this.cfg.practice) { /* outside the circle until the ball is in play */ const d = Math.hypot(p.x, p.z); if (d < 4.2) { const k = 4.2 / (d || 1); p.x *= k; p.z = d ? p.z * k : this.target(p.team) < 0 ? 4.2 : -4.2; } } }
+      if (human) this.choose(t, h ?? noInput()); this.hunt[t] = human && !!h?.press && this.held < 0 && this.players[this.owner]?.team !== t;
+      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.chase(p, this.clean(h)) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); if (this.phase === MPhase.Kickoff && p.team !== this.kickoff && !this.cfg.practice) { /* outside the circle until the ball is in play */ const d = Math.hypot(p.x, p.z); if (d < 4.2) { const k = 4.2 / (d || 1); p.x *= k; p.z = d ? p.z * k : this.target(p.team) < 0 ? 4.2 : -4.2; } } }
       if (!human) this.active[t] = this.nearest(L).id;
     }
     this.separate(); this.colliders(); this.keep(live); this.resolvePending(live);
@@ -68,14 +68,16 @@ export class MatchSim {
   private choose(t: number, i: MatchInput): void {
     const bits = (i.swap ? 1 : 0), was = this.prev[t]! & 1, L = this.team(t), o = this.players[this.owner]; if (o && o.team === t) this.active[t] = o.id;
     else if (bits && !was && L.length > 1) { const s = L.filter(p => p.id !== this.active[t]); this.active[t] = this.nearest(s).id; }
+    // a press starts with the man who can get there, unless the steered one is already on the ball
+    else if (i.press && !(this.prev[t]! & 128) && L.length > 1) { const a = this.players[this.active[t]!]!, q = this.nearest(L), d = (p: PlayerController): number => Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z); if (q !== a && d(a) > 2 && d(a) - d(q) > 1.5) this.active[t] = q.id; }
   }
 
   private buttons(p: PlayerController, i: MatchInput, t: number): void {
-    if (t < 0) return; const was = this.prev[t]!, now = (i.swap ? 1 : 0) | (i.shoot ? 2 : 0) | (i.pass ? 4 : 0) | (i.through ? 8 : 0) | (i.tackle ? 16 : 0) | (i.slide ? 32 : 0) | (i.jump ? 64 : 0), down = now & ~was, up = was & ~now; this.prev[t] = now;
+    if (t < 0) return; const was = this.prev[t]!, now = (i.swap ? 1 : 0) | (i.shoot ? 2 : 0) | (i.pass ? 4 : 0) | (i.through ? 8 : 0) | (i.tackle ? 16 : 0) | (i.slide ? 32 : 0) | (i.jump ? 64 : 0) | (i.press ? 128 : 0), down = now & ~was, up = was & ~now; this.prev[t] = now;
     const near = this.owner === p.id || BallController.reachable(p, this.ball, 0.5), dir = Number.isFinite(i.ax) && Number.isFinite(i.az) ? Math.atan2(i.ax - p.x, i.az - p.z) : Math.hypot(i.mx, i.mz) > 0.2 ? Math.atan2(i.mx, i.mz) : p.face;
     if (i.shoot) this.charge[t] = Math.min(1, this.charge[t]! + DT / CHARGE); if (up & 2) { if (near && p.free) this.queue(p, Act.Kick, dir, Math.max(0.12, this.charge[t]!)); this.charge[t] = 0; } if (!i.shoot && !(up & 2)) this.charge[t] = 0;
     if (near && p.free && down & 4) this.queue(p, Act.Pass, dir, 0); if (near && p.free && down & 8) this.queue(p, Act.Pass, dir, 1);
-    if (this.owner !== p.id && p.free) { if (down & 32 && p.speed > 2) this.lunge(p, Act.Slide); else if (down & 16) this.lunge(p, Act.Tackle); if (down & 64) { p.jump(); } }
+    if (this.owner !== p.id && p.free) { if (down & 32 && p.speed > 2) this.lunge(p, Act.Slide); else if (down & 16 && !(i.press && Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z) > 2)) { this.lunge(p, Act.Tackle); this.aiT[p.id] = 0.7; } if (down & 64) { p.jump(); } }
   }
   private lunge(p: PlayerController, a: number): void { p.start(a); const v = a === Act.Slide ? Math.max(p.speed, 6.4) : Math.max(p.speed, 3.6), fx = Math.sin(p.face), fz = Math.cos(p.face); p.vx += clamp(fx * v - p.vx, -2.4, 2.4); p.vz += clamp(fz * v - p.vz, -2.4, 2.4); }
   /** power of the shot a player is taking or has just taken, 0-1 */
@@ -123,8 +125,40 @@ export class MatchSim {
     const q = BallController.dribble(p, this.ball, i, this.owner === p.id); if (q < 0) { if (this.owner === p.id && Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z) > 2.6) this.owner = -1; return; } this.owner = p.id; this.lastTouch = p.id; this.shotTeam = -1; this.on?.({ t: 'touch', id: p.id });
   }
 
+  // ------------------------------------------------------------------ pressing
+  /** a step towards a point: full speed until he is close, a sprint when it is far */
+  private runTo(p: PlayerController, i: MatchInput, x: number, z: number, near: number, sprint: number): number { const dx = clamp(x, -ARENA.w / 2 + 0.8, ARENA.w / 2 - 0.8) - p.x, dz = clamp(z, -ARENA.l / 2 + 0.8, ARENA.l / 2 - 0.8) - p.z, d = Math.hypot(dx, dz); if (d > near) { const k = Math.min(1, d / 1.1); i.mx = dx / d * k; i.mz = dz / d * k; i.sprint = d > sprint && p.stamina > 0.12; } return d; }
+  /** goes for the ball: arrives between ball and own goal when the man has it, and puts the foot in when it can be reached */
+  private hound(p: PlayerController, i: MatchInput, wait: number): void {
+    const b = this.ball, own = -this.target(p.team), o = this.players[this.owner], d = Math.hypot(b.p.x - p.x, b.p.z - p.z), t = clamp(d / 8, 0, 0.7), gx = -b.p.x * 0.6, gz = own - b.p.z, gl = Math.hypot(gx, gz) || 1, behind = o ? clamp((b.p.z - p.z) * Math.sign(own) + 0.6, 0, 1.6) : 0;
+    // a man who has been passed runs for the path of the ball, not for its shadow
+    this.runTo(p, i, b.p.x + b.v.x * t + gx / gl * behind, b.p.z + b.v.z * t + gz / gl * behind, 0.1, 1.5); this.aiT[p.id]! -= DT;
+    if (o && this.aiT[p.id]! <= 0 && p.free && d < 1.2 && b.p.y < 0.6 && Math.abs(wrapAngle(Math.atan2(b.p.x - p.x, b.p.z - p.z) - p.face)) < 0.8) { this.aiT[p.id] = wait * this.rng.range(0.85, 1.25); this.lunge(p, Act.Tackle); }
+  }
+  /** the press button on the steered man; a stick pushed clearly the other way wins */
+  private chase(p: PlayerController, i: MatchInput): MatchInput { if (!this.hunt[p.team]) return i; const q = { ...i, control: false }; this.hound(p, q, 0.8); const m = Math.hypot(i.mx, i.mz); return m > 0.4 && (i.mx * q.mx + i.mz * q.mz) / m < -0.35 ? i : q; }
+  /** the man of a person's team who is not being steered: he marks, steps in when the other one is beaten, joins a press and makes runs */
+  private mate(p: PlayerController): MatchInput {
+    const i = noInput(), b = this.ball, o = this.players[this.owner], L = this.team(p.team), a = this.players[this.active[p.team]], dir = this.target(p.team) < 0 ? -1 : 1, own = -this.target(p.team), s = Math.sign(own);
+    if (this.phase === MPhase.Kickoff && this.kickoff !== p.team && !this.cfg.practice) return i;
+    if (o && o.team === p.team) {
+      // three kinds of run, changing every two and a half seconds: in behind, short, wide
+      const k = Math.floor((this.tick + p.id * 97) / 150) % 3, side = p.x >= o.x ? 1 : -1, foe = this.players.find(q => q.team !== p.team && Math.abs(wrapAngle(Math.atan2(q.x - o.x, q.z - o.z) - Math.atan2(p.x - o.x, p.z - o.z))) < 0.22 && Math.hypot(q.x - o.x, q.z - o.z) < Math.hypot(p.x - o.x, p.z - o.z));
+      let x = o.x + side * [4.5, 5.5, 7.5][k]!, z = o.z + dir * [9, 1.5, 5][k]!; if (foe) x += (p.x >= foe.x ? 1 : -1) * 2.4; if (Math.abs(x) > ARENA.w / 2 - 1.6) x = o.x - side * 5.5; this.runTo(p, i, clamp(x, -ARENA.w / 2 + 1.6, ARENA.w / 2 - 1.6), clamp(z, -ARENA.l / 2 + 4, ARENA.l / 2 - 4), 0.5, 3); return i;
+    }
+    const d = Math.hypot(b.p.x - p.x, b.p.z - p.z), ad = a && a !== p ? Math.hypot(b.p.x - a.x, b.p.z - a.z) : 99, hunt = this.hunt[p.team]!;
+    if (this.held >= 0) { this.runTo(p, i, clamp(p.x, -6, 6), this.held === p.team ? own * 0.35 : own * 0.15, 0.8, 5); return i; }
+    if (!o) { if (this.nearest(L) === p || ad > 6) { this.hound(p, i, 0.9); return i; } }
+    // the man on the ball has nobody in front of him, or the whole team presses and this one is near enough
+    const beaten = !a || a.down || (a.z - b.p.z) * s < -0.2 || ad > 5; if (o && (hunt ? d < 9 || beaten : beaten)) { if (hunt || d < 1.5) this.hound(p, i, hunt ? 0.95 : 1.5); else { const gx = -b.p.x, gz = own - b.p.z, l = Math.hypot(gx, gz) || 1, g = clamp(d * 0.35, 1, 3); this.runTo(p, i, b.p.x + b.v.x * 0.3 + gx / l * g, b.p.z + b.v.z * 0.3 + gz / l * g, 0.25, 2); } return i; }
+    // otherwise stay with the free opponent, on the side of the own goal and in the way of the pass
+    const f = this.players.filter(q => q.team !== p.team && q !== o).sort((x, y) => Math.abs(own - x.z) - Math.abs(own - y.z))[0], cx = b.p.x * 0.5, cz = b.p.z + (own - b.p.z) * 0.4; if (!f) { this.runTo(p, i, cx, cz, 0.5, 3); return i; }
+    const deep = clamp(1 - Math.abs(own - f.z) / ARENA.l, 0.35, 0.9), mx = f.x + (b.p.x - f.x) * 0.22, mz = f.z + (own - f.z) * 0.14 + (b.p.z - f.z) * 0.12; this.runTo(p, i, mx * deep + cx * (1 - deep), mz * deep + cz * (1 - deep), 0.35, 2.5); return i;
+  }
+
   // ------------------------------------------------------------------ team-mates and computer opponents
   private think(p: PlayerController, lead: boolean): MatchInput {
+    if (this.cfg.sides[p.team] === 'human' && this.owner !== p.id && !this.cfg.practice) return this.mate(p);
     const i = noInput(), b = this.ball, dir = this.target(p.team) < 0 ? -1 : 1, lv = this.rank(p.team), ai = this.cfg.sides[p.team] !== 'human', L = this.team(p.team), o = this.players[this.owner], go = (x: number, z: number, s = 1, near = 0.4): void => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d > near) { const k = Math.min(1, d / 1.6) * s; i.mx = dx / d * k; i.mz = dz / d * k; } };
     this.aiT[p.id]! -= DT; const turn = this.aiT[p.id]! <= 0; if (turn) { this.aiT[p.id] = [0.42, 0.3, 0.21, 0.15][lv]! * this.rng.range(0.8, 1.3); this.aiD[p.id] = this.rng.next(); } const luck = this.aiD[p.id]!;
     if (this.phase === MPhase.Kickoff && this.kickoff !== p.team && !this.cfg.practice) return i;

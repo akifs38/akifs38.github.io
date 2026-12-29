@@ -3,8 +3,8 @@ import { cleanLook, cleanName, type ClientMsg, decodeInputs, DEFAULT_OPTIONS, ty
 import { PAUSE_SECONDS, Session } from './Session.ts';
 
 /** One end of a connection, whatever carries it: a WebSocket, a WebRTC channel or a loop inside the page. */
-export interface Wire { send(m: ServerMsg): void; sendBin(b: ArrayBuffer): void; close(): void }
-export interface Member { id: string; token: string; name: string; look: Look | null; hidden: boolean; wire: Wire | null; room: Room | null; seeking: OnlineMode | null; ping: number; ready: boolean; gone: number; budget: number; solo: number }
+export interface Wire { send(m: ServerMsg): void; /** false: thrown away */ sendBin(b: ArrayBuffer): boolean | void; close(): void }
+export interface Member { id: string; token: string; name: string; look: Look | null; hidden: boolean; wire: Wire | null; room: Room | null; seeking: OnlineMode | null; ping: number; ready: boolean; gone: number; budget: number; solo: number; /** his page is hidden */ away: boolean; /** seconds the game still waits for him */ patience: number }
 export interface HubHooks { log?(m: string, x?: object): void; finished?(r: Result, names: [string, string]): void; solo?(m: Member, seed: number, shots: number[][]): Extract<ServerMsg, { t: 'soloResult' }> | null; ranks?(m: Member): Extract<ServerMsg, { t: 'ranks' }> | null; random?(): number }
 const isMode = (m: unknown): m is OnlineMode => ONLINE_MODES.includes(m as OnlineMode);
 const ABC = 'ABCDEFGHJKLMNPRSTUVYZ23456789';
@@ -33,10 +33,12 @@ export class Hub {
   private hello(wire: Wire, m: Extract<ClientMsg, { t: 'hello' }>): Member | null {
     if (m.v !== PROTOCOL) { wire.send({ t: 'error', code: 'version' }); wire.close(); return null; }
     let q = typeof m.token === 'string' ? [...this.members.values()].find(x => x.token === m.token) : undefined;
-    if (!q) { if (this.members.size >= this.limits.members) { wire.send({ t: 'error', code: 'full' }); wire.close(); return null; } q = { id: this.hex(12), token: this.hex(32), name: '', look: null, hidden: false, wire: null, room: null, seeking: null, ping: 0, ready: false, gone: 0, budget: 200, solo: 0 }; this.members.set(q.id, q); }
-    if (q.wire && q.wire !== wire) q.wire.close(); q.wire = wire; q.gone = 0; q.name = cleanName(m.name) || 'Oyuncu'; q.look = cleanLook(m.look); q.hidden = m.hidden === true; wire.send({ t: 'welcome', id: q.id, token: q.token, v: PROTOCOL }); this.peopleDirty = true;
-    const r = q.room; if (r) { this.tell(r); const s = r.session; if (s) { s.rejoin(r.members.indexOf(q) as 0 | 1); if (s.paused && r.members.every(x => x.wire)) s.resume(); } } this.log('hello', { id: q.id, back: !!r }); return q;
+    if (!q) { if (this.members.size >= this.limits.members) { wire.send({ t: 'error', code: 'full' }); wire.close(); return null; } q = { id: this.hex(12), token: this.hex(32), name: '', look: null, hidden: false, wire: null, room: null, seeking: null, ping: 0, ready: false, gone: 0, budget: 200, solo: 0, away: false, patience: 0 }; this.members.set(q.id, q); }
+    if (q.wire && q.wire !== wire) q.wire.close(); q.wire = wire; q.gone = 0; q.away = false; q.name = cleanName(m.name) || 'Oyuncu'; q.look = cleanLook(m.look); q.hidden = m.hidden === true; wire.send({ t: 'welcome', id: q.id, token: q.token, v: PROTOCOL }); this.peopleDirty = true;
+    const r = q.room; if (r) { this.tell(r); const s = r.session; if (s) { s.rejoin(r.members.indexOf(q) as 0 | 1); this.go(r); } } this.log('hello', { id: q.id, back: !!r }); return q;
   }
+  /** goes on as soon as everybody is back, or when the patience with the absent one is used up */
+  private go(r: Room): void { const s = r.session; if (s && s.paused && !s.over && r.members.every(x => x.wire && (!x.away || x.patience <= 0))) s.resume(); }
   private lost(m: Member): void { m.wire = null; m.gone = this.now; m.seeking = null; this.peopleDirty = true; const r = m.room; if (!r) { this.members.delete(m.id); return; } if (r.session && !r.session.over) { r.session.pause(PAUSE_SECONDS); this.tell(r); } else this.leave(m); }
 
   private handle(m: Member, q: ClientMsg): void {
@@ -51,7 +53,8 @@ export class Hub {
       case 'options': if (r && r.members[0] === m && !r.session) { if (isMode(q.mode)) r.mode = q.mode; this.setOptions(r, q.options); r.members.forEach(x => { x.ready = false; }); this.tell(r); } break;
       case 'ready': if (r && !r.session) { m.ready = q.on === true; this.tell(r); } break;
       case 'start': if (r && r.members[0] === m && !r.session && r.members.length === 2 && r.members.every(x => x.ready || x === m)) this.start(r); else m.wire?.send({ t: 'error', code: 'notready' }); break;
-      case 'shot': if (r?.session) r.session.shot(r.members.indexOf(m) as 0 | 1, q.s); break;
+      case 'shot': if (r?.session) r.session.shot(r.members.indexOf(m) as 0 | 1, q.s, q.n); break;
+      case 'away': m.away = q.on === true; if (r?.session && !r.session.over) { if (!m.away) this.go(r); else if (!r.session.paused && m.patience > 0) r.session.pause(Math.ceil(m.patience), true); } break;
       case 'solo': m.solo = Math.floor(this.rnd() * 2 ** 31); m.wire?.send({ t: 'solo', seed: m.solo }); break;
       case 'soloEnd': if (m.solo && q.seed === m.solo && Array.isArray(q.shots)) { m.solo = 0; const a = this.hooks.solo?.(m, q.seed, q.shots); if (a) m.wire?.send(a); } break;
       case 'ranks': { const a = this.hooks.ranks?.(m); if (a) m.wire?.send(a); break; }
@@ -68,7 +71,7 @@ export class Hub {
   private tell(r: Room): void { const room = r.info(); for (const m of r.members) m.wire?.send({ t: 'room', room }); }
   private start(r: Room): void {
     if (r.members.length !== 2 || r.session) return; const L = [...r.members] as [Member, Member], names: [string, string] = [L[0].name, L[1].name], p = (m: Member) => ({ send: (x: ServerMsg) => m.wire?.send(x), sendBin: (b: ArrayBuffer) => m.wire?.sendBin(b) });
-    this.log('start', { room: r.code, mode: r.mode }); r.members.forEach(x => { x.ready = false; });
+    this.log('start', { room: r.code, mode: r.mode }); r.members.forEach(x => { x.ready = false; x.away = false; x.patience = PAUSE_SECONDS; });
     r.session = new Session(r.mode, r.options, [p(L[0]), p(L[1])], Math.floor(this.rnd() * 2 ** 31), res => { this.log('end', { room: r.code, score: res.score, reason: res.reason }); this.hooks.finished?.(res, names); queueMicrotask(() => { r.session = null; this.peopleDirty = true; this.tell(r); }); }); this.peopleDirty = true; this.tell(r);
   }
 
@@ -77,7 +80,7 @@ export class Hub {
     this.now += 1 / TICK; const second = Math.floor(this.now) !== Math.floor(this.now - 1 / TICK);
     for (const r of this.rooms.values()) { const s = r.session; if (!s) continue; try { s.step(); } catch (e) { this.log('session failed', { room: r.code, error: String(e) }); r.session = null; for (const m of [...r.members]) { m.wire?.send({ t: 'error', code: 'server' }); this.leave(m); } } }
     if (!second) return;
-    for (const m of [...this.members.values()]) { m.budget = Math.min(300, m.budget + 120); if (!m.wire && m.gone && this.now - m.gone > PAUSE_SECONDS) this.leave(m); }
+    for (const m of [...this.members.values()]) { m.budget = Math.min(300, m.budget + 120); if (m.away && m.wire && m.room?.session?.paused) { m.patience--; this.go(m.room); } if (!m.wire && m.gone && this.now - m.gone > PAUSE_SECONDS) this.leave(m); }
     for (const [k, i] of this.invites) if (this.now - i.at > 30) this.invites.delete(k); if (this.peopleDirty) { this.peopleDirty = false; this.people(); }
   }
   private people(): void { const L = [...this.members.values()].filter(m => m.wire && !m.hidden).slice(0, 60).map(m => ({ id: m.id, name: m.name, busy: !!m.room?.session })); for (const m of this.members.values()) if (!m.room?.session) m.wire?.send({ t: 'people', list: L.filter(x => x.id !== m.id) }); }

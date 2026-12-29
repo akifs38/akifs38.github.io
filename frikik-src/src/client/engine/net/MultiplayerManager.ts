@@ -16,7 +16,7 @@ const rnd = (n: number): string => [...crypto.getRandomValues(new Uint8Array(n))
  */
 export class MultiplayerManager {
   private line: Line | null = null; private url = ''; private dir: Directory | null = null; private token = ''; private retry = 0; private want = false; private timer = 0; private hub: Hub | null = null; private hubAcc = 0; private hubAt = 0; private hubTimer = 0; private guests = new Map<string, Peer>(); private link: Peer | null = null; private host = ''; private code = ''; private expecting = 0; private pings = 0; private asked = new Map<string, { to: string; mode: OnlineMode }>(); private solo: ((seed: number | null) => void) | null = null; private roomMode: OnlineMode = 'duel'; private leaving = false;
-  constructor(private readonly g: GameSide) { this.pings = window.setInterval(() => this.ping(), 1000); settings.sub(() => this.dir?.poke()); }
+  constructor(private readonly g: GameSide) { this.pings = window.setInterval(() => this.ping(), 1000); document.addEventListener('visibilitychange', this.vis); settings.sub(() => this.dir?.poke()); }
 
   /** called once the player has a name; safe to call again */
   async connect(): Promise<void> {
@@ -24,7 +24,9 @@ export class MultiplayerManager {
     const over = new URLSearchParams(location.search).get('server'); if (over !== null && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) c.server = over;
     if (c.server) { online.set({ via: 'server' }); this.url = c.server === 'self' ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/` : c.server; this.socket(); } else if (c.directory) { online.set({ via: 'peer' }); this.directory(new URL(c.directory, location.href).href); } else online.set({ state: 'failed' });
   }
-  dispose(): void { clearInterval(this.pings); clearTimeout(this.timer); this.closeHub(); this.link?.close(); this.dir?.stop(); this.line?.close(); }
+  /** a hidden page cannot play, and a hidden host stops the game for both: the game waits instead */
+  private vis = (): void => { if (this.g.playing()) this.send({ t: 'away', on: document.hidden }); };
+  dispose(): void { document.removeEventListener('visibilitychange', this.vis); clearInterval(this.pings); clearTimeout(this.timer); this.closeHub(); this.link?.close(); this.dir?.stop(); this.line?.close(); }
   get authoritative(): boolean { return online.get().via === 'server'; }
 
   // ------------------------------------------------------------------ a real server

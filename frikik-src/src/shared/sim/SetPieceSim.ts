@@ -25,7 +25,7 @@ export class SetPieceSim {
   phase: number = Phase.Aim; /** seconds in this phase */ t = 0; tick = 0; spot: Spot = { x: 0, z: 22, wall: 4 }; rng: Rng;
   shot: ShotCommand | null = null; outcome = 0; report: ShotReport | null = null; on: ((e: SimEvent) => void) | null = null; held = 0;
   /** shooter: feet position, speed along the run-up, facing */ sx = 0; sz = 0; sv = 0; sf = 0;
-  private start = v3(); private launchSpeed = 0; private launchSpin = 0; private launchAngle = 0; private crossX = 0; private crossY = 0; private crossed = 0; private touched = 0; private readonly grip = v3();
+  private start = v3(); private launchSpeed = 0; private launchSpin = 0; private launchAngle = 0; private crossX = 0; private crossY = 0; private crossed = 0; private touched = 0; private dice = 0; private readonly grip = v3();
 
   constructor(readonly cfg: SetPieceConfig) {
     this.engine.goals = [this.goal]; this.rng = new Rng(cfg.seed); this.keeper = new Keeper(this.goal, cfg.humanKeeper ? HUMAN_KEEPER : KEEPER_SKILL[cfg.level]); this.ai = cfg.humanKeeper ? null : new GoalkeeperAI(this.keeper, cfg.seed ^ 0x5bd1e995); this.wall = new FreeKickController(this.goal);
@@ -36,7 +36,7 @@ export class SetPieceSim {
     const z = clamp(s.z, 6, 38), x = clamp(s.x, -26, 26), inBox = z < PITCH.boxL + 0.8 && Math.abs(x) < PITCH.boxW / 2 + 0.3; return { x, z: inBox ? PITCH.boxL + 0.8 : z, wall: Math.round(clamp(s.wall, 0, 6)) };
   }
   place(s: Spot): void {
-    this.rng = new Rng(this.cfg.seed); this.spot = SetPieceSim.clampSpot(this.cfg.kind, s); const b = this.ball; Object.assign(b, newBall()); b.p.x = this.spot.x; b.p.z = this.spot.z; this.phase = Phase.Aim; this.t = 0; this.shot = null; this.outcome = 0; this.report = null; this.held = 0; this.crossed = 0; this.touched = 0;
+    this.rng = new Rng(this.cfg.seed); this.dice = this.rng.s; this.spot = SetPieceSim.clampSpot(this.cfg.kind, s); const b = this.ball; Object.assign(b, newBall()); b.p.x = this.spot.x; b.p.z = this.spot.z; this.phase = Phase.Aim; this.t = 0; this.shot = null; this.outcome = 0; this.report = null; this.held = 0; this.crossed = 0; this.touched = 0;
     this.wall.build(b, this.spot.wall, new Rng((this.cfg.layout ?? this.cfg.seed) ^ 0x2545f491), this.cfg.wallJumps !== false); this.ai?.ready(b, this.wall.covers); this.keeper.reset(this.ai ? this.ai.startX : 0, this.cfg.kind === 'penalty' ? 0.12 : 0.5); this.pose({ technique: 'curve', side: 0, run: 0, yaw: Math.atan2(-b.p.x, b.p.z) } as ShotCommand);
   }
   /** where the shooter waits, for a given aim: a right-footed strike starts left of the ball, a left-footed one right of it */
@@ -107,7 +107,7 @@ export class SetPieceSim {
 
   /** Everything that changes from tick to tick. The layout must stay the same on both ends of the wire. */
   pack(k: Packer): void {
-    this.phase = k.n(this.phase); this.t = k.n(this.t); this.tick = packInt(k, this.tick); this.outcome = k.n(this.outcome); this.held = k.n(this.held); this.touched = k.n(this.touched); this.crossed = k.n(this.crossed); this.sx = k.n(this.sx); this.sz = k.n(this.sz); this.sv = k.n(this.sv); this.sf = k.n(this.sf); this.start.x = k.n(this.start.x); this.start.z = k.n(this.start.z); const open = this.phase >= Phase.Flight; const r = packInt(k, open ? this.rng.s : 0); if (!k.writing && open) this.rng.s = r; packBall(k, this.ball); this.keeper.pack(k); this.wall.pack(k);
+    this.phase = k.n(this.phase); this.t = k.n(this.t); this.tick = packInt(k, this.tick); this.outcome = k.n(this.outcome); this.held = k.n(this.held); this.touched = k.n(this.touched); this.crossed = k.n(this.crossed); this.sx = k.n(this.sx); this.sz = k.n(this.sz); this.sv = k.n(this.sv); this.sf = k.n(this.sf); this.start.x = k.n(this.start.x); this.start.z = k.n(this.start.z); const open = this.phase >= Phase.Flight; const r = packInt(k, open ? this.rng.s : 0); if (!k.writing && (open || !this.cfg.follower)) this.rng.s = open ? r : this.dice; packBall(k, this.ball); this.keeper.pack(k); this.wall.pack(k);
   }
   /** the shot as numbers, for the wire and for replays kept on the server */
   static encode(c: ShotCommand): number[] { return [TECHNIQUES.indexOf(c.technique), c.power, c.yaw, c.elev, c.side, c.lift, c.run].map(v => Math.round(v * 1e5) / 1e5); }

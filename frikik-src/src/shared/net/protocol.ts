@@ -2,7 +2,7 @@ import type { ShotReport, Spot } from '../sim/SetPieceSim.ts';
 import type { TeamStats } from '../sim/MatchSim.ts';
 
 /** Control messages are JSON, simulation data is binary (Float32). Version changes when either side of the wire changes. */
-export const PROTOCOL = 1;
+export const PROTOCOL = 2;
 export const ONLINE_MODES = ['duel', 'penalty', 'match'] as const;
 export type OnlineMode = typeof ONLINE_MODES[number];
 export interface RoomOptions { /** shots per player */ shots: number; /** shots before the roles change */ turn: number; /** match length, seconds */ seconds: number }
@@ -20,14 +20,14 @@ export type ClientMsg =
   | { t: 'create'; mode: OnlineMode; options?: Partial<RoomOptions>; open?: boolean } | { t: 'join'; code: string } | { t: 'quick'; mode: OnlineMode } | { t: 'leave' }
   | { t: 'invite'; to: string; mode: OnlineMode } | { t: 'answer'; id: string; yes: boolean }
   | { t: 'options'; mode?: OnlineMode; options?: Partial<RoomOptions> } | { t: 'ready'; on: boolean } | { t: 'start' }
-  | { t: 'shot'; s: number[] } | { t: 'ping'; c: number; rtt?: number } | { t: 'solo' } | { t: 'soloEnd'; seed: number; shots: number[][] } | { t: 'ranks' };
+  | { t: 'shot'; s: number[]; /** round */ n?: number } | /** the page is hidden: the game waits a while */ { t: 'away'; on: boolean } | { t: 'ping'; c: number; rtt?: number } | { t: 'solo' } | { t: 'soloEnd'; seed: number; shots: number[][] } | { t: 'ranks' };
 export type ServerMsg =
   | { t: 'welcome'; id: string; token: string; v: number } | { t: 'error'; code: string } | { t: 'people'; list: { id: string; name: string; busy: boolean }[] }
   | { t: 'room'; room: RoomInfo | null } | { t: 'invited'; id: string; from: string; name: string; mode: OnlineMode } | { t: 'declined'; name: string } | { t: 'searching'; mode: OnlineMode | null }
   | { t: 'begin'; mode: OnlineMode; you: number; options: RoomOptions; seed: number; tick: number }
   | { t: 'round'; n: number; shooter: number; spot: Spot; layout: number; tick: number; aim: number; tally: [PlayerTally, PlayerTally] }
   | { t: 'shotTaken'; tick: number } | { t: 'report'; n: number; r: ShotReport; tally: [PlayerTally, PlayerTally] }
-  | { t: 'event'; k: 'goal' | 'pause' | 'resume'; team?: number; left?: number } | { t: 'end'; result: Result }
+  | { t: 'event'; k: 'goal' | 'pause' | 'resume'; team?: number; left?: number; away?: boolean } | { t: 'end'; result: Result }
   | { t: 'pong'; c: number; tick: number } | { t: 'solo'; seed: number } | { t: 'soloResult'; score: number; best: number; rank: number } | { t: 'ranks'; ranks: Ranking };
 
 /** One player's input for one tick, five numbers in every mode. */

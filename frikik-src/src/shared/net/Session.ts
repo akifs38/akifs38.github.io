@@ -8,7 +8,7 @@ import type { InputRow, OnlineMode, PlayerTally, Result, RoomOptions, ServerMsg 
 import { SnapshotEncoder } from './protocol.ts';
 import { Timeline, WINDOW } from './Timeline.ts';
 
-export interface Player { send(m: ServerMsg): void; sendBin(b: ArrayBuffer): void }
+export interface Player { send(m: ServerMsg): void; /** false: the line is too busy and the packet was thrown away */ sendBin(b: ArrayBuffer): boolean | void }
 const tally = (): PlayerTally => ({ goals: 0, shots: 0, onTarget: 0, saves: 0, points: 0, bestSpeed: 0, placement: 0, marks: [] });
 export const AIM_SECONDS = 30, PAUSE_SECONDS = 25, SNAPSHOT_EVERY = 3;
 
@@ -45,15 +45,16 @@ export class Session {
   }
 
   input(p: 0 | 1, tick: number, rows: readonly InputRow[]): void { if (!this.over && !this.paused && this.line) this.line.input(p, tick, rows); }
-  shot(p: 0 | 1, raw: unknown): void {
-    if (this.over || this.paused || !(this.net instanceof SetPieceNet) || p !== this.shooter) return; const c = SetPieceSim.decode(raw); if (!c || !this.net.sim.shoot(c)) return; this.line.touch(); this.taken = this.net.tick; this.all({ t: 'shotTaken', tick: this.net.tick }); this.soon = true;
+  /** n: the round the shot was made for; the client repeats a shot until it is confirmed */
+  shot(p: 0 | 1, raw: unknown, n?: unknown): void {
+    if (this.over || this.paused || this.reported || !(this.net instanceof SetPieceNet) || p !== this.shooter || (n !== undefined && n !== this.round)) return; const c = SetPieceSim.decode(raw), s = this.net.sim; if (!c || s.phase !== Phase.Aim) return; this.line.mark(() => { s.shoot(c); }); this.taken = this.net.tick; this.all({ t: 'shotTaken', tick: this.net.tick }); this.soon = true;
   }
 
   /** called 60 times a second */
   step(): void {
     if (this.over || this.paused) return; const s = this.net.sim, was = s instanceof SetPieceSim ? s.phase : 0; this.line.step(() => { });
     if (s instanceof SetPieceSim) {
-      if (s.phase === Phase.Aim && s.tick > this.deadline) { this.finishShot({ outcome: 'timeout', speed: 0, spin: 0, distance: 0, angle: 0, placement: 0, onTarget: false, points: 0, savePoints: 0 }); }
+      if (s.phase === Phase.Aim && !this.reported && s.tick > this.deadline) { this.finishShot({ outcome: 'timeout', speed: 0, spin: 0, distance: 0, angle: 0, placement: 0, onTarget: false, points: 0, savePoints: 0 }); }
       if (s.phase !== was) this.soon = true; if (s.phase === Phase.Done) this.doneAt ||= s.tick; else this.doneAt = 0;
       // results become final once no late input can change them any more
       if (this.doneAt && !this.reported && s.tick > this.doneAt + WINDOW && s.report) this.finishShot(s.report);
@@ -66,12 +67,12 @@ export class Session {
     this.reported = true; const s = this.tally[this.shooter]!, k = this.tally[1 - this.shooter]!; s.shots++; s.points += r.points; k.points += r.savePoints; if (r.onTarget) s.onTarget++; if (r.outcome === 'goal') { s.goals++; s.placement += r.placement; } if (r.outcome === 'save') k.saves++; s.bestSpeed = Math.max(s.bestSpeed, r.speed); s.marks.push(r.outcome === 'goal' ? 1 : 0);
     this.deadline = this.net.tick + Math.round(3.4 * TICK); this.all({ t: 'report', n: this.round, r, tally: this.tally });
   }
-  private snapshot(): void { const a: number[] = []; this.net.pack(new Packer(a, true)); const f = Float32Array.from(a); this.players.forEach((p, i) => p.sendBin(this.enc[i]!.encode(this.net.tick, f))); }
+  private snapshot(): void { const a: number[] = []; this.net.pack(new Packer(a, true)); const f = Float32Array.from(a); this.players.forEach((p, i) => { const e = this.enc[i]!; if (p.sendBin(e.encode(this.net.tick, f)) === false) e.reset(); }); }
 
   private finish(score: [number, number], winner = score[0] === score[1] ? -1 : score[0] > score[1] ? 0 : 1, reason: Result['reason'] = 'finished'): void { if (this.over) return; this.over = true; this.snapshot(); const r: Result = { mode: this.mode, winner, score, tally: this.tally, match: this.net.sim instanceof SetPieceSim ? null : this.net.sim.stats, reason }; this.all({ t: 'end', result: r }); this.end(r); }
   /** a player is gone for good */
   forfeit(p: number): void { const s = this.net.sim; this.finish(this.mode === 'duel' ? [this.tally[0].points, this.tally[1].points] : this.mode === 'penalty' ? [this.tally[0].goals, this.tally[1].goals] : [...(s as MatchSim).score], 1 - p, 'left'); }
-  pause(seconds: number): void { this.paused = seconds; this.all({ t: 'event', k: 'pause', left: seconds }); }
+  pause(seconds: number, away = false): void { this.paused = seconds; this.all({ t: 'event', k: 'pause', left: seconds, away }); }
   resume(): void { this.paused = 0; this.all({ t: 'event', k: 'resume' }); }
   /** everything a returning player needs */
   rejoin(p: 0 | 1): void { const q = this.players[p]; q.send(this.beginMsg(p)); if (this.roundMsg) q.send(this.roundMsg); if (this.taken) q.send({ t: 'shotTaken', tick: this.taken }); this.enc[p].reset(); const a: number[] = []; this.net.pack(new Packer(a, true)); q.sendBin(this.enc[p].encode(this.net.tick, Float32Array.from(a))); }
