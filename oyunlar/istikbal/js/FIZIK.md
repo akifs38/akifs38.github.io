@@ -19,6 +19,16 @@ Dosyalar: `fizik.js` (kuvvet, moment, tekerlek, hareket denklemi), `ucuskontrol.
 - GERÇEK TB2 (`oto`): çubuk yatış (en çok 46°) ve tırmanış açısı (+14°, -17°) ister.
 - Yüzey: açı sınırı `dm`, hız sınırı `dh`, 36 ms gecikme. `U.yuzey` = {kanatcik, irtifa, istikamet}, -1..1.
 
+## Helikopter (rotor.js)
+Uçaklarda kanat, helikopterde `rotorAdim` çalışır; yer teması, çarpışma ve hareket denklemi ortaktır. `U.t.rotor` varsa helikopterdir.
+- **Pervane:** pala elemanı kuramı, `CT = σa/2 (θ/3 (1 + 1,5 μ²) - λ/2)`. İçinden geçen hava `U.vi` momentum kuramından, gecikmeli. Pala tutunma sınırı `ctm`. Yere yakınken yer etkisi (en çok %22), dik ve hızlı alçalınca halka girdabı `U.vrs` (`U.stol` olarak görünür).
+- **Güç:** itki, pala sürtünmesi, gövde. `U.tork` = harcanan / eldeki; 1'i aşınca devir düşer. İnce havada tırmanma bu yüzden azalır (3.900 m'de 8,8, 6.500 m'de 3 m/sn).
+- **Moment:** diskin eğimi (`a1`, `b1`) göbek sertliği ve göbek yüksekliği üzerinden gövdeyi eğer. Kuyruk pervanesi ana pervanenin tepkisini karşılar, sınırı `tk`.
+- **Kumanda:** `i.x` sağa, `i.y` **ileri** artı (uçaktakinin tersi), `i.r` burun sağa, `i.gaz` kol 0-1. Kolay kip: çubuk hız ister (en çok 72 m/sn), bırakınca durup asılı kalır; kol .5'te yükseklik sabit, `kum.orta` kolu ortaya döndürür; ileride yamaç varsa tırmanır. `U.cek` doluysa ve kumanda boştaysa o noktaya yanaşır (vinç, üs). Gerçek kip: çubuk eğim ister, kol doğrudan pala açısıdır, .52 dolayında asılı kalır.
+- **Yok sayılan:** palaların ayrı ayrı çırpması, otorotasyon inişi, geri giden palanın tutunma kaybı, halatın sallanması.
+- **Değerler:** kurgusal, hafif çift motorlu kurtarma helikopteri sınıfından. Kütle 3.300 kg, yarıçap 5,6 m, pala ucu 215 m/sn, güç 1.150 kW; hepsi TAHMİN.
+- Sınama: `test/heli.mjs` (fizik), `test/oyun.cjs heli` (pilot iki görevi baştan sona uçar).
+
 ## Kaynaklar
 | | açıklanmış (herkese açık) | TAHMİN |
 |---|---|---|

@@ -27,3 +27,8 @@ body:not(.kolay):not(.fare) #yaz{max-width:min(560px,100vw - 332px - 2*var(--sol
 body.gez .per :focus{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #0b1822}
 @media(max-width:600px) and (orientation:landscape){#dum{width:136px}}
 @media(prefers-reduced-motion:reduce){.d{transition:none}}
+/* helikopter: fren, flap, takım yok. Kolay kipte sağdaki kol ortaya döner; üst yarı yükselt, alt yarı alçalt */
+body.heli #tak,body.heli #flp,body.heli #frn{display:none}body.heli #gaz u::before{content:"Kol"}
+body.heli.kolay #gaz u::before{content:"Yüksel"}body.heli.kolay #gaz i{inset:auto 0 9px;height:18px;background:none;font:600 13px/18px var(--y);text-align:center;color:#ffffffd9}body.heli.kolay #gaz i::before{content:"Alçal"}body.heli.kolay #gaz b{font-size:15px}
+body.heli:not(.kolay):not(.fare) #yaz{max-width:min(560px,100vw - 254px - 2*max(var(--sol),var(--sag)))}
+@media(orientation:portrait){body.heli:not(.kolay):not(.fare):not(.seyir) #oyun #yaz{left:50%;max-width:92vw}}

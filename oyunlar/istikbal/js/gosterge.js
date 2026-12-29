@@ -2,9 +2,9 @@
    Ucuz tutmak için: gölge bulanıklığı yok, yazılar koyu levha üstünde, serbest çizgiler iki kez (altta koyu ve kalın). Değişmeyen parçalar (levha, birimler, pusula bandı)
    ayrı tuvale bir kez çizilir; harita saniyede 12 kez yenilenir. Bir görev O.hudYok = 1 yazarsa gösterge hiç çizilmez, yalnız görevin kendi hud'u kalır. */
 import * as T from '../lib/three.module.min.js';
-import { FILO } from './filo.js?v=8';
-import { haritaCiz } from './kokpit.js?v=8';
-import { kmh, yonu } from './gorev.js?v=8';
+import { FILO } from './filo.js?v=9';
+import { haritaCiz } from './kokpit.js?v=9';
+import { kmh, yonu } from './gorev.js?v=9';
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = () => new T.Vector3, AD = '"Saira Semi Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif', LEVHA = '#0a1b30b8', KOYU = '#06111eb0', KIRMIZI = '#ff4136', BUZ = '#dbe6ee', ES = '#7fd4ff';
 let g, W, H, s, C, gp, L = null, yaziNo = 0, temiz = false; const pv = new T.Matrix4, qi = new T.Quaternion, q4 = new T.Vector4, v1 = V(), v2 = V(), az = matchMedia('(prefers-reduced-motion:reduce)');
 const tuval = (w, h, d) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * d); c.height = Math.ceil(h * d); const b = c.getContext('2d'); b.scale(d, d); return [c, b]; };
@@ -72,7 +72,7 @@ export function hudCiz(X) {
   }
 
   /* ---- uyarı ---- */
-  const uy = U.stol > .22 && !U.yerde ? 'BURNU İNDİR, HIZLAN' : U.yuk < 260 && U.v.y < -Math.max(16, U.yuk / 4) && U.k.takim < .5 ? 'YUKARI ÇEK' : ''; if (uy && son(.25)) { F(21, 700); const w = g.measureText(uy).width + 34 * s, h = 34 * s, x = cx - w / 2, z = H * (dik ? .36 : .64), e = 7 * s; g.fillStyle = '#d40813'; g.beginPath(); g.moveTo(x + e, z); g.lineTo(x + w, z); g.lineTo(x + w - e, z + h); g.lineTo(x, z + h); g.fill(); Z(uy, cx, z + 25 * s, '#fff', 'center'); }
+  const uy = U.t.rotor ? U.stol > .3 ? 'ÇÖKÜYORSUN, İLERİ GİT' : !U.yerde && U.yuk < 150 && U.v.y < -Math.max(5, U.yuk / 5) ? 'YÜKSEL' : '' : U.stol > .22 && !U.yerde ? 'BURNU İNDİR, HIZLAN' : U.yuk < 260 && U.v.y < -Math.max(16, U.yuk / 4) && U.k.takim < .5 ? 'YUKARI ÇEK' : ''; if (uy && son(.25)) { F(21, 700); const w = g.measureText(uy).width + 34 * s, h = 34 * s, x = cx - w / 2, z = H * (dik ? .36 : .64), e = 7 * s; g.fillStyle = '#d40813'; g.beginPath(); g.moveTo(x + e, z); g.lineTo(x + w, z); g.lineTo(x + w - e, z + h); g.lineTo(x, z + h); g.fill(); Z(uy, cx, z + 25 * s, '#fff', 'center'); }
   bitir();
 }
 const YZ = [];

@@ -3,11 +3,11 @@
    Kim karar verir: mermi isabetine atan (ne görüyorsa onu vurur), füzeden kaçışa ve cana hedef olan, yarış süresine herkes kendisi.
    ana.js kancaları: g.kur, g.bekle (başlamadan önce sayar), g.adim, g.kaza, g.hud, g.fuzeAtildi, g.temizle. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, pistDunya } from './dunya.js?v=8';
-import { FILO } from './filo.js?v=8';
-import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=8';
-import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=8';
-import { Santral, Hat } from './ag.js?v=8';
+import { yukseklik, pistDunya } from './dunya.js?v=9';
+import { FILO } from './filo.js?v=9';
+import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=9';
+import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=9';
+import { Santral, Hat } from './ag.js?v=9';
 const $ = s => document.querySelector(s), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, simdi = () => performance.now(), Y = (x, k = 100) => Math.round(x * k) / k;
 const CAN = 12, FUZE_HASAR = 8, KAC = 3 /* kaç düşüren kazanır */, EN_UZUN = 360, DAVET = 25;
 export const KIP = {
@@ -37,7 +37,7 @@ class Es {
     const d = this.d, k = this.k, f = Math.min(1, dt * 10); k.x += (d[11] - k.x) * f; k.y += (d[12] - k.y) * f; k.r += (d[13] - k.r) * f; k.gaz += (d[14] - k.gaz) * f; this.don -= this.v.length() * dt;
     if (d[15] & ATES && !this.olu) { this.gg -= dt; while (this.gg <= 0) { this.gg += 1 / 22; this.X.mermi.at(H1.set(Math.random() < .5 ? -.5 : .5, .1, -5.5).applyQuaternion(this.q).add(this.p), H2.set(0, 0, -980).applyQuaternion(this.q).add(this.v), 1); } } else this.gg = 0; }
   /* kare başına bir kez */
-  ciz(t, a) { const m = this.m, b = this.bayrak; m.visible = !!this.geldi && !this.olu && !this.X.O.seyir; if (!m.visible) return; m.quaternion.slerpQuaternions(this.oq, this.q, a); const dt = cl(t - (this.st || t), 0, .1); this.st = t; this.X.oynat(m, { ...this.k, flap: b & FLAP ? .5 : 0, takim: b & TAKIM ? 1 : 0, tekerDon: b & TAKIM ? this.don : 0, ab: b & AB ? 1 : 0, fren: 0, dev: this.k.gaz, dt, yay: null }, t); }
+  ciz(t, a) { const m = this.m, b = this.bayrak; m.visible = !!this.geldi && !this.olu && !this.X.O.seyir; if (!m.visible) return; m.quaternion.slerpQuaternions(this.oq, this.q, a); const dt = cl(t - (this.st || t), 0, .1); this.st = t; this.X.oynat(m, { ...this.k, flap: b & FLAP ? .5 : 0, takim: b & TAKIM ? 1 : 0, tekerDon: b & TAKIM ? this.don : 0, ab: b & AB ? 1 : 0, fren: 0, dev: this.ucak === 'heli' ? 1 : this.k.gaz, dt, yay: null }, t); }
 }
 const Q1 = new T.Quaternion, H1 = V(), H2 = V();
 
