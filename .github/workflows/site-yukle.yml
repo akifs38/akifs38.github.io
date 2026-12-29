@@ -1,7 +1,7 @@
 name: Siteyi yükle
 
 # Ana sayfa, eğitim ve araçlar değişince değişen dosyaları otomasyonakademi.com'a yükler. Oyunları oyun-yukle.yml yükler.
-# Yüklenecek klasörlerin listesi .github/yukle.sh içindedir; yeni klasör eklenince hem oraya hem buradaki paths listesine yazılır.
+# Yüklenecek klasörlerin listesi .github/yukle.py içindedir; yeni klasör eklenince hem oraya hem buradaki paths listesine yazılır.
 # Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
 #   FTP_SUNUCU, SITE_KULLANICI, SITE_SIFRE (hesap public_html klasörüne açılmalı). Girilmemişse iş hiçbir şey yapmadan biter.
 # Tek daldan yüklenir: eski bir dal canlıdaki yeni sürümün üzerine yazmasın.
@@ -32,7 +32,7 @@ on:
       - 'istikbal/**'
       - 'frikik/**'
       - 'futbol/**'
-      - '.github/yukle.sh'
+      - '.github/yukle.py'
       - '.github/workflows/site-yukle.yml'
   workflow_dispatch: {}
 
@@ -41,7 +41,7 @@ permissions:
 
 concurrency:
   group: site-yukle
-  cancel-in-progress: true # yeni sürüm gelince eski yükleme bırakılır; yarım kalan dosya .yeni adında kalır, siteyi etkilemez
+  cancel-in-progress: false
 
 jobs:
   yukle:
@@ -55,4 +55,4 @@ jobs:
           FTP_SUNUCU: ${{ secrets.FTP_SUNUCU }}
           FTP_KULLANICI: ${{ secrets.SITE_KULLANICI }}
           FTP_SIFRE: ${{ secrets.SITE_SIFRE }}
-        run: bash .github/yukle.sh
+        run: python3 .github/yukle.py

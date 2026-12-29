@@ -1,7 +1,7 @@
 /* Otomasyon Akademi service worker.
    Yalnız kök sayfa, /egitim/, /3b/ (listesi), /kuslar/, /kimlik/, OYUN listesindeki sayfalar, /yazi/ ve /gorsel/ ile ilgilenir. /stok, /kaplama ve
    öbür projelere hiç dokunmaz. /oyunlar/ altında yalnız liste ile Frikik saklanır; İstikbal ve yeni oyunlar büyük olabilir, saklanmaz. Hep önce ağ: yeni yayın hemen görünür, internet yoksa son kopya açılır. */
-const DEPO = 'oa-pano-8';
+const DEPO = 'oa-pano-9';
 const OYUN = ['kapmaca', 'duello', 'terazi', 'kum', 'laterna', 'pasta', 'islik', 'tabela', 'hayalet'];
 const DOSYA = ['/', '/manifest.json', '/yazi/yazi.css', '/egitim/', '/egitim/stil.css', '/kuslar/', '/kuslar/manifest.json', '/kimlik/', '/kimlik/tara.js', '/kimlik/sayfa.js', ...OYUN.map(a => `/${a}/`), '/oyunlar/', '/oyunlar/frikik/', '/oyunlar/frikik/lig/', '/duello/kural.js', '/islik/modem.js',
   ...['cekirdek', 'tezgah', 'kumanda', 'hava', 'plc', 'robot', 'icerik', 'ders', 'giris'].map(a => `/egitim/${a}.js`),
