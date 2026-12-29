@@ -26,7 +26,8 @@ case $R in
   0) ;;
   67) echo "::error::Sunucu bulundu ama kullanıcı adı ya da şifre kabul edilmedi."; exit 1;;
   6) echo "::error::FTP sunucusunun adı bulunamadı."; exit 1;;
-  60|35) echo "::error::Sunucunun sertifikası bu adla tutmuyor. Hiçbir şey yüklenmedi."; exit 1;;
+  60|35) AD=$(timeout 25 openssl s_client -starttls ftp -connect "$KENDI:21" -servername "$KENDI" </dev/null 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | tr -s '\n ' ' ' || true)
+    echo "::error::Sunucunun sertifikası bu adla tutmuyor. Hiçbir şey yüklenmedi. Sertifikadaki ad: ${AD:-okunamadı}"; exit 1;;
   *) echo "::error::FTP sunucusu cevap vermiyor (curl $R)."; exit 1;;
 esac
 for f in index.php istikbal frikik; do grep -qxE "(\./)?$f" <<< "$L" || { echo "::error::FTP hesabı oyunlar klasörüne açılmıyor ($f yok). Hiçbir şey yüklenmedi. Hesabın klasörü public_html/oyunlar olmalı."; exit 1; }; done
