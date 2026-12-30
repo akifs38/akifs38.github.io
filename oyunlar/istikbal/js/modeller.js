@@ -1,10 +1,10 @@
 /* Hedefler ve çevredeki hava araçları. hedef(tur, hiz): dost ateşinin hedefi olan insansız araç (Group, pervane alanı döner).
    modelKur(sahne): dünyaya bir kez yerleştirir. modelOyna(sure, kam): her karede. Hepsi kurgusal, işaretsiz. */
 import * as T from '../lib/three.module.min.js';
-import { iha, govde, kanat, topla, kalip, cogalt, pala, isiklar } from './ucak.js?v=10';
-import { yukseklik, pistDunya, PIST } from './dunya.js?v=10';
-import { Kume, malz } from './sahne.js?v=10';
-import { Iz } from './efekt.js?v=10';
+import { iha, govde, kanat, topla, kalip, cogalt, pala, isiklar } from './ucak.js?v=11';
+import { yukseklik, pistDunya, PIST } from './dunya.js?v=11';
+import { Kume, malz } from './sahne.js?v=11';
+import { Iz } from './efekt.js?v=11';
 const R90 = Math.PI / 2, TAU = Math.PI * 2, B = (w, h, d) => new T.BoxGeometry(w, h, d), Z = (a, b, h, n = 8) => new T.CylinderGeometry(a, b, h, n).rotateX(R90) /* z boyunca, a arkada */, D = (a, b, h, n = 8) => new T.CylinderGeometry(a, b, h, n), iki = f => [-1, 1].flatMap(f), SOY = [.001, .001, .001];
 
 /* ---- hedefler: her tür tek kalıp, iki çizim (gövde, pervane) ---- */

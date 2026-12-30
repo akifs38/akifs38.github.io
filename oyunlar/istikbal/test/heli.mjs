@@ -1,5 +1,5 @@
 /* Helikopter fiziği sınaması: node oyunlar/istikbal/test/heli.mjs   Tarayıcı istemez, yaklaşık 10 sn sürer. */
-globalThis.self ??= globalThis; const { Ucus, ADIM } = await import('../js/fizik.js?v=10'), { VERI, BOLGE } = await import('../js/dunya.js?v=10');
+globalThis.self ??= globalThis; const { Ucus, ADIM } = await import('../js/fizik.js?v=11'), { VERI, BOLGE } = await import('../js/dunya.js?v=11');
 let kotu = 0; const f = (x, n = 1) => (+x).toFixed(n), de = (ad, v, a, b) => { const ok = v >= a && v <= b; if (!ok) kotu++; console.log((ok ? 'tamam ' : 'HATA  ') + ad + ': ' + f(v, 2) + `  [${a} … ${b}]`); }, sag = (ad, U) => de(ad + ', kaza', U.bitti ? 1 : 0, 0, 0);
 const zemin = g => { for (const a in BOLGE) { const b = BOLGE[a], h = VERI.h[a] = new Float32Array(b.n ** 2); for (let j = 0; j < b.n; j++) for (let i = 0; i < b.n; i++) h[j * b.n + i] = g(b.x - b.s + 2 * b.s * i / (b.n - 1), b.z - b.s + 2 * b.s * j / (b.n - 1)); } }; zemin(() => 1000);
 const uc = (U, sn, is) => { for (let i = 0; i < sn / ADIM && !U.bitti; i++) { is(U, i * ADIM); U.adim(ADIM); } return U; }, K = (x, y, r, g) => U => { U.i.x = x; U.i.y = y; U.i.r = r; U.i.gaz = g; }, yat = U => Math.hypot(U.v.x, U.v.z);

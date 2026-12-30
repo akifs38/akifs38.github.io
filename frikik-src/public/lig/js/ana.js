@@ -1,12 +1,12 @@
 /* Akış: atkı seç, kulüp, maç, gol tekrarı, sonuç. Mac'ı sabit adımla yürütür, iki adımın arasını çizer. */
 import { Mac, ZOR, DT, BOY, ALAN, W, L, KOD, acFark } from './mac.js?v=1';
-import { Sahne } from './sahne.js?v=1';
+import { Sahne } from './sahne.js?v=2';
 import { Kumanda } from './kumanda.js?v=1';
 import { Ses } from './ses.js?v=1';
 import { doku } from './atki.js?v=1';
 import { TAKIM, NO, formaSec, renk, FIKSTUR, puan } from './takim.js?v=1';
 const $ = s => document.querySelector(s), ANAHTAR = 'atki-ligi-1', q_ = new URLSearchParams(location.search); let K = {}; try { K = JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch { } const yaz = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(K)); } catch { } }; K.zor ??= 0; if (!Array.isArray(K.lig)) K.lig = [];
-const dusuk = q_.has('dusuk') || (navigator.hardwareConcurrency || 8) <= 4 && innerWidth < 1000; let S, M = null, X = null, durum = 'menu', kam = { tur: 'menu' }, once = new Float32Array(BOY), simdi = new Float32Array(BOY), ara = new Float32Array(BOY), bir = 0, son = 0, coklu = null; const ses = new Ses(); ses.sus = !!K.sus;
+const dusuk = q_.has('dusuk') || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 && innerWidth < 1000; let S, M = null, X = null, durum = 'menu', kam = { tur: 'menu' }, once = new Float32Array(BOY), simdi = new Float32Array(BOY), ara = new Float32Array(BOY), bir = 0, son = 0, coklu = null; const ses = new Ses(); ses.sus = !!K.sus;
 const goster = id => { for (const e of ['#sec', '#kulup', '#rakip']) $(e).hidden = e !== id; };
 const renkVer = (e, [p, q]) => { e.style.setProperty('--p', p); e.style.setProperty('--q', q); e.style.setProperty('--yz', acik(p) ? '#10201a' : '#fff'); }; const acik = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11 > 150; };
 
@@ -62,7 +62,7 @@ function kare(t) {
   if (durum === 'gol' && M.golT > 2.7) tekrarBasla(); if (!M && durum === 'menu') k = vitrin(dt);
   const mac = M && (durum === 'mac' || durum === 'dur'); S.ciz(k, durum === 'dur' ? 0 : durum === 'tekrar' ? dt * .62 : dt, kam, mac ? M.aktif.n : -1, mac && M.alici?.t === 0 && M.alici !== M.aktif ? M.alici.n : -1);
   if (durum === 'mac') { const h = M.hucum(); if (h !== hucEski) { hucEski = h; $('#pas span').textContent = h ? 'Pas' : 'Değiş'; $('#sut span').textContent = h ? 'Şut' : 'Kay'; } $('#sut').style.setProperty('--g', kum.guc.toFixed(2)); $('#sut').style.setProperty('--gr', kum.guc > .82 ? '#ff5a3c' : '#fff'); const d = `${Math.max(1, Math.ceil(M.dk()))}'`; if (d !== dkEski) $('#dk').textContent = dkEski = d; if (ipT > 0 && (ipT -= dt) <= 0) $('#ipucu').textContent = ''; if (dersler.length && ipT <= 0 && M.t > 3 && M.faz === 'oyun' && (dersler[0][0] === 'hucum') === h) { ip(dersler.shift()[1], 4); ipT = 4; } if ((radT += dt) > .05) { radT = 0; radar(); } }
-  /* yavaş telefonda çözünürlük bir kez iner */ if (gec < 200) { ort += (gec - ort) * .03; if (mac && (olcT += dt) > 5 && ort > 26 && S.pr > 1) { S.pr = Math.max(1, S.pr * .78); S.boyut(innerWidth, innerHeight); olcT = 0; ort = 16; } }
+  /* yavaş cihazda çözünürlük basamak basamak iner */ if (gec < 200) { ort += (gec - ort) * .03; if (mac && (olcT += dt) > 3 && ort > 26 && S.pr > .7) { S.pr = Math.max(.7, S.pr * .78); S.boyut(innerWidth, innerHeight); olcT = 0; ort = 16; } }
 }
 /* menünün arkasında boş saha */
 let V_ = null; function vitrin(dt) { if (!V_) { V_ = new Mac({ oto: 2, tohum: 5, sure: 1e9 }); S.kur(0, 0, 1, 0); } return V_.yaz(ara); }

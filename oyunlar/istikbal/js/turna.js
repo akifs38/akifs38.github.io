@@ -1,9 +1,9 @@
 /* Turna'nın (helikopter) görevleri: ilk uçuş dersi, dağcı kurtarma, nokta iniş. Görev biçimi gorev.js ile aynı: kur, adim, hud, temizle. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, AYAR } from './dunya.js?v=10';
-import { dagci } from './helikopter.js?v=10';
-import { mes, kutu, silindir, ortakMat, topla } from './ucak.js?v=10';
-import { Toz } from './efekt.js?v=10';
+import { yukseklik, AYAR } from './dunya.js?v=11';
+import { dagci } from './helikopter.js?v=11';
+import { mes, kutu, silindir, ortakMat, topla } from './ucak.js?v=11';
+import { Toz } from './efekt.js?v=11';
 const V = (x, y, z) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, sure = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`, yonu = (a, b) => (Math.atan2(b.x - a.x, -(b.z - a.z)) * 57.2958 + 360) % 360, yer = (x, z) => V(x, yukseklik(x, z), z), fare = () => document.body.classList.contains('fare');
 const yatay = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 

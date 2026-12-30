@@ -1,8 +1,8 @@
 /* Menü, uçak ve koşul seçimi, duraklatma ayarları, ilk uçuş notu, sonuç ekranının düzeni.
    X: ana.js'in verdiği bağlam (K kayıt, ses, kum, O, GOREV, durum, uc, devam, menu, sahne, yazK, elde). */
-import { FILO } from './filo.js?v=10';
-import { sure } from './gorev.js?v=10';
-import { rovans } from './cok.js?v=10';
+import { FILO } from './filo.js?v=11';
+import { sure } from './gorev.js?v=11';
+import { rovans } from './cok.js?v=11';
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s); let X, K, ses;
 export const menuBagla = x => { X = x; K = x.K; ses = x.ses; };
 export const SAAT = { safak: ['Şafak', 5.5, 98, 1.5], sabah: ['Sabah', 17, 118, 1.25], ogle: ['Öğle', 41, 232, 1.05], aksam: ['Akşam', 6.5, 262, 1.7] }, HAVA = { acik: ['Açık', .40, .15], parcali: ['Parçalı', .56, .3], bulutlu: ['Bulutlu', .72, .5] }, MEV = { yaz: ['Yaz', 3350], bahar: ['Bahar', 2550], kis: ['Kış', 1350] }, UCAK = Object.fromEntries(Object.entries(FILO).map(([k, f]) => [k, [f.ad]])), BAS = { pist: ['Erkilet pisti'], erciyes: ['Erciyes'], kapadokya: ['Kapadokya'], yahyali: ['Yahyalı'], derebag: ['Derebağ'], kapuzbasi: ['Kapuzbaşı'] };
@@ -94,7 +94,7 @@ export function ayarKur() {
   $('#sv').oninput = e => { K.ses = +e.target.value; ses.ses = K.ses / 100; X.yazK(); }; $('#mv').oninput = e => { K.muz = +e.target.value; ses.muz = K.muz / 100; X.yazK(); };
   a.onclick = async e => {
     const d = e.target.closest('[data-a]'), i = d?.dataset.a; if (!i) return; if (i === 'yuksel' || i === 'alcal') K[K.kolay ? 'yk' : 'yg'] = i === 'yuksel'; else if (i === 'solda' || i === 'sagda') K.sagel = i === 'sagda'; else if (i === 'kolay' || i === 'gercek') { K.kolay = i === 'kolay'; if (X.O?.U) X.O.U.kolay = K.kolay; } else if (i === 'parmak') K.egme = false; else if (i === 'egme') { K.egme = await X.kum.egmeAc(); if (!K.egme) { d.textContent = 'Eğme izni yok'; return; } X.kum.sifirla = true; }
-    else if (K.kalite !== i) { /* oyunu yeniden açar, uçuş biter: ikinci dokunuş ister */ if (!d.dataset.on) { d.parentNode.querySelectorAll('[data-on]').forEach(q => { q.textContent = q.dataset.on; delete q.dataset.on; }); d.dataset.on = d.textContent; d.textContent = 'Yeniden aç'; d.closest('[role]').firstElementChild.textContent = X.O?.U?.t.tank ? 'Görüntü: bu oyun biter' : 'Görüntü: bu uçuş biter'; return; } K.kalite = i; X.yazK(); location.reload(); return; }
+    else if (K.kalite !== i) { /* oyunu yeniden açar, uçuş biter: ikinci dokunuş ister */ if (!d.dataset.on) { d.parentNode.querySelectorAll('[data-on]').forEach(q => { q.textContent = q.dataset.on; delete q.dataset.on; }); d.dataset.on = d.textContent; d.textContent = 'Yeniden aç'; d.closest('[role]').firstElementChild.textContent = X.O?.U?.t.tank ? 'Görüntü: bu oyun biter' : 'Görüntü: bu uçuş biter'; return; } K.kalite = i; K.kaliteS = 1; X.yazK(); location.reload(); return; }
     X.yazK(); ayarKur(); duzen();
   }; if (odak) a.querySelector(`[data-a=${odak}]`)?.focus({ preventScroll: true }); ayKay?.();
 }

@@ -1,9 +1,9 @@
 /* Kangal: kurgusal ana muharebe tankı. Tamamı kodla, gerçek bir araçtan alınmamıştır. Gövde ekseni: burun -Z, sağ +X, yukarı +Y; sıfır noktası ağırlık merkezi, zemin y = -1,10. Fiziği palet.js içinde.
    Üç parça: gövde, kule (y ekseninde), namlu (x ekseninde). Paletler ve tekerler tek ağdır: dönüş, bant akışı ve yaylanma gölgelendiricide yürür. */
 import * as T from '../lib/three.module.min.js';
-import { topla, ortakMetal, V3, mes, kutu, silindir, boyuna, golgelik, bayrakCiz } from './ucak.js?v=10';
-import { U } from './dunya.js?v=10';
-import { PALET, KULE, MIL, NAMLU } from './palet.js?v=10';
+import { topla, ortakMetal, V3, mes, kutu, silindir, boyuna, golgelik, bayrakCiz } from './ucak.js?v=11';
+import { U } from './dunya.js?v=11';
+import { PALET, KULE, MIL, NAMLU } from './palet.js?v=11';
 const Y90 = Math.PI / 2, TAU = Math.PI * 2, BOYA = [1, 1, 1] /* bu renk desenli boya demektir */, KOYU = '#15171a', LAS = '#17181a', CELIK = '#4b4d4e';
 /* dışbükey cisim: çokgenler kendiliğinden dışa bakar */
 function yuzler(L) { const P = [], o = V3(), v = L.map(p => p.map(q => V3(...q))); let n = 0; for (const p of v) for (const q of p) { o.add(q); n++; } o.multiplyScalar(1 / n); for (const p of v) { const N = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])); if (N.dot(p[0].clone().sub(o)) < 0) p.reverse(); for (let i = 1; i < p.length - 1; i++) for (const q of [p[0], p[i], p[i + 1]]) P.push(q.x, q.y, q.z); } const g = new T.BufferGeometry; g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; }

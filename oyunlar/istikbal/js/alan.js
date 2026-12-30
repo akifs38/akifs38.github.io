@@ -2,7 +2,7 @@
    Gerçek arazinin üstüne 2,5 m aralıklı ek yükseklik biner: toprak setler, çukurlar, yumuşak dalgalar. Yalnız tank oyununda açıktır, uçuşta harita değişmez.
    Her şey sabit tohumla ve merkeze göre bakışımlı kurulur: iki telefonda aynı çıkar, iki tarafın yeri eşit olur. Yerler merkeze göre metre. */
 import * as T from '../lib/three.module.min.js';
-import { AYAR, U, ALAN, isik, rast, yukseklik } from './dunya.js?v=10';
+import { AYAR, U, ALAN, isik, rast, yukseklik } from './dunya.js?v=11';
 export const MX = 27848, MZ = 4848, R = 455 /* oynanan yarıçap */, S = 512.5, N = 411, ARA = 2 * S / (N - 1);
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, ya = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 (AYAR.acik ||= []).push([MX, MZ, 520 * 520]);

@@ -1,12 +1,12 @@
 /* Uçak listesi. Yeni uçak: modeli kuran işlev + fizik.js içindeki TIP kaydı + buradaki satır.
    Model (Group) sözleşmesi: burun -Z, sağ +X, yukarı +Y, metre. Alanlar: gozluk (Vector3, pilot gözü), pilot, on, cam[0] (kokpitte gizlenenler),
    kanatUc [sol, sağ] (Vector3, iz için), fuze [] (Object3D, kanat altı), isik (uniforms.uP olan Points), isteğe bağlı oynat(k, t) (yoksa ucak.js oynat). */
-import { simsek, kirlangic } from './ucak.js?v=10';
-import { kokpit } from './kokpit.js?v=10';
-import { kaan, kaanKokpit } from './kaan.js?v=10';
-import { turna, heliKokpit } from './helikopter.js?v=10';
-import { kangal } from './tank.js?v=10';
-import { Tank } from './palet.js?v=10';
+import { simsek, kirlangic } from './ucak.js?v=11';
+import { kokpit } from './kokpit.js?v=11';
+import { kaan, kaanKokpit } from './kaan.js?v=11';
+import { turna, heliKokpit } from './helikopter.js?v=11';
+import { kangal } from './tank.js?v=11';
+import { Tank } from './palet.js?v=11';
 import { Group } from '../lib/three.module.min.js';
 /* kur, kokpit: model işlevleri. takip, vitrin: takip ve menü kamerasının uzaklığı (m). sinir: kolay kipte hız tavanı (m/sn, gösterge hızı).
    top, fuze: silah var mı, kaç füze. avci: hava önleme görevine girebilir. fizik: Ucus yerine kullanılan sınıf. kara: uçmaz, yalnız adıyla istendiği göreve girer (g.yalniz). rekor: kayıt eki (değiştirme, eski rekorlar kaybolur). */

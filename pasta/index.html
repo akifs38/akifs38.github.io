@@ -28,7 +28,7 @@ button{font:600 23px/1 var(--dar);min-height:58px;border:0;border-radius:14px;cu
 (function(){'use strict';
 var $=function(i){return document.getElementById(i)},cv=$('c'),x=cv.getContext('2d'),W=1,H=1,D=1,az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var KR=[['#f7b7c5','#e88aa3','#8e2a4c','Çilek'],['#7a4a34','#57301f','#ffe2b8','Çikolata'],['#fbeecb','#e6cf96','#a3402f','Vanilya'],['#a9d8b8','#78b68e','#23573a','Fıstık']],A={ad:'',yas:'',k:0},kip='kur',mum=[],ruzgar=0,ruz=0,duman=[],konf=[],kiv=[],isik=0,sonZ=0,kutla=0,ctx,mik=null;
-function boyut(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D}
+function boyut(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2.5,devicePixelRatio||1,(navigator.deviceMemory||8)>4?9:Math.sqrt(1.1e6/(W*H||1)));cv.width=W*D;cv.height=H*D}
 /* yaş iki basamaksa rakam mum, küçükse o kadar çubuk mum */
 function mumla(){var y=parseInt(A.yas,10),n;mum=[];if(y>9)Array.from(String(y)).forEach(function(c){mum.push({c:c})});else{n=y>0?y:5;for(var i=0;i<n;i++)mum.push({r:i})}mum.forEach(function(m){m.a=1;m.f=Math.random()*9;m.can=.55+Math.random()*.6})}
 /* ---- çizim ---- */

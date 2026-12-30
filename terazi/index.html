@@ -33,7 +33,7 @@ var $=function(i){return document.getElementById(i)},cv=$('c'),x=cv.getContext('
 /* tahta birimi: genişlik 100, yükseklik B. Bilye deliğin merkezine DUS kadar yaklaşınca düşer. */
 var BR=3.5,DR=4.9,DUS=2.9,G=230,HIZ=36,EGIM=15,KEL='KOL TOP DİŞ|BİLYE ROBOT KABLO|DENGE TERAZİ PİSTON|MAKİNE KUMANDA SENSÖR'.split('|').map(function(s){return s.split(' ')});
 var delik=[],kel='',sira=0,can=3,el=0,L=0,Rr=0,b={s:50,v:0},hal='perde',dus=null,kv=[0,0],zem=null,sure=0,ilkAd='',parla=0;
-function boyut(){var r=$('tah').getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;var u=W/106,y=Math.round(H/u)-4;U=u;if(Math.abs(y-B)>3){B=y;if(hal==='oyna'||hal==='dus')diz()}zem=null}
+function boyut(){var r=$('tah').getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2.5,devicePixelRatio||1,(navigator.deviceMemory||8)>4?9:Math.sqrt(1.1e6/(W*H||1)));cv.width=W*D;cv.height=H*D;var u=W/106,y=Math.round(H/u)-4;U=u;if(Math.abs(y-B)>3){B=y;if(hal==='oyna'||hal==='dus')diz()}zem=null}
 /* ---- delikleri diz; her hedefe açık bir yol olduğunu sına ---- */
 function rs(n){return Math.random()*n}
 function diz(){var A='AEİKLMNRSTUYBDÇ',n=Array.from(kel),say=Math.min(Math.round(B/7.2),n.length+5+el*2);for(var d=0;d<300;d++){var O=[],ara=16.5-Math.min(2.5,d/80),olur=true;

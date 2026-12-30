@@ -68,7 +68,9 @@ var W=1,H=1,D=1,hz=1,cx=0,cy=0,AX=1,AY=1,U=1,portrait=false;
 var small=Math.min(window.innerWidth,window.innerHeight)<600;
 var MAX=(coarse||small)?7200:15000;
 if((navigator.hardwareConcurrency||4)<=4)MAX=Math.round(MAX*.8);
-var N=MAX,compCap=3,comp=2,resCap=2,rd=1,bsize=3;
+/* belleği az cihaz ağır başlayıp sonradan hafiflemez, baştan hafif başlar */
+var zayif=(navigator.deviceMemory||8)<=4;if(zayif)MAX=Math.min(MAX,4200);
+var N=MAX,compCap=zayif?1:3,comp=2,resCap=zayif?1:2,rd=1,bsize=3;
 function F(){return new Float32Array(MAX)}
 var u0=F(),v0=F(),ox=F(),oy=F(),ph=F(),om=F(),kS=F(),cD=F(),
     X=F(),Y=F(),VX=F(),VY=F(),al=F(),rp=F(),dl=F(),dr=F(),lx=F(),ly=F(),lt=F(),pz=F(),spr=F(),
@@ -667,7 +669,7 @@ function step(dt,snap){
 }
 
 /* ---------- painted in shaders: sky, sun, moon, far bank, water ---------- */
-var skc=document.getElementById('sky'),sg=null,SKY={},skyT=0,skyScale=1,quietGlow=0,shoot={t:9,next:6,x:0,y:0},rings=[],ringT=0,skyFrame=0;
+var skc=document.getElementById('sky'),sg=null,SKY={},skyT=0,skyScale=zayif?.7:1,quietGlow=0,shoot={t:9,next:6,x:0,y:0},rings=[],ringT=0,skyFrame=0;
 try{sg=skc.getContext('webgl',{alpha:false,antialias:false})}catch(e){sg=null}
 
 /* evening keyframes: lp, zenith, mid, low, horizon, sun, lit cloud, shaded cloud */
@@ -1601,7 +1603,7 @@ function keyFly(dt){
 
 /* ---------- run ---------- */
 function resize(){
-  var nw=Math.max(1,window.innerWidth),nh=Math.max(1,window.innerHeight),nd=Math.min(window.devicePixelRatio||1,2);
+  var nw=Math.max(1,window.innerWidth),nh=Math.max(1,window.innerHeight),nd=Math.min(window.devicePixelRatio||1,2,(navigator.deviceMemory||8)>4?9:Math.sqrt(1.1e6/(nw*nh)));
   if(nw===W&&nh===H&&nd===D)return false;
   var sx=nw/W,sy=nh/H,was=portrait,first=W===1;
   W=nw;H=nh;D=nd;

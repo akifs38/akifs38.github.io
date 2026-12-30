@@ -1,31 +1,31 @@
 /* Gök Muhafızı: Erciyes. Ana döngü, kameralar, göstergeler. */
 import * as T from '../lib/three.module.min.js';
-import * as D from './dunya.js?v=10';
-import { Yerustu } from './sahne.js?v=10';
-import * as UC from './ucak.js?v=10';
-import { FILO } from './filo.js?v=10';
-import { UcusKamera } from './kamera.js?v=10';
-import { kayaKur } from './carpisma.js?v=10';
-import { KADEME } from './kalite.js?v=10';
-import { hudCiz, hudYer, Ey } from './gosterge.js?v=10';
-import { menuBagla, menuKur, menuYaz, ayarKur, duzen, secG, rAd, rekorYaz, uygunUcak, SAAT, HAVA, MEV } from './menu.js?v=10';
-import { hedef as hedefModel, modelKur, modelOyna } from './modeller.js?v=10';
-import { KAAN_GOREV } from './kaan.js?v=10';
-import { Ucus, TIP, ADIM } from './fizik.js?v=10';
-import { ortam } from './ortam.js?v=10';
-import { ekranCiz } from './kokpit.js?v=10';
-import { Iz, Mermi, Patlama, Kapilar, Toz } from './efekt.js?v=10';
-import { Ses } from './ses.js?v=10';
-import { Kumanda } from './kumanda.js?v=10';
-import { Hiz } from './hiz.js?v=10';
-import { Olcum } from './olcum.js?v=10';
-import { cokKur, ayril, vurdum, sonuc as cokSonuc } from './cok.js?v=10';
-import { GOREV as TEMEL_GOREV, ZIRVE } from './gorev.js?v=10';
-import { TURNA_GOREV } from './turna.js?v=10';
-import { TANK_GOREV, tankYer } from './tatbikat.js?v=10';
+import * as D from './dunya.js?v=11';
+import { Yerustu } from './sahne.js?v=11';
+import * as UC from './ucak.js?v=11';
+import { FILO } from './filo.js?v=11';
+import { UcusKamera } from './kamera.js?v=11';
+import { kayaKur } from './carpisma.js?v=11';
+import { KADEME, zayif } from './kalite.js?v=11';
+import { hudCiz, hudYer, Ey } from './gosterge.js?v=11';
+import { menuBagla, menuKur, menuYaz, ayarKur, duzen, secG, rAd, rekorYaz, uygunUcak, SAAT, HAVA, MEV } from './menu.js?v=11';
+import { hedef as hedefModel, modelKur, modelOyna } from './modeller.js?v=11';
+import { KAAN_GOREV } from './kaan.js?v=11';
+import { Ucus, TIP, ADIM } from './fizik.js?v=11';
+import { ortam } from './ortam.js?v=11';
+import { ekranCiz } from './kokpit.js?v=11';
+import { Iz, Mermi, Patlama, Kapilar, Toz } from './efekt.js?v=11';
+import { Ses } from './ses.js?v=11';
+import { Kumanda } from './kumanda.js?v=11';
+import { Hiz } from './hiz.js?v=11';
+import { Olcum } from './olcum.js?v=11';
+import { cokKur, ayril, vurdum, sonuc as cokSonuc } from './cok.js?v=11';
+import { GOREV as TEMEL_GOREV, ZIRVE } from './gorev.js?v=11';
+import { TURNA_GOREV } from './turna.js?v=11';
+import { TANK_GOREV, tankYer } from './tatbikat.js?v=11';
 const $ = s => document.querySelector(s), cl = (x, a, b) => x < a ? a : x > b ? b : x, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const DEPO = 'gok-erciyes-1'; let K = {}; try { K = JSON.parse(localStorage.getItem(DEPO)) || {}; } catch { } const yazK = () => { try { localStorage.setItem(DEPO, JSON.stringify(K)); } catch { } };
-const elde = matchMedia('(any-pointer:coarse)').matches; K.kolay ??= true; K.yk ??= true; K.yg ??= false; K.kalite ??= elde ? 'orta' : 'yuksek'; K.rekor ??= {}; K.sec = { ucak: 'jet', saat: 'ogle', hava: 'parcali', mevsim: 'bahar', bas: 'pist', ...K.sec }; K.gorev ??= 'ilk'; K.ses ??= 80; K.muz ??= 55; const sp = new URLSearchParams(location.search); if (sp.get('kalite')) K.kalite = sp.get('kalite');
+const elde = matchMedia('(any-pointer:coarse)').matches; K.kolay ??= true; K.yk ??= true; K.yg ??= false; const ZAYIF = zayif(); /* kaliteS: görüntüyü oyuncu kendisi seçti */ if (!K.kaliteS) K.kalite = ZAYIF ? 'dusuk' : K.kalite || (elde ? 'orta' : 'yuksek'); K.rekor ??= {}; K.sec = { ucak: 'jet', saat: 'ogle', hava: 'parcali', mevsim: 'bahar', bas: 'pist', ...K.sec }; K.gorev ??= 'ilk'; K.ses ??= 80; K.muz ??= 55; const sp = new URLSearchParams(location.search); if (sp.get('kalite')) K.kalite = sp.get('kalite');
 const KAL = { ...(KADEME[K.kalite] || KADEME.orta) };
 const GOREV = [...TEMEL_GOREV.slice(0, -1), ...TURNA_GOREV, ...TANK_GOREV, ...KAAN_GOREV, TEMEL_GOREV.at(-1)];
 let C, A, Y, kk = {}, ses = new Ses, kum, durum = 'yuk', O = null, G = null, hudG, S = 1, W = 0, H = 0, sure_ = 0, son = 0, kamT = K.kam || 0, izL, izR, mermi, patla, kapi, toz, isikAn = '', gg = 0, krt = 0;
@@ -41,9 +41,11 @@ function ucakSec(t) { if (!UV[t]) { const u = UV[t] = FILO[t].kur(), k = kk[t] =
 /* menü ve göstergenin okuduğu bağlam */
 const X = { K, ses, yazK, elde, GOREV, gp, gq, uc, menu, devam, sahne: menuSahne, get kum() { return kum; }, get O() { return O; }, get C() { return C; }, get A() { return A; }, get ara() { return ga; }, get kar() { return D.U.uKar.value; }, ey: Ey, titret(d) { try { navigator.vibrate?.(d); } catch { } }, get G() { return G; }, get W() { return W; }, get H() { return H; }, get S() { return S; }, get kamT() { return kamT; }, get sure_() { return sure_; }, get durum() { return durum; }, get hudG() { return hudG; }, get mermi() { return mermi; }, get patla() { return patla; }, oynat: (m, k, t) => oynatT(m, k, t), fuzeYarat, fuzeKoy(n) { O.fuze = n; for (const f of G.fuze) f.visible = true; fuzeYaz(); } }; menuBagla(X); for (const g of TANK_GOREV) g.X = X;
 
+/* kurulum adımlarının arasında tarayıcıya sıra verir: yükleme ekranı donmaz, sistem 'yanıt vermiyor' demez */
+const nefes = () => new Promise(r => setTimeout(r, 16));
 async function basla() { const y = $('#yuk'); try { await D.veriYukle(p => y.style.setProperty('--p', p), KAL.buyuk); y.querySelector('span').textContent = 'Dağlar yerleşiyor'; await new Promise(r => setTimeout(r, 30));
-    C = new D.Cizer($('#c'), KAL); A = new D.Arazi(C.sahne, KAL.N); Y = new Yerustu(C.sahne, KAL); kayaKur(Y.bolum.flatMap(b => b.L).filter(m => m.material === Y.kk)); modelKur(C.sahne); izL = new Iz(C.sahne, 70, .05, 1.1, 1, .34); izR = new Iz(C.sahne, 70, .05, 1.1, 1, .34); mermi = new Mermi(C.sahne); patla = new Patlama(C.sahne); kapi = new Kapilar(C.sahne); toz = new Toz(C.sahne, 70); kum = new Kumanda(K); kum.olay = { kademe() { ses.tik(); }, takim() { if (!O || O.U.yerde || O.U.t.rotor || O.U.t.tank) return; O.U.i.takim = O.U.i.takim ? 0 : 1; if (!O.U.i.takim) O.U.i.flap = 0; ses.takim(); dug(); }, flap() { if (!O || O.U.t.rotor || O.U.t.tank) return; O.U.i.flap = O.U.i.flap >= 1 ? 0 : O.U.i.flap + .5; ses.tik(); dug(); }, kamera() { if (O?.U.t.tank) return fuzeAt(); kamT = (kamT + 1) % 4; K.kam = kamT; yazK(); kum.bak.x = kum.bak.y = 0; uk.sifirla(); ses.tik(); }, fuze: fuzeAt, dur() { durum === 'uc' ? duraklat() : durum === 'ara' && devam(); }, bastan() { if (!O?.g?.cok) uc(); }, sus() { K.ses = K.ses ? 0 : 80; ses.ses = K.ses / 100; }, odak() { if (durum === 'uc') duraklat(); } }; hudG = $('#hud').getContext('2d'); boyut(); addEventListener('resize', boyut); visualViewport?.addEventListener('resize', boyut); document.addEventListener('visibilitychange', () => { if (document.hidden && durum === 'uc') duraklat(); }); if (sp.has('olcum') || window.OLCUM) olcum = new Olcum(C.r, { C, A, Y, KAL, hiz, hizUygula, kare, hud, ucuyor: () => durum === 'uc' && !O.seyir }); menuKur(); menu(); cokKur(X); y.hidden = true; son = performance.now(); requestAnimationFrame(dongu); window.OYUN = { get O() { return O; }, X, C, A, Y, D, T, K, kum, GOREV, uc, menu, adim: kare, fizik: adimla, hud, hudYer: () => O?.U.t.tank ? tankYer() : hudYer(), get durum() { return durum; }, kam: v => { kamT = v; uk.sifirla(); } }; } catch (e) { console.error(e); y.innerHTML = `<h1>Açılamadı</h1><span>${/webgl/i.test(e) ? 'Bu tarayıcı WebGL 2 desteklemiyor. Chrome ya da Safari’nin güncel sürümünü dene.' : 'Harita verisi yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}</span>`; } }
-function boyut() { W = innerWidth; H = innerHeight; const d = Math.min(devicePixelRatio || 1, 2), h = $('#hud'); h.width = W * d; h.height = H * d; hudG.setTransform(d, 0, 0, d, 0, 0); C.taban = Math.min(1, Math.sqrt(KAL.px / (W * H * d * d))); C.olcek = C.taban * hiz.olcek; C.boyut(W, H, d); S = cl(Math.min(W, H) / 400, .88, 1.35); if (Y) Y.im.uniforms.uP.value = d * C.olcek * cl(H / 500, .8, 1.8); for (const k in UV) UV[k].isik.uniforms.uP.value = d * C.olcek; }
+    C = new D.Cizer($('#c'), KAL); /* ekran kartı görüntüyü geri alırsa dokular gider: baştan yükle */ $('#c').addEventListener('webglcontextrestored', () => location.reload()); await nefes(); A = new D.Arazi(C.sahne, KAL.N); await nefes(); Y = new Yerustu(C.sahne, KAL); await nefes(); kayaKur(Y.bolum.flatMap(b => b.L).filter(m => m.material === Y.kk)); modelKur(C.sahne); await nefes(); izL = new Iz(C.sahne, 70, .05, 1.1, 1, .34); izR = new Iz(C.sahne, 70, .05, 1.1, 1, .34); mermi = new Mermi(C.sahne); patla = new Patlama(C.sahne); kapi = new Kapilar(C.sahne); toz = new Toz(C.sahne, 70); kum = new Kumanda(K); kum.olay = { kademe() { ses.tik(); }, takim() { if (!O || O.U.yerde || O.U.t.rotor || O.U.t.tank) return; O.U.i.takim = O.U.i.takim ? 0 : 1; if (!O.U.i.takim) O.U.i.flap = 0; ses.takim(); dug(); }, flap() { if (!O || O.U.t.rotor || O.U.t.tank) return; O.U.i.flap = O.U.i.flap >= 1 ? 0 : O.U.i.flap + .5; ses.tik(); dug(); }, kamera() { if (O?.U.t.tank) return fuzeAt(); kamT = (kamT + 1) % 4; K.kam = kamT; yazK(); kum.bak.x = kum.bak.y = 0; uk.sifirla(); ses.tik(); }, fuze: fuzeAt, dur() { durum === 'uc' ? duraklat() : durum === 'ara' && devam(); }, bastan() { if (!O?.g?.cok) uc(); }, sus() { K.ses = K.ses ? 0 : 80; ses.ses = K.ses / 100; }, odak() { if (durum === 'uc') duraklat(); } }; hudG = $('#hud').getContext('2d'); boyut(); addEventListener('resize', boyut); visualViewport?.addEventListener('resize', boyut); document.addEventListener('visibilitychange', () => { if (document.hidden && durum === 'uc') duraklat(); }); if (sp.has('olcum') || window.OLCUM) olcum = new Olcum(C.r, { C, A, Y, KAL, hiz, hizUygula, kare, hud, ucuyor: () => durum === 'uc' && !O.seyir }); menuKur(); menu(); cokKur(X); y.querySelector('span').textContent = 'Son hazırlık'; await C.isit(); y.hidden = true; son = performance.now(); requestAnimationFrame(dongu); window.OYUN = { get O() { return O; }, X, C, A, Y, D, T, K, kum, GOREV, uc, menu, adim: kare, fizik: adimla, hud, hudYer: () => O?.U.t.tank ? tankYer() : hudYer(), get durum() { return durum; }, kam: v => { kamT = v; uk.sifirla(); } }; } catch (e) { console.error(e); y.innerHTML = `<h1>Açılamadı</h1><span>${/webgl/i.test(e) ? 'Bu tarayıcı WebGL 2 desteklemiyor. Chrome ya da Safari’nin güncel sürümünü dene.' : 'Harita verisi yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}</span>`; } }
+function boyut() { W = innerWidth; H = innerHeight; const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(KAL.tuval / (W * H))), h = $('#hud'); h.width = W * d; h.height = H * d; hudG.setTransform(d, 0, 0, d, 0, 0); C.taban = Math.min(1, Math.sqrt(KAL.px / (W * H * d * d))); C.olcek = C.taban * hiz.olcek; C.boyut(W, H, d); S = cl(Math.min(W, H) / 400, .88, 1.35); if (Y) Y.im.uniforms.uP.value = d * C.olcek * cl(H / 500, .8, 1.8); for (const k in UV) UV[k].isik.uniforms.uP.value = d * C.olcek; }
 function isikKur(s) { const k = s.saat + s.mevsim + s.hava; D.U.uKapal.value = HAVA[s.hava][1]; D.U.uKar.value = MEV[s.mevsim][1]; C.gm.uniforms.uSirrus.value = HAVA[s.hava][2]; if (k === isikAn) return; isikAn = k; const q = SAAT[s.saat]; C.gunes(q[1], q[2], q[3]); A.golge(); ortam(C); C.ilk = true; }
 
 /* ---- menü ---- */
@@ -108,5 +110,5 @@ function kare(dt, tam) { if (durum !== 'ara' && durum !== 'son') adimla(dt); els
   /* güneş bulutun ya da dağın arkasında mı */ const s = D.isik.yon; let gz = 1; const kp2 = k.position; if (kp2.y < 3400) { const t = (3000 - kp2.y) / Math.max(.05, s.y); if (D.haritaOku(kp2.x + s.x * t, kp2.z + s.z * t) > 1 - D.U.uKapal.value + .08) gz = .12; } for (let d = 300, i = 0; i < 12; i++, d *= 1.5) if (D.yukseklik(kp2.x + s.x * d, kp2.z + s.z * d) > kp2.y + s.y * d) { gz = 0; break; } gun += (gz - gun) * Math.min(1, dt * 5); L.intensity = L.intensity;
   if (!sus) { ekT -= dt; if (kt === 1 && ekT < 0) { ekT = .09; ekranCiz(kk[U.tur], U, U.aci(gq), { gorev: O.g?.ad || '', isaret: [...O.isaret, ...(O.hedef ? [{ x: O.hedef.x, z: O.hedef.z }] : []), ...O.dusman.map(d => ({ x: d.p.x, z: d.p.z, kare: 1 }))] }); } } gv += (cl((U.g - 5.6) / 3.2, 0, 1) - gv) * Math.min(1, dt * 1.3); const u = C.sm.uniforms; u.uG.value = sus ? 0 : gv; u.uKirmizi.value = !sus && U.g < -1.5 ? cl((-U.g - 1.5) / 2, 0, .8) : 0; krt = window.DUR ? 1 : Math.min(1, krt + dt * 1.6); u.uKr.value = krt;
   C.ciz(yakin, sure_, { arazi: A, gunesGorunur: gun, poz: 1 }); hud(); ses.kilit = durum === 'uc' && O.silah ? ses.kilit : 0; ses.ses = K.ses / 100; ses.muz = K.muz / 100; if (ses.c) { { const a = k.position, l = sk.uzaklik = a.distanceTo(gp); sk.yakinlasma = kt === 3 && !O.seyir ? (U.v.x * (a.x - gp.x) + U.v.y * (a.y - gp.y) + U.v.z * (a.z - gp.z)) / Math.max(1, l) : 0; ses.oyna(U, (kt === 1 || !!O.durbun) && !O.seyir, durum !== 'uc' || !!U.bitti, sk); } ses.muzik(durum === 'uc'); } }
-function dongu(t) { requestAnimationFrame(dongu); if (window.DUR) return; const dt = cl((t - son) / 1000, .001, .1), ham = t - son; son = t; olcum?.basla(); kare(dt); if (olcum) { olcum.bitir(); if (!document.hidden && ham > 0 && ham < 400) olcum.adim(ham, durum === 'uc' ? O.U : null, C.olcek, K.kalite); } /* akıcılık: çözünürlüğü ve uzak ayrıntıyı kendisi ayarlar (hiz.js) */ if (document.hidden || ham <= 0 || ham > 400) return; if (durum === 'uc' && !O.seyir && hiz.adim(ham)) { hizUygula(); olcum?.not('ayar'); } }
+function dongu(t) { requestAnimationFrame(dongu); if (window.DUR) return; /* zayıf cihaz: menü ve duraklatma saniyede 30 kare, dokunma ve kaydırmaya yer kalsın */ const yari = ZAYIF && durum !== 'uc'; if (yari && t - son < 30) return; const dt = cl((t - son) / 1000, .001, .1), ham = t - son; son = t; olcum?.basla(); kare(dt); if (olcum) { olcum.bitir(); if (!document.hidden && ham > 0 && ham < 400) olcum.adim(ham, durum === 'uc' ? O.U : null, C.olcek, K.kalite); } /* akıcılık: çözünürlüğü ve uzak ayrıntıyı kendisi ayarlar (hiz.js) */ if (document.hidden || ham <= 0 || ham > 400) return; if ((durum === 'uc' ? !O.seyir : yari && durum === 'menu') && hiz.adim(yari ? ham / 2 : ham)) { hizUygula(); olcum?.not('ayar'); } }
 basla();

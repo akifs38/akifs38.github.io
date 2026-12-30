@@ -1,7 +1,7 @@
 /* Turna: kurgusal kurtarma helikopteri. Tamamı kodla. Gövde ekseni: burun -Z, sağ +X, yukarı +Y; sıfır noktası ağırlık merkezi, kızak tabanı y = -1,62. Fiziği rotor.js içinde. */
 import * as T from '../lib/three.module.min.js';
-import { govde, kanat, topla, ortakMat, ortakMetal, isiklar, V3, mes, kutu, silindir, boyuna, boya, uvK, bur, boru, golgelik, katla, pilot, camMat, kanatM, bayrakCiz } from './ucak.js?v=10';
-import { kokpit } from './kokpit.js?v=10';
+import { govde, kanat, topla, ortakMat, ortakMetal, isiklar, V3, mes, kutu, silindir, boyuna, boya, uvK, bur, boru, golgelik, katla, pilot, camMat, kanatM, bayrakCiz } from './ucak.js?v=11';
+import { kokpit } from './kokpit.js?v=11';
 const Y90 = Math.PI / 2, TAU = Math.PI * 2, SARI = '#f0b016', LAC = '#152a40', KOYU = '#1b2024', N = 48;
 /* gövde kesitleri [z, cy, yarı genişlik, üst, alt, keskinlik]; cam sırası öne yatsın diye üst yarı geriye kaydırılır */
 const GS = [[-3.75, -.30, .03, .03, .03, 2], [-3.45, -.27, .44, .27, .30, 2.1], [-2.9, -.16, .76, .56, .54, 2.2], [-2.1, 0, .97, .86, .76, 2.4], [-1.2, .08, 1.04, .98, .86, 2.7], [0, .12, 1.04, 1.0, .90, 2.8], [1.0, .20, .96, .92, .84, 2.6], [1.9, .42, .64, .62, .58, 2.3], [2.7, .58, .36, .38, .34, 2.1], [4.3, .70, .25, .26, .24, 2], [6.0, .84, .17, .18, .17, 2], [6.1, .84, .02, .02, .02, 2]], BOY = 9.85, BV = .86 /* kaplamanın gövdeye ayrılan payı; kalanı kuyruk dikmesinin */;

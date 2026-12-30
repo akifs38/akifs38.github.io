@@ -2,12 +2,12 @@
    Meydan iki oyunun ortak yarısıdır: bilgisayara karşı görev (TANK_GOREV) ve arkadaşla düello (cokTank, cok.js çağırır). Kurallar ikisinde de aynıdır.
    Rakip arayüzü: p, q, v (THREE), kY, kP, can, olu, ad, m (model), ciz(t, a). Arkadaşta vuruşa atan karar verir (ne görüyorsa onu vurur), cana hedef. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik } from './dunya.js?v=10';
-import { MX, MZ, R as ALAN_R, SET, DUVAR, KAYA, DOGUM, alanAc, alanKapa, engel } from './alan.js?v=10';
-import { Tank, TANK, KULE, MIL, NAMLU, atisAci, isabet, HASAR } from './palet.js?v=10';
-import { kangal } from './tank.js?v=10';
-import { Toz } from './efekt.js?v=10';
-import { yonu, sure } from './gorev.js?v=10';
+import { yukseklik } from './dunya.js?v=11';
+import { MX, MZ, R as ALAN_R, SET, DUVAR, KAYA, DOGUM, alanAc, alanKapa, engel } from './alan.js?v=11';
+import { Tank, TANK, KULE, MIL, NAMLU, atisAci, isabet, HASAR } from './palet.js?v=11';
+import { kangal } from './tank.js?v=11';
+import { Toz } from './efekt.js?v=11';
+import { yonu, sure } from './gorev.js?v=11';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, sar = a => a - 6.2831853 * Math.round(a / 6.2831853), RAD = Math.PI / 180;
 export const CAN = 100, KAC = 3 /* kaç kez vuran kazanır */, EN_UZUN = 360, DOGUS = 4 /* sn */, YON = ['on', 'yan', 'arka'], YON_AD = { on: 'Önden', yan: 'Yandan', arka: 'Arkadan' };
 const D1 = V(), D2 = V(), D3 = V(), D4 = V(), D5 = V(), P1 = V(), P2 = V(), GOZ = V(), YK = V(0, 1, 0), ALT = V(0, -1, 0), q4 = new T.Vector4, pv = new T.Matrix4;

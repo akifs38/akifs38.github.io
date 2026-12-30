@@ -3,8 +3,8 @@
    Dönüş iki paletin ters çekişinden gelir (paletin yere sürtünme payı momentten düşülmüştür), yana kayma sürtünmeyle durur. Kule dünyaya göre dengelidir: gövde sallansa da namlu yönünü korur.
    Gövde ekseni: burun -Z, sağ +X, yukarı +Y; sıfır noktası ağırlık merkezi, düz yerde zeminden 1,10 m yukarıda. Kurgusal araçtır, sayılar bu sınıfın yaklaşık değerleridir. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik } from './dunya.js?v=10';
-import { deger } from './alan.js?v=10';
+import { yukseklik } from './dunya.js?v=11';
+import { deger } from './alan.js?v=11';
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, sar = a => a - 6.2831853 * Math.round(a / 6.2831853), V = () => new T.Vector3, W0 = 46000 * 9.81;
 export const PALET = 1.42 /* paletin gövde ortasına uzaklığı */, YER = 1.10, BOY = 3.55, EN = 1.78 /* yarı boy, yarı en */;
 export const TANK = { tank: 1, rotor: 0, m: 46000, I: [210000, 236000, 84000] /* yunuslama, sapma, yatış */, guc: 770e3, vi: 17, vg: 8.5, wd: 1.0, vmax: 17, vy: 17, vr: 1, gmax: 9, gmin: -9, uc: [[0, 1.4, -3.6], [0, 1.4, 3.6], [-1.8, 0, 0], [1.8, 0, 0]], tkr: [[0, -1.1, 0]],

@@ -43,7 +43,8 @@ export class Sahne {
     const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), o = new T.Vector3(1, 1, 1); [t0, t1].forEach((t, i) => { const a = this.atk[i], x = document.createElement('canvas'); doku(x, TAKIM[t].ad, TAKIM[t].r, { en: 230, boy: 48, i: 4, olcek: 1, kenar: 0, pay: .62 }); a.material.map?.dispose(); a.material.map = tex(x, 4); a.material.needsUpdate = true; a.count = Math.min(90, S[i].length); S[i].slice(0, 90).forEach((p, j) => a.setMatrixAt(j, m.compose(v.set(p[0] + Math.sin(p[3]) * .3, p[1] + 1.12, p[2] + Math.cos(p[3]) * .3), q.setFromEuler(e.set(-.15, p[3], (r() - .5) * .2, 'YXZ')), o))); a.instanceMatrix.needsUpdate = true; });
   }
   patla(t, x, z) { const c = new T.Color(); this.kon.visible = true; this.konT = 0; this.kn.forEach((k, i) => { k.p.set(x + (Math.random() - .5) * 16, 9 + Math.random() * 9, z + (Math.random() - .5) * 14); k.v.set((Math.random() - .5) * 2, -1.5 - Math.random() * 1.6, (Math.random() - .5) * 2); k.a = Math.random() * 6; this.kon.setColorAt(i, c.set(this.renk[t][i % 2])); }); this.kon.instanceColor.needsUpdate = true; }
-  boyut(w, h) { this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.k.aspect = w / h; this.dik = h > w; this.kes = true; }
+  /* piksel sayısı sınırlı: büyük ekranlı tablet, telefonun üç dört katını çizmesin */
+  boyut(w, h) { this.pr = Math.min(this.pr, Math.sqrt((this.dusuk ? .95e6 : 4e6) / Math.max(1, w * h))); this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.k.aspect = w / h; this.dik = h > w; this.kes = true; }
   /* tur: 'mac' | 'gol' (golcü) | 'tekrar' (açı no) | 'menu' */
   kamera(k, dt, { tur = 'mac', n = 0, kisi = 0, taraf = 0 } = {}) {
     const P = this.kp, B = this.kb, o = this.od, v = this.k; let fov = 48, hiz = 4.2; if (tur === 'mac') {

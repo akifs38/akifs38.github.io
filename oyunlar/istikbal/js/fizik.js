@@ -1,10 +1,10 @@
 /* Uçuş fiziği: 6 serbestlik derecesi. Öteleme kuvvetten, dönme momentten hesaplanır; yüzey açılarını ucuskontrol.js seçer.
    Gövde ekseni: burun -Z, sağ +X, yukarı +Y. SI birimleri. Katsayıların kaynağı ve varsayımlar: FIZIK.md */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, rast } from './dunya.js?v=10';
-import { kontrol } from './ucuskontrol.js?v=10';
-import { carpan, hazirla, egim } from './carpisma.js?v=10';
-import { rotorAdim, rotorSifirla, CIK } from './rotor.js?v=10';
+import { yukseklik, rast } from './dunya.js?v=11';
+import { kontrol } from './ucuskontrol.js?v=11';
+import { carpan, hazirla, egim } from './carpisma.js?v=11';
+import { rotorAdim, rotorSifirla, CIK } from './rotor.js?v=11';
 /* Sabit adım: aynı kumanda her cihazda ve her kare hızında aynı uçuşu verir. */
 export const ADIM = 1 / 120;
 const cl = (x, a, b) => x < a ? a : x > b ? b : x, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), DER = Math.PI / 180;

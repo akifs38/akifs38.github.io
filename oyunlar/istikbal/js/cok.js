@@ -3,12 +3,12 @@
    Kim karar verir: mermi isabetine atan (ne görüyorsa onu vurur), füzeden kaçışa ve cana hedef olan, yarış süresine herkes kendisi.
    ana.js kancaları: g.kur, g.bekle (başlamadan önce sayar), g.adim, g.kaza, g.hud, g.fuzeAtildi, g.temizle. */
 import * as T from '../lib/three.module.min.js';
-import { yukseklik, pistDunya } from './dunya.js?v=10';
-import { FILO } from './filo.js?v=10';
-import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=10';
-import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=10';
-import { Santral, Hat } from './ag.js?v=10';
-import { cokTank, tankOlay, rakipHazirla, CAN as TANK_CAN } from './tatbikat.js?v=10';
+import { yukseklik, pistDunya } from './dunya.js?v=11';
+import { FILO } from './filo.js?v=11';
+import { GOREV as TEMEL, kapili, yonu, sure, PY } from './gorev.js?v=11';
+import { SAAT, HAVA, MEV, DN, tamEkran } from './menu.js?v=11';
+import { Santral, Hat } from './ag.js?v=11';
+import { cokTank, tankOlay, rakipHazirla, CAN as TANK_CAN } from './tatbikat.js?v=11';
 const $ = s => document.querySelector(s), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cl = (x, a, b) => x < a ? a : x > b ? b : x, simdi = () => performance.now(), Y = (x, k = 100) => Math.round(x * k) / k;
 const CAN = 12, FUZE_HASAR = 8, KAC = 3 /* kaç düşüren kazanır */, EN_UZUN = 360, DAVET = 25;
 export const KIP = {
