@@ -8,7 +8,7 @@ import { type AthleteView, loadAthlete } from '../src/client/view/AthleteView.ts
 import { MatchCast, SetPieceCast } from '../src/client/view/Cast.ts';
 import { DEFAULT_LOOK, KEEPER_LOOK, RIVAL_LOOK } from '../src/client/view/kit.ts';
 import { aimAt } from '../test/lib/aim.ts';
-const A = await loadAthlete(new URL('../public/model/', location.href).href), cam = new PerspectiveCamera(), I = A.rig.index, BONES = ['Hips', 'Spine2', 'Head', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot', 'LeftArm', 'LeftForeArm', 'RightArm', 'RightForeArm'], P = ['Hips', 'Head', 'LeftFoot', 'RightFoot', 'LeftHand', 'RightHand'];
+const A = await loadAthlete(new URL('../public/model/', location.href).href), cam = new PerspectiveCamera(), BONES = ['Hips', 'Spine2', 'Head', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot', 'LeftArm', 'LeftForeArm', 'RightArm', 'RightForeArm'], P = ['Hips', 'Head', 'LeftFoot', 'RightFoot', 'LeftHand', 'RightHand'];
 interface Shot { t: number; pos: Vector3[]; rot: Quaternion[]; toe: number; ball: Vector3 }
 const shot = (v: AthleteView, t: number, b: { x: number; y: number; z: number }): Shot => { v.root.updateMatrixWorld(true); const at = (n: string): Bone => v.root.getObjectByName(n) as Bone; return { t, pos: P.map(n => at(n).getWorldPosition(new Vector3())), rot: BONES.map(n => at(n).getWorldQuaternion(new Quaternion())), toe: Math.min(...['Left', 'Right'].flatMap(s => [at(`${s}Toe`).getWorldPosition(new Vector3()).y - 0.052, at(`${s}Foot`).getWorldPosition(new Vector3()).y - 0.092])), ball: new Vector3(b.x, b.y, b.z) }; };
 const out: string[] = [], bad = { turn: 0, name: '' };

@@ -59,10 +59,11 @@ Her görevin kendi sınavı ve çözümü vardır. İlerleme ziyaretçinin taray
 - 📏 **[Silindir Sağ–Sol Seviye Eşitleme](https://akifs38.github.io/silindir-seviye/)** — 2× ERTL 4–20 mA cetvel, DVP28SV + DVP04AD-S, DOP-107EV ekran simülasyonu; [mobil doküman](https://akifs38.github.io/silindir-seviye/dokuman.html) (`silindir-seviye/`)
 - 🐢 **[Vesikalık Anahtarlık · Dalyan](https://akifs38.github.io/vesikalik-cerceve/)** — 35×45 mm fotoğraflı, klipsli, vidasız 3D baskı anahtarlık; Caretta, bulut, mavi yengeç, kaya mezarı, güneş…, arka yazı, tarayıcıda STL (`vesikalik-cerceve/`)
 
-## Frikik (`oyunlar/frikik/`, kaynağı `frikik-src/`)
+## Atkı Ligi (`oyunlar/atki-ligi/`, kaynağı `frikik-src/`)
 
-Tarayıcıda 3 boyutlu serbest vuruş, penaltı, 1'e 1, çevrimiçi düello ve 6'ya 6 Atkı Ligi; hepsi tek menüden seçilir. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `oyunlar/frikik/` klasörüne yazar; orası elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
+Tarayıcıda 3 boyutlu futbol, tek oyun: 6'ya 6 lig ve dostluk maçı, Frikik (serbest vuruş, penaltı), 1'e 1, çevrimiçi oyun ve antrenman. TypeScript + Vite projesidir: değişiklik `frikik-src/` içinde yapılır, `npm run release` çıktıyı `oyunlar/atki-ligi/` klasörüne yazar; orası elle değiştirilmez. Mimari, fizik, eşzamanlama ve sunucu kurulumu `frikik-src/README.md` dosyasındadır.
 
-### Atkı Ligi (`oyunlar/frikik/lig/`, kaynağı `frikik-src/public/lig/`)
+Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez.
 
-Telefonda dik oynanan 3 boyutlu, altışar kişilik futbol. Derleme yok. `js/mac.js` kurallar ve top (ekrandan bağımsız, 1/60 sn sabit adım), `js/akil.js` yapay zekâ, `js/sahne.js` ve `js/adam.js` görüntü, `js/atki.js` örgü yazılar, `js/takim.js` takımlar ve fikstür. Takım adları, formalar ve oyuncular uydurmadır; gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez. JS ya da CSS değişince `?v=` numarası her dosyada birlikte artar. Sınama: `node frikik-src/test-lig/mac.mjs` (denge) ve `node frikik-src/test-lig/oyun.cjs` (tarayıcı). Frikik menüsünden açılır, “Ana menü” ile geri dönülür. `futbol/`, `frikik/` ve kökteki `istikbal/` yalnız yönlendirme sayfalarıdır.
+Eski adresler (`oyunlar/frikik/`, `oyunlar/frikik/lig/`, `frikik/`, `futbol/`) buraya yönlendirir; `oyun.json` içindeki `"gizli": true` yönlendirme klasörünü oyun listesinden çıkarır.
+

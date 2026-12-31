@@ -9,6 +9,13 @@ export const KITS: { name: string; look: Pick<Look, 'shirt' | 'trim' | 'shorts' 
   { name: 'Demirkır', look: { shirt: '#f1f0ea', trim: '#17181a', shorts: '#17181a', socks: '#f1f0ea', pattern: 1 } }, { name: 'Dalgakıran', look: { shirt: '#7a1530', trim: '#3f9ed8', shorts: '#f1f0ea', socks: '#7a1530', pattern: 1 } },
   { name: 'Gece', look: { shirt: '#15171c', trim: '#c8f560', shorts: '#15171c', socks: '#15171c', pattern: 5 } }, { name: 'Beyaz', look: { shirt: '#f4f5f2', trim: '#1d4fd8', shorts: '#f4f5f2', socks: '#f4f5f2', pattern: 4 } },
 ];
+/** The kits of the four league teams; `away` turns the colours round. */
+export const teamKit = (t: number, away = false): (typeof KITS)[number]['look'] => { const k = KITS[t]!.look; return away ? { ...k, shirt: k.trim, trim: k.shirt, shorts: k.shirt, socks: k.trim } : k; };
+const rgb = (h: string): number[] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), apart = (a: string, b: string): number => { const [p, q] = [rgb(a), rgb(b)]; return Math.hypot((p[0]! - q[0]!) * 0.6, (p[1]! - q[1]!) * 1.1, (p[2]! - q[2]!) * 0.5); };
+/** which kit the other team wears: the one that is harder to mistake for mine */
+export const awayKit = (me: number, other: number): boolean => { const a = KITS[me]!.look, b = KITS[other]!.look, near = (s: string): number => apart(a.shirt, s) + 0.35 * apart(a.trim, s); return near(b.trim) > near(b.shirt) * 1.15; };
+/** one colour for each team on the dark board and the small map: bright enough to see, and not to be mixed up */
+export const teamMarks = (a: { shirt: string; trim: string }, b: { shirt: string; trim: string }): [string, string] => { let best: [string, string] = [a.shirt, b.shirt], top = -1; for (const p of [a.shirt, a.trim]) for (const q of [b.shirt, b.trim]) { const v = Math.min(apart(p, '#0a0e14') * 1.4, apart(q, '#0a0e14') * 1.4, apart(p, q)) + (p === a.shirt ? 18 : 0) + (q === b.shirt ? 18 : 0); if (v > top) { top = v; best = [p, q]; } } return best; };
 export const DEFAULT_LOOK: Look = { ...KITS[4]!.look, boots: '#e9ecef', skin: 1, hair: 0, tint: '#2b1d14', number: 10 };
 export const RIVAL_LOOK: Look = { ...KITS[0]!.look, boots: '#101114', skin: 2, hair: 1, tint: '#17100c', number: 8 };
 export const KEEPER_LOOK: Look = { shirt: '#1fae6b', trim: '#0b3f28', shorts: '#137a4a', socks: '#1fae6b', boots: '#101114', pattern: 0, skin: 0, hair: 2, tint: '#3a2718', number: 1 };

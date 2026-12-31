@@ -7,7 +7,7 @@ import { loadAthlete } from '../view/AthleteView.ts';
 import { dprRange, guessQuality, type Quality } from '../view/quality.ts';
 import { live } from './bits.tsx';
 import { Hud } from './Hud.tsx';
-import { FreeKick, Invite, LookScreen, Match, Menu, NameScreen, OnlineScreen, Penalty, Practice, RanksScreen, RoomScreen, StatsScreen } from './Screens.tsx';
+import { FriendlyScreen, FrikikScreen, Invite, LeagueScreen, LookScreen, Match, Menu, NameScreen, OnlineScreen, Practice, RanksScreen, RoomScreen, StatsScreen, TeamScreen } from './Screens.tsx';
 import { SettingsScreen } from './Settings.tsx';
 import { app, profile, settings } from './store.ts';
 
@@ -21,11 +21,11 @@ function Driver({ setDpr }: { setDpr: (d: number) => void }): ReactNode {
   // pixels first, decoration second: the simulation itself never gets cheaper
   return <PerformanceMonitor ms={350} iterations={7} threshold={0.8} flipflops={5} bounds={() => [44, 56]} factor={1} step={0.25} onChange={({ factor }) => { const [floor, top] = dprRange(q, size.width, size.height); setDpr(floor + (top - floor) * factor); if (factor === 0 && choice === 'auto' && ++low.current > 1 && q !== 'low') setQ(DOWN[q]); }} />;
 }
-const PAGES: Record<string, () => ReactNode> = { name: NameScreen, menu: Menu, freekick: FreeKick, penalty: Penalty, match: Match, practice: Practice, online: OnlineScreen, room: RoomScreen, settings: SettingsScreen, look: LookScreen, stats: StatsScreen, ranks: RanksScreen, game: Hud };
+const PAGES: Record<string, () => ReactNode> = { name: NameScreen, menu: Menu, league: LeagueScreen, team: TeamScreen, friendly: FriendlyScreen, frikik: FrikikScreen, match: Match, practice: Practice, online: OnlineScreen, room: RoomScreen, settings: SettingsScreen, look: LookScreen, stats: StatsScreen, ranks: RanksScreen, game: Hud };
 export function App(): ReactNode {
   const screen = app.use(s => s.screen), fail = app.use(s => s.fail), toasts = app.use(s => s.toasts), /* Canvas puts its own dpr back every time App renders, so the governor's choice has to live here */ [dpr, setDpr] = useState(() => { const c = settings.get().quality; return dprRange(c === 'auto' ? guessQuality() : c, innerWidth, innerHeight)[1]; }), [lost, setLost] = useState(false), P = PAGES[screen]; useEffect(() => { document.body.dataset.screen = screen; document.getElementById('boot')?.remove(); }, [screen]);
   useEffect(() => { const k = (e: KeyboardEvent): void => { if (e.key !== 'Escape' || app.get().screen === 'game') return; const s = app.get().screen; if (s === 'room') { live.engine?.net.leave(); app.set({ screen: 'online' }); } else if (s !== 'menu' && s !== 'name' && s !== 'load') { if (s === 'online') live.engine?.net.leave(); app.set({ screen: 'menu' }); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
   return <><Canvas className="stage" shadows="percentage" dpr={dpr} gl={{ antialias: true, powerPreference: 'high-performance', stencil: false }} camera={{ fov: 40, near: 0.1, far: 700, position: [0, 3, 30] }} onCreated={({ gl }) => { const c = gl.domElement; c.addEventListener('webglcontextlost', e => { e.preventDefault(); setLost(true); }); c.setAttribute('aria-hidden', 'true'); }} fallback={<p>Bu tarayıcı 3 boyutlu çizimi desteklemiyor.</p>}><Driver setDpr={setDpr} /></Canvas>
-    {screen === 'load' && !fail && <div className="load" role="status"><h1>Frikik</h1><i /><p>Stadyum hazırlanıyor</p></div>}{(fail || lost) && <div className="over"><section className="endcard"><h2>{lost ? 'Görüntü durdu' : 'Açılamadı'}</h2><p>{lost ? 'Cihaz ekran kartını oyundan aldı. Yenileyince kaldığın menüden devam edersin.' : fail}</p><div className="row"><button type="button" className="b pri" onClick={() => location.reload()}><span>Yenile</span></button></div></section></div>}
+    {screen === 'load' && !fail && <div className="load" role="status"><h1>Atkı Ligi</h1><i /><p>Stadyum hazırlanıyor</p></div>}{(fail || lost) && <div className="over"><section className="endcard"><h2>{lost ? 'Görüntü durdu' : 'Açılamadı'}</h2><p>{lost ? 'Cihaz ekran kartını oyundan aldı. Yenileyince kaldığın menüden devam edersin.' : fail}</p><div className="row"><button type="button" className="b pri" onClick={() => location.reload()}><span>Yenile</span></button></div></section></div>}
     {P && <P />}<Invite /><div className="toasts" role="status" aria-live="polite">{toasts.map(t => <p key={t.id}>{t.text}</p>)}</div></>;
 }

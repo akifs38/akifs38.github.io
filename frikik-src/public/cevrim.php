@@ -1,5 +1,5 @@
 <?php
-/* Frikik rehberi: kim açık, kimin odası var, kime ne mesaj var. Oyun verisi iki tarayıcı arasında doğrudan gider;
+/* Atkı Ligi rehberi: kim açık, kimin odası var, kime ne mesaj var. Oyun verisi iki tarayıcı arasında doğrudan gider;
    doğrudan bağlanamayan iki oyuncunun paketleri de buradan geçer (r isteği). Kalıcı kayıt yoktur: her şey saniyeler içinde silinir.
    İstek (JSON): g gizli anahtar (32 onaltılık, sekmeye özel). Herkesin gördüğü kimlik bunun özetidir, bu yüzden başkasının kutusu okunamaz.
      yoklama:  {g, a ad, d durum: m | u | o:KOD:mod | q:mod, z 1 ise listede görünme, j aranan oda kodu, m [[kime, içerik]...]}

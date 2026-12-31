@@ -27,7 +27,7 @@ export function serve(o: { port?: number; origins?: string[]; data?: string; roo
 
   const http = createServer((q: IncomingMessage, a: ServerResponse) => {
     const url = (q.url ?? '/').split('?')[0]!; if (url === '/health') { a.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }).end(JSON.stringify({ ok: true, players: hub.members.size, rooms: hub.rooms.size })); return; }
-    if (root && url === '/config.json') { a.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end('{"server":"self"}'); return; }
+    if (root && url.endsWith('/config.json')) { a.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end('{"server":"self"}'); return; }
     if (root && (q.method === 'GET' || q.method === 'HEAD')) { let f = normalize(join(root, decodeURIComponent(url))); if (!f.startsWith(normalize(root + sep)) && f !== normalize(root)) { a.writeHead(403).end(); return; } if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (existsSync(f)) { a.writeHead(200, { 'Content-Type': TYPES[extname(f)] ?? 'application/octet-stream' }); createReadStream(f).pipe(a); return; } }
     a.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
   });

@@ -1,7 +1,7 @@
-/* Maçın kendisi: saha, top, oyuncular, kurallar. Ekran bilmez, tarayıcısız da çalışır (test/mac.mjs).
+/* Maçın kendisi: saha, top, oyuncular, kurallar. Ekran bilmez, tarayıcısız da çalışır (test-lig/mac.mjs).
    Metre ve saniye. x sahanın eni, z boyu; 0. takım (oyuncunun takımı) -z yönüne, yani ekranda yukarı hücum eder. Sabit adım: DT. */
-import { topsuz, toplu, kaleci } from './akil.js?v=4';
-export const W = 34, L = 58, KG = 3.3, KY = 2.4, CX = 9.5, CZ = 9.5, PEN = 7.5, R = .14, DT = 1 / 60, ALAN = 9, BOY = 3 + 12 * ALAN;
+import { topsuz, toplu, kaleci } from './akil.js';
+export const W = 34, L = 58, KG = 3.3, KY = 2.4, CX = 9.5, CZ = 9.5, PEN = 7.5, R = .14, DT = 1 / 60, ALAN = 12, BOY = 3 + 12 * ALAN;
 export const KOD = { kos: 0, kay: 1, dus: 2, dal: 3, sevin: 4, tac: 5, el: 6, kafa: 7, uz: 8 };
 export const cl = (x, a, b) => x < a ? a : x > b ? b : x, uz = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export const acFark = (a, b) => { let d = (b - a) % 6.283185; return d > 3.141593 ? d - 6.283185 : d < -3.141593 ? d + 6.283185 : d; };
@@ -72,7 +72,7 @@ export class Mac {
   /* Vuruştan önce gerilir: gövde hedefe döner, bacak geriye gider; top, sayaç (p.vur) sıfıra gelince çıkar. p.ek: işareti ayak (+ sağ), büyüklüğü savuruş. */
   ger(p, tur, guc = 0, nis = 0, m = null, sure = GER[tur]) {
     if (p.kur) return; const b = this.b, i = this.girdi, y = this.yon(p.t), n = Math.hypot(i.x, i.z), ben = this.insan(p), q = m || (this.isaret?.p === p && this.isaret.m); p.yn = tur === 'sut' ? (ben && n > .4 && i.z * y < -.45 ? Math.atan2(i.x, i.z) : Math.atan2(nis * KG - b.x, y * L / 2 - b.z)) : q ? Math.atan2(q.x - p.x, q.z - p.z) : ben && n > .25 ? Math.atan2(i.x, i.z) : p.yon;
-    p.kur = { tur, guc, nis, m }; p.vur = -sure; p.koru = Math.max(p.koru, sure + .03); p.ek = ayakSec(p) * (tur === 'pas' ? .45 : tur === 'uzun' ? .8 : .7 + guc * .3);
+    p.kur = { tur, guc, nis, m }; p.vur = -sure; p.koru = Math.max(p.koru, sure + .03); p.ek = ayakSec(p) * (tur === 'pas' ? .45 : tur === 'uzun' ? .6 : .7 + guc * .3);
   }
   gerili(p) { const q = p.kur, dur = this.faz === 'dur' && this.d.al === p; if (dur) p.kod = 0; else if (this.sahip !== p || this.elde || p.kod || this.faz !== 'oyun') { p.kur = null; p.vur = 9; return; } if (p.vur < -1e-6) return; p.kur = null; p.vur = 0; if (q.tur === 'sut') this.sut(p, q.guc, q.nis); else this.pas(p, q.tur === 'uzun', q.m || undefined); }
   vurus(p, vx, vy, vz, e = 0) { const b = this.b; p.yn = Math.atan2(vx, vz); if (p.vur > .3) p.ek = ayakSec(p) * cl(Math.hypot(vx, vz) / 26, .4, 1); if (b.y > 1.6 && p.kod === KOD.tac) b.y = 1.9; this.birak(); this.sahip = null; b.vx = vx; b.vy = vy; b.vz = vz; b.e = e; p.k = .45; p.vur = 0; if (p.kod === KOD.tac || p.kod === KOD.el) p.kod = 0; this.son = p; this.faz = this.faz === 'dur' ? 'oyun' : this.faz; this.gelT = 0; this.sutCanli = false; }
@@ -219,5 +219,5 @@ export class Mac {
   golSonu() { for (const p of this.o) p.kod = 0; this.santra(1 - this.goller.at(-1).t); }
   ikinci() { this.devre = 2; this.t = 0; this.ilk ??= 0; this.santra(this.goller.length % 2 ? 0 : 1); }
   /* çizim için: top xyz, sonra her oyuncu ALAN sayı */
-  yaz(k = new Float32Array(BOY)) { const b = this.b; k[0] = b.x; k[1] = b.y; k[2] = b.z; let i = 3; for (const p of this.o) { k[i] = p.x; k[i + 1] = p.z; k[i + 2] = p.yon; k[i + 3] = p.kod; k[i + 4] = p.kt; k[i + 5] = p.faz; k[i + 6] = Math.hypot(p.vx, p.vz); k[i + 7] = p.vur; k[i + 8] = p.ek; i += ALAN; } return k; }
+  yaz(k = new Float32Array(BOY)) { const b = this.b; k[0] = b.x; k[1] = b.y; k[2] = b.z; let i = 3; for (const p of this.o) { k[i] = p.x; k[i + 1] = p.z; k[i + 2] = p.yon; k[i + 3] = p.kod; k[i + 4] = p.kt; k[i + 5] = p.faz; k[i + 6] = Math.hypot(p.vx, p.vz); k[i + 7] = p.vur; k[i + 8] = p.ek; k[i + 9] = p.vx; k[i + 10] = p.vz; k[i + 11] = p.yn; i += ALAN; } return k; }
 }

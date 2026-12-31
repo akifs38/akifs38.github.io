@@ -1,8 +1,8 @@
 import { Vector3 } from 'three';
 import { DT } from '../../../shared/constants.ts';
 import type { Look } from '../../../shared/net/protocol.ts';
-import type { Contact } from '../../../shared/physics/PhysicsEngine.ts';
-import { type MatchEvent, MatchSim } from '../../../shared/sim/MatchSim.ts';
+import type { Ball, Contact } from '../../../shared/physics/PhysicsEngine.ts';
+import type { MatchEvent } from '../../../shared/sim/MatchSim.ts';
 import type { ShotReport, SimEvent } from '../../../shared/sim/SetPieceSim.ts';
 import { SetPieceSim } from '../../../shared/sim/SetPieceSim.ts';
 import type { TechniqueId } from '../../../shared/systems/ShootingSystem.ts';
@@ -20,7 +20,7 @@ const P = new Vector3();
 export abstract class Play {
   protected acc = 0; protected cams: CameraName[] | null = null; private camAt = 0; private feet = 0; paused = false; protected back = 4.2;
   constructor(protected readonly e: GameEngine) { hud.set({ ...HUD0, device: e.input.device, camera: settings.get().camera }); }
-  abstract readonly sim: SetPieceSim | MatchSim; abstract frame(dt: number): void; abstract press(a: Action): void; abstract release(a: Action): void; command(_c: Command): void { } tap(_p: Pointer): void { } resume(): void { } dispose(): void { this.stopReplay(); }
+  abstract readonly sim: { readonly ball: Ball }; abstract frame(dt: number): void; abstract press(a: Action): void; abstract release(a: Action): void; command(_c: Command): void { } tap(_p: Pointer): void { } resume(): void { } dispose(): void { this.stopReplay(); }
   get replaying(): boolean { return this.cams !== null; }
 
   protected onSet = (ev: SimEvent): void => {

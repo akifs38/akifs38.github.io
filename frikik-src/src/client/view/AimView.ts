@@ -4,6 +4,7 @@ import type { SetPieceSim } from '../../shared/sim/SetPieceSim.ts';
 import { predictPath, type ShotCommand } from '../../shared/systems/ShootingSystem.ts';
 import { MatchSim } from '../../shared/sim/MatchSim.ts';
 
+export interface Spot { x: number; z: number; color: string; size: number }
 const MAX = 90;
 /** a triangle that points down, its tip at the origin */
 const tri = (w: number, h: number, y: number): [number, number][] => [[0, y], [w, y + h], [-w, y + h]];
@@ -26,11 +27,15 @@ export class AimView {
   }
   /** `dt` in seconds; offsets: the smoothing of the online view */
   pass(s: MatchSim | null, me: number, cam: PerspectiveCamera, dt: number, offsets?: { x: number; z: number }[]): void {
-    if (!this.full) this.marker(); this.planAt -= dt; if (!s) { this.who = -1; this.shown = 0; } else if (this.planAt <= 0) { this.planAt = 0.09; const q = s.passPlan(me); this.who = q ? q.to : -1; if (q) this.clear = q.risk < (this.clear ? 0.75 : 0.6); }
-    const m = s && this.who >= 0 ? s.players[this.who] : undefined, p = s?.players[s.active[me as 0 | 1]]; this.shown = m && p && m !== p ? Math.min(1, this.shown + dt * 9) : 0; if (!m || !p || !this.shown) { this.to.visible = this.way.visible = false; return; }
-    const o = offsets?.[m.id], x = m.x + (o?.x ?? 0), z = m.z + (o?.z ?? 0); Vv.set(x, 2.12 + m.y, z); const far = Vv.distanceTo(cam.position), n = Vv.clone().project(cam), out = Math.abs(n.x) > 0.94 || n.y > 0.8 || n.y < -0.96 || n.z > 1; this.to.visible = !out; this.way.visible = out;
-    if (!out) { this.to.position.copy(Vv); this.to.quaternion.copy(cam.quaternion); this.to.scale.setScalar(this.shown * Math.max(0.7, far * 0.052)); this.full.visible = this.clear; this.open.visible = !this.clear; }
-    else { const u = offsets?.[p.id], a = Math.atan2(x - p.x, z - p.z); this.way.position.set(p.x + (u?.x ?? 0) + Math.sin(a) * 1.9, 0.06, p.z + (u?.z ?? 0) + Math.cos(a) * 1.9); this.way.rotation.y = a + Math.PI; this.way.scale.setScalar(this.shown * 1.7); (this.way.children[1] as Mesh<BufferGeometry, MeshBasicMaterial>).material.color.set(this.clear ? '#c8f560' : '#ffb03a'); }
+    this.planAt -= dt; if (!s) { this.who = -1; this.shown = 0; } else if (this.planAt <= 0) { this.planAt = 0.09; const q = s.passPlan(me); this.who = q ? q.to : -1; if (q) this.clear = q.risk < (this.clear ? 0.75 : 0.6); }
+    const m = s && this.who >= 0 ? s.players[this.who] : undefined, p = s?.players[s.active[me as 0 | 1]]; if (!m || !p || m === p) { this.mate(null, null, this.clear, cam, dt); return; } const o = offsets?.[m.id], u = offsets?.[p.id]; this.mate({ x: m.x + (o?.x ?? 0), y: m.y, z: m.z + (o?.z ?? 0) }, { x: p.x + (u?.x ?? 0), z: p.z + (u?.z ?? 0) }, this.clear, cam, dt);
+  }
+  /** marks the man who would get the pass from `p`; clear: nobody is likely to cut it out */
+  mate(m: { x: number; y: number; z: number } | null, p: { x: number; z: number } | null, clear: boolean, cam: PerspectiveCamera, dt: number): void {
+    if (!this.full) this.marker(); this.shown = m && p ? Math.min(1, this.shown + dt * 9) : 0; if (!m || !p || !this.shown) { this.to.visible = this.way.visible = false; return; }
+    const { x, z } = m; Vv.set(x, 2.12 + m.y, z); const far = Vv.distanceTo(cam.position), n = Vv.clone().project(cam), out = Math.abs(n.x) > 0.94 || n.y > 0.8 || n.y < -0.96 || n.z > 1; this.to.visible = !out; this.way.visible = out;
+    if (!out) { this.to.position.copy(Vv); this.to.quaternion.copy(cam.quaternion); this.to.scale.setScalar(this.shown * Math.max(0.7, far * 0.052)); this.full.visible = clear; this.open.visible = !clear; }
+    else { const a = Math.atan2(x - p.x, z - p.z); this.way.position.set(p.x + Math.sin(a) * 1.9, 0.06, p.z + Math.cos(a) * 1.9); this.way.rotation.y = a + Math.PI; this.way.scale.setScalar(this.shown * 1.7); (this.way.children[1] as Mesh<BufferGeometry, MeshBasicMaterial>).material.color.set(clear ? '#c8f560' : '#ffb03a'); }
   }
   hide(): void { this.line.visible = this.mark.visible = false; this.key = ''; this.valid = false; }
   /** reach: how much of the flight is shown, 0-1 */
@@ -43,6 +48,8 @@ export class AimView {
   /** marks the next gate of the dribbling course */
   goals(p: { x: number; z: number } | null): void { this.arrow.visible = !!p; if (p) this.arrow.position.set(p.x, 0.04, p.z); }
   /** rings under the steered players */
-  rings(s: MatchSim | null, me: number, colors: [string, string], offsets?: { x: number; z: number }[]): void { let n = 0; if (s) for (const t of [0, 1]) { if (s.cfg.sides[t as 0 | 1] === 'none') continue; const p = s.players[s.active[t as 0 | 1]]; if (!p) continue; const o = offsets?.[p.id]; Mx.compose(Vv.set(p.x + (o?.x ?? 0), 0.03, p.z + (o?.z ?? 0)), Qq.identity(), Ss.setScalar(t === me ? 1 : 0.8)); this.spots.setMatrixAt(n, Mx); this.spots.setColorAt(n, Cc.set(t === me ? '#c8f560' : colors[t as 0 | 1])); n++; } this.spots.count = n; this.spots.instanceMatrix.needsUpdate = true; if (this.spots.instanceColor) this.spots.instanceColor.needsUpdate = true; }
+  rings(s: MatchSim | null, me: number, colors: [string, string], offsets?: { x: number; z: number }[]): void { const L: Spot[] = []; if (s) for (const t of [0, 1]) { if (s.cfg.sides[t as 0 | 1] === 'none') continue; const p = s.players[s.active[t as 0 | 1]]; if (!p) continue; const o = offsets?.[p.id]; L.push({ x: p.x + (o?.x ?? 0), z: p.z + (o?.z ?? 0), color: t === me ? '#c8f560' : colors[t as 0 | 1], size: t === me ? 1 : 0.8 }); } this.circles(L); }
+  /** rings on the grass, four at most */
+  circles(L: Spot[]): void { L.slice(0, 4).forEach((p, n) => { Mx.compose(Vv.set(p.x, 0.03, p.z), Qq.identity(), Ss.setScalar(p.size)); this.spots.setMatrixAt(n, Mx); this.spots.setColorAt(n, Cc.set(p.color)); }); this.spots.count = Math.min(4, L.length); this.spots.instanceMatrix.needsUpdate = true; if (this.spots.instanceColor) this.spots.instanceColor.needsUpdate = true; }
 }
 const Mx = new Matrix4(), Vv = new Vector3(), Qq = new Quaternion(), Ss = new Vector3(), Cc = new Color();

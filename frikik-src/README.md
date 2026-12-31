@@ -1,13 +1,13 @@
-# Frikik
+# Atkı Ligi
 
-Tarayıcıda oynanan 3 boyutlu futbol: yedi teknikli serbest vuruş, penaltı, 1'e 1 maç, antrenman ve gerçek çevrimiçi oyun.
-Menüdeki **Atkı Ligi** (6'ya 6 maç ve lig) ayrı, derlemesiz bir sayfadır: `public/lig/`, sınamaları `test-lig/`. İki oyun motor paylaşmaz, aynı anda bellekte durmaz.
+Tarayıcıda oynanan 3 boyutlu futbol, tek oyun: 6'ya 6 lig ve dostluk maçı, Frikik (yedi teknikli serbest vuruş, penaltı), 1'e 1, antrenman ve gerçek çevrimiçi oyun.
+Bütün oyunlar aynı oyuncuları, stadı, kamerayı ve düğmeleri kullanır. Klasörün ve bazı kayıt anahtarlarının adı oyunun ilk adından kalmadır (`frikik.*`, `atki-ligi-1`); değiştirilirse oyuncuların kayıtları kaybolur.
 Takım, arma, reklam ve oyuncu adları uydurmadır. **Gerçek kulüp adı, arması, lakabı ya da oyuncusu eklenmez.**
 
 | | |
 |---|---|
 | Kaynak | bu klasör (`/frikik-src`) |
-| Yayındaki sayfa | `/frikik` (derleme çıktısı, elle değiştirilmez) |
+| Yayındaki sayfa | `/oyunlar/atki-ligi` (derleme çıktısı, elle değiştirilmez) |
 
 ## Çalıştırma
 
@@ -16,22 +16,24 @@ npm install
 npm run dev            # sayfa: http://localhost:5199
 npm run server         # oyun sunucusu: 8080
                        # ikisini birlikte denemek için: http://localhost:5199/?server=ws://localhost:8080/
-npm test               # fizik, duran top, maç ve ağ sınamaları
+npm test               # fizik, duran top, maç, lig ve ağ sınamaları
+npm run test:league    # 6'ya 6 maçın dengesi: bilgisayar bilgisayara oynar
+node test-lig/akis.cjs 390 844 oyun     # telefonda parmakla oynanan lig maçı (oyun | sonuc), Playwright ister
 npm run typecheck
 npm run build          # dist/ + dist-server/server.cjs
-npm run release        # sayfayı ../oyunlar/frikik klasörüne derler
+npm run release        # sayfayı ../oyunlar/atki-ligi klasörüne derler
 ```
 
 ## Yayına alma
 
-**1. Düz web alanı (cPanel, PHP).** `oyunlar/frikik/` klasörünü yükle, başka ayar yok. `config.json` içinde `directory: "cevrim.php"` yazar:
+**1. Düz web alanı (cPanel, PHP).** `oyunlar/atki-ligi/` klasörünü yükle, başka ayar yok. `config.json` içinde `directory: "cevrim.php"` yazar:
 oyuncular PHP rehberinden birbirini bulur, maç iki tarayıcı arasında (WebRTC) oynanır, bağlanamazlarsa paketler PHP üzerinden geçer.
 Hakem, daveti gönderenin tarayıcısıdır; yani bu yolda **davet edene güvenilir** ve ortak sıralama kapalıdır.
 
 **2. Node sunucusu (yetkili sunucu, ortak sıralama).** Herhangi bir Node 18+ ortamı ya da `Dockerfile`:
 
 ```bash
-docker build -t frikik . && docker run -p 8080:8080 -v frikik:/data frikik
+docker build -t atki-ligi . && docker run -p 8080:8080 -v atki-ligi:/data atki-ligi
 # ya da
 npm ci && npm run build && STATIC_DIR=dist node dist-server/server.cjs
 ```
@@ -53,12 +55,13 @@ src/shared   kurallar ve fizik; ekran, ağ, saat bilmez. Tarayıcıda ve sunucud
           PassingSystem     plan(): pasın kime, hangi yoldan, ne hızla gideceği; sahadaki işaret de aynı hesabı kullanır
           BallController  PlayerController  FreeKickController  Keeper  GoalkeeperAI  AimSolver
   sim/    SetPieceSim (duran top)   MatchSim (1'e 1)   Challenge (on vuruş)
+  league/ mac.js (6'ya 6 kurallar ve top)  akil.js (yapay zekâ)  takim.js (takımlar, fikstür)  season.ts (lig kaydı)
   net/    protocol  adapters  Timeline (geri sarma)  Session (maç yönetimi)  Hub (oda, davet, eşleştirme)  Predictor
 src/server   WebSocket ucu ve sıralama deposu
 src/client
   engine/ GameEngine  InputManager  AudioManager  ReplayRecorder  ShotAim
-          modes/ SetPieceMode  MatchMode  NetMode      net/ MultiplayerManager  Directory (PHP + WebRTC)
-  view/   GameView  Stadium  Pitch  GoalView  BallView  AthleteView  AnimationController  StrikePose  strikes  CameraController  AimView
+          modes/ LeagueMode  SetPieceMode  MatchMode  NetMode      net/ MultiplayerManager  Directory (PHP + WebRTC)
+  view/   GameView  Stadium  Pitch  GoalView  BallView  AthleteView  Cast  LeagueCast  AnimationController  StrikePose  strikes  CameraController  AimView
   ui/     React ekranları, maç göstergeleri, dokunmatik kumanda
 ```
 

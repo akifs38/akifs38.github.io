@@ -1,17 +1,18 @@
 {
-  "name": "frikik",
+  "name": "atki-ligi",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Browser football: free kicks, penalties and 1 v 1 with an authoritative multiplayer server",
+  "description": "Browser football: a 6-a-side league, free kicks, penalties and 1 v 1 with an authoritative multiplayer server",
   "scripts": {
     "dev": "vite",
     "server": "tsx watch src/server/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
+    "test:league": "node test-lig/mac.mjs && node test-lig/penalti.mjs",
     "build": "vite build && npm run build:server",
     "build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist-server/server.cjs",
-    "release": "vite build --outDir ../oyunlar/frikik --emptyOutDir"
+    "release": "vite build --outDir ../oyunlar/atki-ligi --emptyOutDir"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

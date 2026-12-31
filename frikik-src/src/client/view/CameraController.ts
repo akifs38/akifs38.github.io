@@ -1,4 +1,5 @@
 import { type PerspectiveCamera, Vector3 } from 'three';
+import { L as LL, W as LW } from '../../shared/league/mac.js';
 import { clamp, lerp, smooth } from '../../shared/math.ts';
 import { type MatchSim, MPhase } from '../../shared/sim/MatchSim.ts';
 import { Phase, type SetPieceSim } from '../../shared/sim/SetPieceSim.ts';
@@ -42,6 +43,18 @@ export class CameraController {
     this.mx = lerp(this.mx, gx * (tall ? 0.46 : 0.25), u); this.mz = lerp(this.mz, clamp(gz < 0 ? gz * 0.55 : gz * 0.12, -4, 1), u); this.mw = lerp(this.mw || base, mate ? clamp(Math.abs(gx) + (tall ? 3.6 : 6), base, tall ? 15 : 19) : base, u);
     const lift = Math.max(0, this.mw - base) * (tall ? 0.45 : 0.2); this.wantP.set(fx * 0.72 + this.mx, h + lift, fz - dir * (back + lift * 0.6 - this.mz)); this.wantT.set(fx * 0.82 + this.mx, 0.3, fz + dir * ((tall ? 5.2 : 5.6) - lift * 0.5 + this.mz)); this.wantF = this.fit(tall ? 44 : 34, this.mw, 14 + lift);
     if (s.phase === MPhase.Goal && s.t > 0.7) { const w = s.players.find(q => q.act === 7); if (w) { this.orbit += dt * 0.5; this.wantP.set(w.x + Math.sin(this.orbit) * 3.8, 1.3, w.z + Math.cos(this.orbit) * 3.8); this.wantT.set(w.x, 1.25, w.z); this.wantF = this.fit(38, 2.6, 3.8); } } this.move(dt);
+  }
+  /** 6-a-side: high enough behind the own half to see who is free, low enough to see the players' faces and kicks */
+  league(x: number, z: number, dt: number): void {
+    const tall = this.cam.aspect < 1, wide = clamp(this.cam.aspect / 1.9, 0.85, 1.2), fx = clamp(x * (tall ? 0.9 : 0.62), -(LW / 2 - (tall ? 5 : 7)), LW / 2 - (tall ? 5 : 7)), fz = clamp(z, -LL / 2 + (tall ? 11 : 9), LL / 2 - (tall ? 10 : 8)); this.stiff = 3.6;
+    if (tall) { this.wantP.set(fx * 0.92, 17, fz + 16.5); this.wantT.set(fx, 0, fz - 3.2); this.wantF = this.fit(47, 13.2, 21.5); } else { this.wantP.set(fx * 0.9, 10.5 * wide, fz + 18.5); this.wantT.set(fx, 0, fz - 3.4); this.wantF = this.fit(33, 24, 21); } this.move(dt);
+  }
+  /** a goal: round the scorer */
+  scorer(x: number, z: number, dt: number): void { this.orbit += dt * 0.4; this.wantP.set(x + Math.sin(this.orbit) * 4.6, 1.5, z + Math.abs(Math.cos(this.orbit)) * 4.6); this.wantT.set(x, 1.2, z); this.wantF = this.fit(38, 3, 4.6); this.stiff = 3; this.move(dt); }
+  /** the goal again, from one of three places; s: the end it was scored at, ±1 */
+  again(n: number, s: number, b: Vector3, dt: number): void {
+    const g = s * LL / 2, tall = this.cam.aspect < 1, P = this.wantP, T = this.wantT; if (n === 0) { P.set(b.x * 0.3 + 5, 2.6, g + s * 4.6); T.set(b.x * 0.8, 0.9, b.z * 0.8 + g * 0.2); this.wantF = tall ? 62 : 40; } else if (n === 1) { P.set(tall ? b.x + 13 : LW / 2 + 1.5, tall ? 5.5 : 3, b.z * 0.7 + g * 0.3 - s * 2); T.set(b.x, tall ? 0 : 0.9, b.z); this.wantF = tall ? 52 : 34; } else { P.set(b.x * 0.55, 3.6, b.z - s * 9); T.set(b.x * 0.7, 1, b.z * 0.5 + g * 0.5); this.wantF = tall ? 60 : 40; }
+    this.stiff = 5; this.move(dt);
   }
   /** the menu backdrop: a slow walk past the goal */
   idle(dt: number): void { this.orbit += dt; const a = Math.sin(this.orbit * 0.07) * 0.5; this.wantP.set(Math.sin(a) * 13 + 2, 1.5 + Math.sin(this.orbit * 0.11) * 0.4, 17 + Math.cos(a) * 3); this.wantT.set(-1.2, 2.6, -4); this.wantF = this.cam.aspect < 1 ? 56 : 40; this.stiff = 1.2; this.move(dt); }

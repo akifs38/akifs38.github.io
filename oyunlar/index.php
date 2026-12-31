@@ -1,6 +1,6 @@
 <?php
 /* Oyun listesi. Bu klasöre konan her oyun kendiliğinden görünür: içinde index.html ya da index.php olan alt klasör yeter.
-   İsteğe bağlı: oyun.json {"ad", "aciklama", "renk": "#rrggbb"} ve kapak.jpg (1200x630, webp ve png de olur).
+   İsteğe bağlı: oyun.json {"ad", "aciklama", "renk": "#rrggbb", "gizli": true ise listede çıkmaz} ve kapak.jpg (1200x630, webp ve png de olur).
    oyun.json yoksa ad ve açıklama oyunun kendi sayfasından alınır. En son güncellenen en üstte durur. */
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Istanbul');
@@ -24,6 +24,7 @@ foreach (altlar(__DIR__) as $ad) {
   $k = __DIR__ . "/$yol"; $g = giris($k);
   $b = is_file("$k/oyun.json") ? json_decode((string) @file_get_contents("$k/oyun.json"), true) : null;
   if (!is_array($b)) $b = [];
+  if (($b['gizli'] ?? false) === true) continue; /* taşınmış bir oyunun yönlendirmesi */
   $s = (string) @file_get_contents($g, false, null, 0, 8192);
   $al = function ($r) use ($s) { return preg_match($r, $s, $m) ? trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')) : ''; };
   $isim = is_string($b['ad'] ?? null) ? $b['ad'] : (explode(' | ', $al('~<title[^>]*>(.*?)</title>~is'))[0] ?: $ad);

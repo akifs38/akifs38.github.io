@@ -3,7 +3,7 @@ import type { GameEngine } from '../engine/GameEngine.ts';
 import type { Action } from '../engine/InputManager.ts';
 
 /** the running engine, set once by the stage */
-export const live: { engine: GameEngine | null } = { engine: null };
+export const live: { engine: GameEngine | null; /** the small map of the 6-a-side pitch */ radar: HTMLCanvasElement | null } = { engine: null, radar: null };
 const P: Record<string, string> = {
   back: 'M15 5l-7 7 7 7', pause: 'M8 5v14M16 5v14', camera: 'M4 8h3l2-2h6l2 2h3v11H4zM12 10.5a3 3 0 100 6 3 3 0 000-6z', replay: 'M5 12a7 7 0 107-7H8M8 5l3-3M8 5l3 3', next: 'M6 5l8 7-8 7M18 5v14', shirt: 'M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z', chart: 'M5 20V11M12 20V4M19 20v-6', cup: 'M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8', gear: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2', people: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 .8 3 2.800 3 6', left: 'M14 6l-6 6 6 6', right: 'M10 6l6 6-6 6', move: 'M12 3v18M3 12h18M12 3l-2.500 2.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500', close: 'M6 6l12 12M18 6L6 18', copy: 'M9 9h10v11H9zM5 15V4h10', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', minus: 'M5 12h14', plus: 'M5 12h14M12 5v14',
 };
