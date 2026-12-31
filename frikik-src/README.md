@@ -50,7 +50,8 @@ Değişkenler `.env.example` dosyasında açıklanır: `PORT`, `HOST`, `STATIC_D
 src/shared   kurallar ve fizik; ekran, ağ, saat bilmez. Tarayıcıda ve sunucuda aynı dosyalar çalışır
   physics/PhysicsEngine      top, zemin, direk, file, gövde çarpışmaları
   systems/ShootingSystem     ayak-top teması: teknik, güç, temas noktası, koşu -> ilk hız ve dönüş
-          PassingSystem  BallController  PlayerController  FreeKickController  Keeper  GoalkeeperAI  AimSolver
+          PassingSystem     plan(): pasın kime, hangi yoldan, ne hızla gideceği; sahadaki işaret de aynı hesabı kullanır
+          BallController  PlayerController  FreeKickController  Keeper  GoalkeeperAI  AimSolver
   sim/    SetPieceSim (duran top)   MatchSim (1'e 1)   Challenge (on vuruş)
   net/    protocol  adapters  Timeline (geri sarma)  Session (maç yönetimi)  Hub (oda, davet, eşleştirme)  Predictor
 src/server   WebSocket ucu ve sıralama deposu

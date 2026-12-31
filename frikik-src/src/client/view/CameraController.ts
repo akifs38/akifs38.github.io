@@ -33,10 +33,14 @@ export class CameraController {
     }
     this.move(dt);
   }
+  private mx = 0; private mz = 0; private mw = 0;
   /** 1 v 1: behind the own half, so that "up" on the stick is always towards the goal */
   match(s: MatchSim, me: number, ball: Vector3, dt: number): void {
     const p = s.players[s.active[me as 0 | 1]], dir = s.target(me) < 0 ? -1 : 1, tall = this.cam.aspect < 1; this.ball.lerp(ball, Math.min(1, dt * 5)); const fx = lerp(this.ball.x, p?.x ?? 0, 0.35), fz = lerp(this.ball.z, p?.z ?? 0, 0.35), h = tall ? 9.6 : 6.4, back = tall ? 11.2 : 12.6; this.stiff = 3.4;
-    this.wantP.set(fx * 0.72, h, fz - dir * back); this.wantT.set(fx * 0.82, 0.3, fz + dir * (tall ? 5.2 : 5.6)); this.wantF = this.fit(tall ? 44 : 34, tall ? 10.5 : 16, 14);
+    // with the ball the picture opens towards the team-mate, so that there is somebody to pass to
+    const own = s.owner >= 0 ? s.players[s.owner]!.team === me : s.recv[me as 0 | 1] >= 0, mate = own && s.phase === MPhase.Play ? s.players.find(q => q.team === me && q !== p) : undefined, gx = mate && p ? clamp(mate.x - p.x, -13, 13) : 0, gz = mate && p ? (mate.z - p.z) * dir : 0, base = tall ? 10.5 : 16, u = Math.min(1, dt * 2.6);
+    this.mx = lerp(this.mx, gx * (tall ? 0.46 : 0.25), u); this.mz = lerp(this.mz, clamp(gz < 0 ? gz * 0.55 : gz * 0.12, -4, 1), u); this.mw = lerp(this.mw || base, mate ? clamp(Math.abs(gx) + (tall ? 3.6 : 6), base, tall ? 15 : 19) : base, u);
+    const lift = Math.max(0, this.mw - base) * (tall ? 0.45 : 0.2); this.wantP.set(fx * 0.72 + this.mx, h + lift, fz - dir * (back + lift * 0.6 - this.mz)); this.wantT.set(fx * 0.82 + this.mx, 0.3, fz + dir * ((tall ? 5.2 : 5.6) - lift * 0.5 + this.mz)); this.wantF = this.fit(tall ? 44 : 34, this.mw, 14 + lift);
     if (s.phase === MPhase.Goal && s.t > 0.7) { const w = s.players.find(q => q.act === 7); if (w) { this.orbit += dt * 0.5; this.wantP.set(w.x + Math.sin(this.orbit) * 3.8, 1.3, w.z + Math.cos(this.orbit) * 3.8); this.wantT.set(w.x, 1.25, w.z); this.wantF = this.fit(38, 2.6, 3.8); } } this.move(dt);
   }
   /** the menu backdrop: a slow walk past the goal */

@@ -2,7 +2,7 @@ import type { ShotReport, Spot } from '../sim/SetPieceSim.ts';
 import type { TeamStats } from '../sim/MatchSim.ts';
 
 /** Control messages are JSON, simulation data is binary (Float32). Version changes when either side of the wire changes. */
-export const PROTOCOL = 2;
+export const PROTOCOL = 3;
 export const ONLINE_MODES = ['duel', 'penalty', 'match'] as const;
 export type OnlineMode = typeof ONLINE_MODES[number];
 export interface RoomOptions { /** shots per player */ shots: number; /** shots before the roles change */ turn: number; /** match length, seconds */ seconds: number }

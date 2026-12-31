@@ -1,10 +1,13 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, RingGeometry, ShaderMaterial, Vector3 } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, Path, type PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, Vector3 } from 'three';
 import type { Ball } from '../../shared/physics/PhysicsEngine.ts';
 import type { SetPieceSim } from '../../shared/sim/SetPieceSim.ts';
 import { predictPath, type ShotCommand } from '../../shared/systems/ShootingSystem.ts';
 import { MatchSim } from '../../shared/sim/MatchSim.ts';
 
 const MAX = 90;
+/** a triangle that points down, its tip at the origin */
+const tri = (w: number, h: number, y: number): [number, number][] => [[0, y], [w, y + h], [-w, y + h]];
+const flat = (color: string, order: number): MeshBasicMaterial => { const m = new MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false, side: DoubleSide, fog: false, toneMapped: false }); m.userData.order = order; return m; };
 /** Aiming help: the path is computed by the same solver that will fly the ball, without the shooter's own error. */
 export class AimView {
   readonly group = new Group(); private readonly line: Mesh; private readonly pos = new Float32Array(MAX * 6); private readonly a = new Float32Array(MAX * 2); private path: number[] = []; private readonly mark: Mesh; private key = ''; /** where the untouched ball would cross the goal line */ readonly target = new Vector3(); valid = false; topAtWall = 0; private readonly spots: InstancedMesh; private readonly arrow: Mesh;
@@ -12,6 +15,22 @@ export class AimView {
     const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(this.pos, 3)); g.setAttribute('aK', new BufferAttribute(this.a, 1)); const ix: number[] = []; for (let i = 0; i < MAX - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
     this.line = new Mesh(g, new ShaderMaterial({ transparent: true, depthWrite: false, side: DoubleSide, uniforms: { uC: { value: new Color('#c8f560') }, uT: { value: 0 } }, vertexShader: 'attribute float aK; varying float vK; void main(){ vK=aK; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying float vK; uniform vec3 uC; uniform float uT; void main(){ float d=fract(vK*16.-uT*1.1); float a=(1.-vK)*smoothstep(0.,.05,vK)*(.34+.5*smoothstep(.55,.5,abs(d-.5)*1.6)); gl_FragColor=vec4(uC,a*.8);\n#include <colorspace_fragment>\n }' })); this.line.frustumCulled = false; this.line.renderOrder = 5;
     this.mark = new Mesh(new RingGeometry(0.16, 0.2, 40), new MeshBasicMaterial({ color: '#c8f560', transparent: true, opacity: 0.85, depthTest: false, side: DoubleSide, fog: false, toneMapped: false })); this.mark.renderOrder = 6; const c = new RingGeometry(0.42, 0.5, 40); c.rotateX(-Math.PI / 2); this.spots = new InstancedMesh(c, new MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, depthWrite: false, fog: false, blending: AdditiveBlending }), 4); this.spots.count = 0; this.spots.frustumCulled = false; this.arrow = new Mesh(new PlaneGeometry(1.7, 0.42).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#c8f560', transparent: true, opacity: 0.55, depthWrite: false, fog: false, toneMapped: false })); this.arrow.visible = false; this.group.add(this.line, this.mark, this.spots, this.arrow); this.hide();
+  }
+  // ---- who gets the pass: a small triangle over his head, full when the way is free, hollow when somebody can cut it out
+  private readonly to = new Group(); private full!: Mesh; private open!: Mesh; private readonly way = new Group(); private planAt = 0; private who = -1; private clear = true; private shown = 0;
+  private marker(): void {
+    const sh = (p: [number, number][]): Shape => { const s = new Shape(); p.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); return s; }, back = sh(tri(0.4, 0.48, -0.08)), body = sh(tri(0.27, 0.33, 0)), ring = sh(tri(0.27, 0.33, 0)), hole = new Path(); tri(0.13, 0.16, 0.11).reverse().forEach(([x, y], i) => i ? hole.lineTo(x, y) : hole.moveTo(x, y)); hole.closePath(); ring.holes.push(hole);
+    const make = (s: Shape, c: string, o: number): Mesh => { const m = new Mesh(new ShapeGeometry(s), flat(c, o)); m.renderOrder = o; return m; }, dark = make(back, '#0c1410', 8); (dark.material as MeshBasicMaterial).opacity = 0.75; this.full = make(body, '#c8f560', 9); this.open = make(ring, '#ffb03a', 9); this.to.add(dark, this.full, this.open);
+    // when he is outside the picture the same triangle lies in front of the man on the ball and points at him
+    const dart = (w: number, tip: number, tail: number, n: number): Shape => sh([[0, tip], [w, tail], [0, tail - n], [-w, tail]]), lie = (s: Shape, c: string, o: number): Mesh => { const m = make(s, c, o); m.geometry.rotateX(Math.PI / 2); return m; }; this.way.add(lie(dart(0.3, -0.16, 0.76, 0.16), '#0c1410', 8), lie(dart(0.19, 0, 0.64, 0.17), '#c8f560', 9)); this.to.visible = this.way.visible = false; this.group.add(this.to, this.way);
+  }
+  /** `dt` in seconds; offsets: the smoothing of the online view */
+  pass(s: MatchSim | null, me: number, cam: PerspectiveCamera, dt: number, offsets?: { x: number; z: number }[]): void {
+    if (!this.full) this.marker(); this.planAt -= dt; if (!s) { this.who = -1; this.shown = 0; } else if (this.planAt <= 0) { this.planAt = 0.09; const q = s.passPlan(me); this.who = q ? q.to : -1; if (q) this.clear = q.risk < (this.clear ? 0.75 : 0.6); }
+    const m = s && this.who >= 0 ? s.players[this.who] : undefined, p = s?.players[s.active[me as 0 | 1]]; this.shown = m && p && m !== p ? Math.min(1, this.shown + dt * 9) : 0; if (!m || !p || !this.shown) { this.to.visible = this.way.visible = false; return; }
+    const o = offsets?.[m.id], x = m.x + (o?.x ?? 0), z = m.z + (o?.z ?? 0); Vv.set(x, 2.12 + m.y, z); const far = Vv.distanceTo(cam.position), n = Vv.clone().project(cam), out = Math.abs(n.x) > 0.94 || n.y > 0.8 || n.y < -0.96 || n.z > 1; this.to.visible = !out; this.way.visible = out;
+    if (!out) { this.to.position.copy(Vv); this.to.quaternion.copy(cam.quaternion); this.to.scale.setScalar(this.shown * Math.max(0.7, far * 0.052)); this.full.visible = this.clear; this.open.visible = !this.clear; }
+    else { const u = offsets?.[p.id], a = Math.atan2(x - p.x, z - p.z); this.way.position.set(p.x + (u?.x ?? 0) + Math.sin(a) * 1.9, 0.06, p.z + (u?.z ?? 0) + Math.cos(a) * 1.9); this.way.rotation.y = a + Math.PI; this.way.scale.setScalar(this.shown * 1.7); (this.way.children[1] as Mesh<BufferGeometry, MeshBasicMaterial>).material.color.set(this.clear ? '#c8f560' : '#ffb03a'); }
   }
   hide(): void { this.line.visible = this.mark.visible = false; this.key = ''; this.valid = false; }
   /** reach: how much of the flight is shown, 0-1 */

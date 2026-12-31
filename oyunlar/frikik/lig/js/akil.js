@@ -1,5 +1,5 @@
 /* Bilgisayarın oynadığı futbolcular: toplu, topsuz, kaleci. Mac'ın içindeki işlevlerle konuşur, durumu orada durur. */
-import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=1';
+import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=2';
 const yakin = (M, p, t) => { let m = 1e9, en = null; for (const o of M.takim(t)) { const d = uz(o, p); if (d < m) { m = d; en = o; } } return [m, en]; };
 
 /* dizilişteki yeri: topla birlikte kayar */

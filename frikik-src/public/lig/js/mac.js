@@ -1,6 +1,6 @@
 /* Maçın kendisi: saha, top, oyuncular, kurallar. Ekran bilmez, tarayıcısız da çalışır (test/mac.mjs).
    Metre ve saniye. x sahanın eni, z boyu; 0. takım (oyuncunun takımı) -z yönüne, yani ekranda yukarı hücum eder. Sabit adım: DT. */
-import { topsuz, toplu, kaleci } from './akil.js?v=1';
+import { topsuz, toplu, kaleci } from './akil.js?v=2';
 export const W = 34, L = 58, KG = 3.3, KY = 2.4, CX = 9.5, CZ = 9.5, PEN = 7.5, R = .14, DT = 1 / 60, ALAN = 9, BOY = 3 + 12 * ALAN;
 export const KOD = { kos: 0, kay: 1, dus: 2, dal: 3, sevin: 4, tac: 5, el: 6, kafa: 7, uz: 8 };
 export const cl = (x, a, b) => x < a ? a : x > b ? b : x, uz = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -9,12 +9,19 @@ const G = 9.8;
 /* hiz koşu, karar düşünme süresi (sn), hata isabetsizlik, kap top kapma, ref kaleci tepkisi (sn), uzan kalecinin yetişme payı */
 export const ZOR = [
   { ad: 'Kolay', hiz: .87, karar: .55, hata: 1.6, kap: .4, ref: .4, uzan: .78, hucum: .75 },
-  { ad: 'Orta', hiz: .91, karar: .38, hata: 1.3, kap: .5, ref: .34, uzan: .88, hucum: .78 },
+  { ad: 'Orta', hiz: .95, karar: .3, hata: 1.1, kap: .7, ref: .34, uzan: .88, hucum: .78 },
   { ad: 'Zor', hiz: 1.01, karar: .18, hata: .8, kap: 1.15, ref: .23, uzan: 1.03, hucum: 1.15 }];
 /* oyuncunun kendi takım arkadaşları ve kalecisi */
 const BIZ = { hiz: 1, karar: .25, hata: 1, kap: 1, ref: .27, uzan: .97, hucum: 1 };
 /* diziliş: x payı, ileri payı (-1 kendi kalemiz, 1 rakip kale) */
 export const DIZ = [[0, -.97], [-.42, -.56], [.42, -.56], [0, -.1], [-.52, .4], [.52, .4]];
+
+/* Pas yolları: arkadaşın yanına kaç metre, ileri kaç metre, varış hızı (0: havadan) */
+const YOL = [[0, 0, 5], [0, 0, 8], [1.6, 0, 6], [-1.6, 0, 6], [3.2, .5, 7], [-3.2, .5, 7], [0, 2.5, 6], [0, -2, 6], [2, 2.5, 6], [-2, 2.5, 6], [0, 0, 0], [2, 1, 0], [-2, 1, 0]], UZUN = [[0, 0, 0], [0, 3, 0], [2.5, 1, 0], [-2.5, 1, 0], [2, 4, 0], [-2, 4, 0], [0, -2.5, 0]];
+/* yerdeki top: v' = -(1,1 + 0,6 v) */
+const SU = 1.1 / .6, giden = (v, t) => (v + SU) * (1 - Math.exp(-.6 * t)) / .6 - SU * t, sureSi = (d, v) => { let t = d / v; for (let k = 0; k < 4; k++) t += (d - giden(v, t)) / Math.max(1, (v + SU) * Math.exp(-.6 * t) - SU); return cl(t, .05, 5); }, hizSi = (d, son) => { let v = son + d * .62; for (let k = 0; k < 4; k++) { const t = sureSi(d, v); v += (son - ((v + SU) * Math.exp(-.6 * t) - SU)) * .95; } return cl(v, 6, 24); };
+/* yeni vurulan topa rakibin tepki süresi; o ana kadar ancak bacağına çarparsa keser */
+const TEPKI = .24;
 
 export function topAdim(b, dt) {
   b.vy -= G * dt; const h = 1 - .1 * dt; b.vx = b.vx * h + b.e * dt; b.vz *= h; b.e *= 1 - 1.2 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
@@ -28,7 +35,7 @@ export class Mac {
     Object.assign(this, { oto, olay, sure, s: tohum >>> 0 || 1, z: [oto === 2 ? ZOR[zor] : BIZ, ZOR[zor]], t: 0, devre: 1, skor: [0, 0], goller: [], ist: [0, 1].map(() => ({ sut: 0, isabet: 0, top: 0, kurtaris: 0, faul: 0 })), faz: 'dur', girdi: { x: 0, z: 0 }, tampon: null, gel: [], gelT: 0 });
     this.b = { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, e: 0, sek: 0 }; this.sahip = null; this.son = null; this.vuran = null; this.elde = false;
     this.o = []; for (let t = 0; t < 2; t++) for (let i = 0; i < 6; i++) this.o.push({ t, i, n: t * 6 + i, x: 0, z: 0, vx: 0, vz: 0, yon: 0, kod: 0, kt: 0, faz: this.r() * 6, k: 0, vur: 9, ek: 0, koru: 0, sers: 0, dus: this.r(), hx: 0, hz: 0, hh: 0 });
-    this.aktif = this.o[4]; this.degT = 0; this.alici = null; this.santra(this.r() < .5 ? 0 : 1);
+    this.aktif = this.o[4]; this.degT = 0; this.alici = null; this.taze = 9; this.isaret = null; this.isaretT = 0; this.santra(this.r() < .5 ? 0 : 1);
   }
   r() { this.s = this.s + 0x6D2B79F5 >>> 0; let t = this.s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   g() { return (this.r() + this.r() + this.r() - 1.5) * 1.15; } /* yaklaşık normal dağılım */
@@ -65,15 +72,34 @@ export class Mac {
       if (!uzun) q -= this.kapali(p, m) * .5; if (q > s) { s = q; en = m; }
     } return en;
   }
+  /* Oyuncunun pası: kime, nereye, ne hızla, yerden mi havadan mı. En az rakibin yetişeceği yol seçilir. Ekrandaki işaret de bunu gösterir. */
+  plan(p, uzun, kime) {
+    const i = this.girdi, n = Math.hypot(i.x, i.z), yon = n > .25, ax = yon ? i.x / n : Math.sin(p.yon), az = yon ? i.z / n : Math.cos(p.yon), b = this.b, y = this.yon(p.t), R_ = this.takim(1 - p.t).filter(o => o.kod !== KOD.dus); let en = null, iyi = -1e9;
+    for (const m of this.takim(p.t)) {
+      if (m === p || m.kod === KOD.dus || kime && m !== kime) continue; const mx = m.x - p.x, mz = m.z - p.z, md = Math.hypot(mx, mz); if (!kime && (md < 2.5 || uzun && md < 9)) continue; const aci = Math.acos(cl((mx * ax + mz * az) / md, -1, 1)), temel = -aci * (yon ? 2.2 : 1) - Math.abs(md - (uzun ? 24 : 11)) * (uzun ? .035 : .03) - (m.i ? 0 : 1.1) + (this.isaret?.m === m ? .22 : 0); if (temel < iyi) continue;
+      for (const [yan, ileri, son] of uzun ? UZUN : YOL) {
+        if (!son && md < 8) continue; let x = m.x, z = m.z, d = md, v = 0, t = 0; for (let k = 0; k < 3; k++) { d = Math.hypot(x - b.x, z - b.z); if (son) { v = hizSi(d, son); t = sureSi(d, v); } else t = Math.max(1.6, .75 + d / 17); const o = Math.min(t, 1.3) * .85; x = cl(m.x + m.vx * o + yan, -W / 2 + 1.2, W / 2 - 1.2); z = cl(m.z + m.vz * o + y * ileri, -L / 2 + 1.5, L / 2 - 1.5); }
+        d = Math.hypot(x - b.x, z - b.z) || 1; const ux = (x - b.x) / d, uz_ = (z - b.z) / d, gec = Math.max(0, Math.hypot(m.x + m.vx * .2 - x, m.z + m.vz * .2 - z) / 6.8 - t); let pay = 9;
+        for (const o of R_) for (let q = .03; q <= t + .25; q += .09) { if (!son && G / 2 * q * (t - q) > (q < .5 ? 1.75 : 2.15)) continue; const s = Math.min(d, son ? giden(v, q) : d * q / t), qx = b.x + ux * s, qz = b.z + uz_ * s, bac = cl((.55 - Math.hypot(o.x + o.vx * q * .6 - qx, o.z + o.vz * q * .6 - qz)) / .25, 0, 1); pay = Math.min(pay, TEPKI + Math.max(0, Math.hypot(o.x + o.vx * TEPKI - qx, o.z + o.vz * TEPKI - qz) - (o.i ? .8 : 1.6)) / 6.9 - q, .4 - 1.1 * bac); }
+        const kotu = Math.max(0, .6 - pay * 1.5), q = temel - kotu * 1.5 - gec * 2 - Math.hypot(yan, ileri) * .04 - (son || uzun ? 0 : .25) - t * .05; if (q > iyi) { iyi = q; en = { m, x, z, v, t, hava: !son, risk: Math.min(1, kotu) }; }
+      }
+    } return en;
+  }
+  /* ekrandaki işaret: şu an basılsa pas kime gider; acik yol boş mu */
+  isaretle(dt, uzun = false) { const p = this.aktif, s = this.faz === 'dur' ? this.d.al === p && this.d.hazir && this.d.tur !== 'penalti' : this.faz === 'oyun' && this.sahip === p; if (this.oto || !s) return this.isaret = null; if ((this.isaretT -= dt) > 0 && this.isaret && this.isaret.p === p && this.isaret.uzun === uzun) return this.isaret; this.isaretT = .08; const q = this.plan(p, uzun), a = this.isaret; return this.isaret = q && { p, m: q.m, uzun, acik: q.risk < (a?.m === q.m && a.acik ? .75 : .6) }; }
   /* pas yolunda rakip: 0 açık, 1 kapalı */
   kapali(p, m) { const dx = m.x - p.x, dz = m.z - p.z, d2 = dx * dx + dz * dz, d = Math.sqrt(d2); let k = 0; for (const o of this.takim(1 - p.t)) { const t = ((o.x - p.x) * dx + (o.z - p.z) * dz) / d2; if (t < .08 || t > 1.05) continue; const y = Math.hypot(p.x + dx * t - o.x, p.z + dz * t - o.z), e = 1 + d * t * .09; k = Math.max(k, cl((e + .7 - y) / 1.2, 0, 1)); } return k; }
   pas(p, uzun, m) {
-    const i = this.girdi, n = Math.hypot(i.x, i.z), ben = this.insan(p), ax = ben && n > .25 ? i.x / n : Math.sin(p.yon), az = ben && n > .25 ? i.z / n : Math.cos(p.yon); m = m || this.hedef(p, ax, az, uzun); const b = this.b, tac = p.kod === KOD.tac;
+    const i = this.girdi, n = Math.hypot(i.x, i.z), ben = this.insan(p), ax = ben && n > .25 ? i.x / n : Math.sin(p.yon), az = ben && n > .25 ? i.z / n : Math.cos(p.yon), I = this.isaret, P = ben && !m && p.kod !== KOD.tac ? (I && I.p === p && I.uzun === !!uzun && this.plan(p, uzun, I.m)) || this.plan(p, uzun) : null; if (P) return this.pasla(p, P); m = m || this.hedef(p, ax, az, uzun); const b = this.b, tac = p.kod === KOD.tac;
     if (!m) { this.vurus(p, ax * 14, 3, az * 14); return; }
     const z = this.z[p.t], hata = ben ? .35 : z.hata; let tx = m.x, tz = m.z, t = 0, d = 0, v = 0; for (let k = 0; k < 3; k++) { d = Math.hypot(tx - b.x, tz - b.z); if (uzun) t = .55 + d / 21; else { v = Math.min(23, 5.5 + .62 * d + d * .07); t = d / (v * .74); } const o = Math.min(t, 1.5) * (uzun ? .95 : .85); tx = cl(m.x + m.vx * o, -W / 2 + 1, W / 2 - 1); tz = cl(m.z + m.vz * o, -L / 2 + 1, L / 2 - 1); }
     tx += this.g() * d * .045 * hata; tz += this.g() * d * .045 * hata; const dx = tx - b.x, dz = tz - b.z; d = Math.hypot(dx, dz) || 1; if (tac) { t = .35 + d / 17; uzun = true; v = 0; }
     if (uzun) { const h = d / t * (1 + .05 * t); this.vurus(p, dx / d * h, G * t / 2 - (b.y - R) / t * .9, dz / d * h); } else this.vurus(p, dx / d * v, v > 15 ? .9 : .3, dz / d * v);
-    this.alici = m; m.koru = 0; if (p.t === 0) this.sec(m); this.olay('vurus', { p, g: uzun ? .6 : .35 });
+    this.taze = 0; this.alici = m; m.koru = 0; if (p.t === 0) this.sec(m); this.olay('vurus', { p, g: uzun ? .6 : .35 });
+  }
+  pasla(p, P) {
+    const b = this.b, k = .012, dx = P.x + this.g() * P.t * k * 8 - b.x, dz = P.z + this.g() * P.t * k * 8 - b.z, d = Math.hypot(dx, dz) || 1; if (P.hava) { const h = d / P.t * (1 + .05 * P.t); this.vurus(p, dx / d * h, G * P.t / 2 - (b.y - R) / P.t * .9, dz / d * h); } else this.vurus(p, dx / d * P.v, .3, dz / d * P.v);
+    this.taze = 0; this.alici = P.m; P.m.koru = 0; this.isaret = null; this.sec(P.m); this.olay('vurus', { p, g: P.hava ? .6 : .35 });
   }
   /* guc 0-1, nisan -1..1: kalenin neresine */
   sut(p, guc, nisan, kafa) {
@@ -120,10 +146,12 @@ export class Mac {
   /* ---- topa sahip olma ---- */
   al(p) { const eski = this.son; this.sahip = p; p.koru = .45; this.alici = null; this.elde = false; this.sutCanli = false; if (eski && eski.t !== p.t) this.olay('kap', { p }); this.son = p; p.hh = 0; if (p.t === 0 && !this.oto) { this.sec(p); const q = this.tampon; if (q && p.i) { this.tampon = null; q.tur === 'sut' ? this.sut(p, q.guc, this.nisan()) : this.pas(p, q.tur === 'uzun'); } } else if (!this.oto && p.t === 1) { this.tampon = null; if (uz(this.aktif, p) > 7) this.enYakin(); } }
   tut(p) { this.al(p); if (this.sahip !== p) return; this.elde = true; p.kod = p.kod === KOD.dal ? KOD.dal : KOD.el; p.bekle = 0; }
+  indirir(p) { return p === this.alici && p.t === 0 && !this.oto && !this.tampon; }
   sahipsiz() {
-    const b = this.b; let en = null, m = 1e9; for (const p of this.o) { if (p.k > 0 || p.kod && p.kod !== KOD.kafa || !p.i && this.sutCanli && this.vuran.t !== p.t) continue; const d = Math.hypot(b.x - p.x, b.z - p.z) - (p === this.alici ? .15 : 0); if (d < (b.y < 1.15 ? .8 : .75) && b.y < 2.3 && d < m) { m = d; en = p; } }
+    const b = this.b; let en = null, m = 1e9; for (const p of this.o) { if (p.k > 0 || p.kod && p.kod !== KOD.kafa || !p.i && this.sutCanli && this.vuran.t !== p.t) continue; const d = Math.hypot(b.x - p.x, b.z - p.z) - (p === this.alici ? .15 : 0); if (this.taze < TEPKI && this.son && p.t !== this.son.t && d > .34 || this.taze < .5 && b.y > 1.9 && p.t !== this.son?.t) continue;
+      /* havadan gelen pası oyuncumuz kafayla sektirmez: boştaysa inmesini bekler, sıkışıksa göğsüyle indirir */ if (this.indirir(p) && b.y > 1.5 && (b.vy > 0 || !this.takim(1).some(o => uz(o, p) < 1))) continue; if (d < (b.y < 1.15 ? .8 : .75) && b.y < 2.3 && d < m) { m = d; en = p; } }
     if (!en) return; const p = en, h = Math.hypot(b.vx - p.vx, b.vz - p.vz); if (!p.i && Math.abs(p.x) < CX && Math.abs(p.z - -this.yon(p.t) * L / 2) < CZ) return this.tut(p);
-    if (b.y > 1.15) { p.kod = KOD.kafa; p.kt = 0; const y = this.yon(p.t), g = Math.hypot(b.x, y * L / 2 - b.z), q = this.insan(p) && this.tampon; if (g < 11 && (q ? q.tur === 'sut' : p.t || this.oto || g < 8)) { this.tampon = null; this.sut(p, .1 + this.r() * .3, this.insan(p) ? this.nisan() : this.r() < .5 ? -.7 : .7, true); } else { const m = this.hedef(p, 0, y, false), dx = m ? m.x - b.x : 0, dz = m ? m.z - b.z : y, d = Math.hypot(dx, dz) || 1, v = Math.min(11, 5 + d * .4); this.vurus(p, dx / d * v, 1.5, dz / d * v); this.alici = m; if (p.t === 0 && m) this.sec(m); this.olay('vurus', { p, g: .3 }); } return; }
+    if (b.y > 1.15 && !(this.indirir(p) && b.y < 1.5)) { p.kod = KOD.kafa; p.kt = 0; const y = this.yon(p.t), g = Math.hypot(b.x, y * L / 2 - b.z), q = this.insan(p) && this.tampon; if (g < 11 && (q ? q.tur === 'sut' : p.t || this.oto || g < 8)) { this.tampon = null; this.sut(p, .1 + this.r() * .3, this.insan(p) ? this.nisan() : this.r() < .5 ? -.7 : .7, true); } else { const m = p.t === 0 && !this.oto ? this.takim(0).filter(o => o !== p && o.i && o.kod !== KOD.dus && uz(o, p) > 3 && uz(o, p) < 16).map(o => [o, this.kapali(p, o) * 6 + uz(o, p) * .25 - (o.z - p.z) * y * .08]).sort((a, c) => a[1] - c[1])[0]?.[0] ?? null : this.hedef(p, 0, y, false), dx = m ? m.x - b.x : 0, dz = m ? m.z - b.z : y, d = Math.hypot(dx, dz) || 1, v = Math.min(11, 5 + d * .4); this.vurus(p, dx / d * v, 1.5, dz / d * v); this.alici = m; if (p.t === 0 && m) this.sec(m); this.olay('vurus', { p, g: .3 }); } return; }
     if (h > 17 && p !== this.alici) { b.vx = b.vx * -.18 + this.g() * 4; b.vz = b.vz * -.18 + this.g() * 3; b.vy = 1 + this.r() * 3; b.e = 0; p.k = .3; this.son = p; this.sutCanli = false; this.gelT = 0; this.olay('vurus', { p, g: .5 }); return; }
     this.al(p);
   }
@@ -151,7 +179,7 @@ export class Mac {
   file(dt) { const b = this.b, s = Math.sign(b.z), dz = Math.abs(b.z) - L / 2; if (dz > 0 && dz < 3) { if (dz > 1.5) { b.z = s * (L / 2 + 1.5); b.vz *= -.12; b.vx *= .3; } if (Math.abs(b.x) > KG - R) { b.x = Math.sign(b.x) * (KG - R); b.vx *= -.15; } if (b.y > KY - .1 - dz * .35) { b.y = KY - .1 - dz * .35; b.vy = Math.min(b.vy, 0); } } }
 
   adim(dt = DT) {
-    const b = this.b; b.sek = 0; this.degT += dt; this.gelT -= dt; if (this.tampon && (this.tampon.t -= dt) < 0) this.tampon = null;
+    const b = this.b; b.sek = 0; this.degT += dt; this.gelT -= dt; this.taze += dt; if (this.tampon && (this.tampon.t -= dt) < 0) this.tampon = null;
     for (const p of this.o) { p.k -= dt; p.koru -= dt; p.sers -= dt; p.vur += dt; p.kt += dt; if (p.kod === KOD.dus && p.kt > 1.15 || p.kod === KOD.kafa && p.kt > .55) { p.kod = 0; p.kt = 0; } }
     if (this.faz === 'bitti' || this.faz === 'devre') { for (const p of this.o) this.hareket(p, 0, 0, 0, dt); return; }
     if (this.faz === 'gol') { this.golT += dt; topAdim(b, dt); this.file(dt); const g = this.golcu, y = this.yon(g.t); for (const p of this.o) { if (p.kod === KOD.dal || p.kod === KOD.kay || p.kod === KOD.dus) { p.vx *= .95; p.vz *= .95; p.x += p.vx * dt; p.z += p.vz * dt; if (p.kod === KOD.dal && p.kt > 1.4) p.kod = 0; continue; } if (p === g) { p.kod = KOD.sevin; this.git(p, Math.sign(p.x || 1) * (W / 2 - 4), y * (L / 2 - 5), 6.5, dt); } else if (p.t === g.t && p.i) { if (uz(p, g) < 4) p.kod = KOD.sevin; this.git(p, g.x + (p.i - 3) * .9, g.z - y * 1.4, 7, dt); } else this.git(p, p.x, p.z + this.yon(p.t) * -.5, 1.2, dt); } this.ayir(); if (this.oto && this.golT > 3) this.golSonu(); return; }

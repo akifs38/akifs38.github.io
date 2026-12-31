@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ARENA, DT } from '../src/shared/constants.ts';
-import { Packer } from '../src/shared/math.ts';
+import { Packer, Rng } from '../src/shared/math.ts';
 import { MatchSim, MPhase, noInput } from '../src/shared/sim/MatchSim.ts';
+import { newBall, PhysicsEngine } from '../src/shared/physics/PhysicsEngine.ts';
+import { PassingSystem } from '../src/shared/systems/PassingSystem.ts';
 import { PlayerController, SPRINT } from '../src/shared/systems/PlayerController.ts';
 import type { Level } from '../src/shared/systems/Keeper.ts';
 
@@ -31,3 +33,16 @@ test('holding the press button wins the ball back, and a team-mate helps', () =>
 test('a press from far away runs, it does not kick the air', () => { const m = mk({ sides: ['human', 'none'], keepers: [false, false], perTeam: 1, practice: true }); for (let k = 0; k < 90; k++) m.step([noInput(), null]); const p = m.players[0]!; m.ball.p.x = p.x + 7; m.ball.p.z = p.z; m.ball.v.x = m.ball.v.y = m.ball.v.z = 0; m.owner = -1; m.step([{ ...noInput(), press: true, tackle: true }, null]); assert.equal(p.act, 0); for (let k = 0; k < 110; k++) m.step([{ ...noInput(), press: true, tackle: true }, null]); assert.ok(Math.hypot(m.ball.p.x - p.x, m.ball.p.z - p.z) < 1.5); });
 test('a match snapshot restores the state exactly', () => { const a = mk({ sides: ['human', 'ai'] }), b = mk({ sides: ['human', 'ai'] }); const f = (k: number) => ({ ...noInput(), mz: -1, mx: Math.sin(k / 40), shoot: k % 90 > 60, press: k % 200 > 90 }); for (let k = 0; k < 900; k++) a.step([f(k), null]); const buf: number[] = []; a.pack(new Packer(buf, true)); b.pack(new Packer(new Float64Array(buf), false)); for (let k = 900; k < 1100; k++) { a.step([f(k), null]); b.step([f(k), null]); } assert.ok(Math.hypot(a.ball.p.x - b.ball.p.x, a.ball.p.z - b.ball.p.z) < 1e-6); console.log('   snapshot numbers', buf.length); });
 test('a match tick is cheap', () => { const m = mk(); const t = performance.now(); for (let k = 0; k < 6000; k++) m.step([null, null]); const d = (performance.now() - t) / 6000; console.log(`   ${d.toFixed(3)} ms per tick`); assert.ok(d < 1); });
+test('a pass finds the team-mate, whatever way the stick points', () => {
+  let n = 0, ok = 0, open = 0, openOk = 0; for (let seed = 1; seed <= 10; seed++) {
+    const m = mk({ seed: seed * 31, level: 'intermediate', sides: ['human', 'ai'], seconds: 90 }); let from = -1, clear = false, wait = 50; m.on = e => { if (e.t === 'pass' && e.id < 100 && m.players[e.id]!.team === 0) { from = e.id; n++; if (clear) open++; } else if (from >= 0 && (e.t === 'touch' || e.t === 'catch' || e.t === 'goal' || (e.t === 'tackle' && e.won))) { const p = e.t === 'touch' ? m.players[e.id] : undefined; if (p && p.team === 0 && p.id !== from) { ok++; if (clear) openOk++; } from = -1; } };
+    for (let k = 0; k < 60 * 95 && m.phase !== MPhase.End; k++) { const p = m.players[m.active[0]]!, b = m.ball.p, own = m.owner === p.id, a = own ? Math.atan2(-p.x * 0.4 + Math.sin(k / 40) * 5, -19 - p.z) : Math.atan2(b.x - p.x, b.z - p.z), press = m.players[m.owner]?.team === 1; wait = own ? wait - 1 : 50; const q = m.passPlan(0); if (q && from < 0) clear = q.risk < 0.6; m.step([{ ...noInput(), mx: Math.sin(a), mz: Math.cos(a), pass: wait > -4 && wait < 0, press, tackle: press }, null]); if (wait < -4) wait = 40; }
+  } console.log(`   ${n} passes, ${(ok / n * 100).toFixed(0)} % reach him; marked as free: ${open}, ${(openOk / open * 100).toFixed(0)} %`); assert.ok(n > 80 && ok / n > 0.5, 'most passes arrive'); assert.ok(open > 10 && openOk / open > 0.8, 'the mark tells the truth');
+});
+test('the ball arrives where the plan says, at a pace that can be controlled', () => {
+  for (const d of [4, 8, 13, 18]) for (const end of [3, 5, 7]) { const v = PassingSystem.paceFor(d, end), e = new PhysicsEngine(), b = newBall(); PassingSystem.play(b, { to: 0, x: 0, z: -d, v, lob: false, risk: 0, time: 0 }, new Rng(1), 0); let t = 0; while (-b.p.z < d && t < 5) { e.step(b, DT, []); t += DT; } const w = Math.hypot(b.v.x, b.v.z), T = PassingSystem.timeFor(d, v); assert.ok(Math.abs(t - T) < 0.12 + d * 0.012, `${d} m: ${t.toFixed(2)} s, planned ${T.toFixed(2)}`); assert.ok(v <= 6 || Math.abs(w - end) < 1.2, `${d} m: arrives at ${w.toFixed(1)}, wanted ${end}`); }
+  const v = Math.sqrt(12 * 11.2), e = new PhysicsEngine(), b = newBall(); PassingSystem.play(b, { to: 0, x: 0, z: -12, v, lob: true, risk: 0, time: 0 }, new Rng(1), 0); let top = 0, t = 0; do { e.step(b, DT, []); t += DT; top = Math.max(top, b.p.y); } while (b.p.y > 0.15 && t < 4); assert.ok(top > 2 && Math.abs(-b.p.z - 12) < 1.5, `lands at ${(-b.p.z).toFixed(1)}, height ${top.toFixed(1)}`);
+});
+test('a button pressed while the pass is still rolling is played on the first touch', () => {
+  const m = mk({ sides: ['human', 'none'], keepers: [false, false], practice: true }); m.recall(); let passes = 0; m.on = e => { if (e.t === 'pass') passes++; }; for (let k = 0; k < 60; k++) m.step([{ ...noInput(), mz: -0.5, pass: k > 30 && k < 34 }, null]); let k = 0; while (passes < 1 && k++ < 60) m.step([noInput(), null]); assert.equal(passes, 1); assert.ok(m.recv[0] >= 0 && m.owner < 0, 'on its way'); for (let j = 0; j < 4; j++) m.step([{ ...noInput(), pass: j > 0 }, null]); for (let j = 0; j < 150 && passes < 2; j++) m.step([noInput(), null]); assert.equal(passes, 2);
+});

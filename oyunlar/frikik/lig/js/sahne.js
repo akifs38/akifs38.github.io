@@ -1,7 +1,7 @@
 /* Stat ve kameralar. Maç durumunu yalnız okur (Mac.yaz çıktısı), hiçbir şeyi değiştirmez. */
 import * as T from '../lib/three.module.min.js';
-import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=1';
-import { Adamlar, BUY } from './adam.js?v=1';
+import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=2';
+import { Adamlar, BUY } from './adam.js?v=2';
 import { TAKIM, renk } from './takim.js?v=1';
 import { doku } from './atki.js?v=1';
 const tex = (c, t = 1) => { const d = new T.CanvasTexture(c); d.colorSpace = T.SRGBColorSpace; d.anisotropy = t; return d; }, tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -21,7 +21,8 @@ export class Sahne {
     const ci = new T.Mesh(new T.PlaneGeometry(W + PX * 2, L + PX * 2), new T.MeshLambertMaterial({ map: tex(cim(), r.capabilities.getMaxAnisotropy()) })); ci.rotation.x = -Math.PI / 2; ci.receiveShadow = true; s.add(ci); const yer = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshLambertMaterial({ color: '#77807a' })); yer.rotation.x = -Math.PI / 2; yer.position.y = -.05; s.add(yer);
     this.kaleler(); this.tribun(); this.adam = new Adamlar(s);
     { const [q, h] = tuval(256, 128); h.fillStyle = '#fbfbf7'; h.fillRect(0, 0, 256, 128); h.fillStyle = '#1a1c1e'; for (const [x, y] of [[20, 64], [84, 64], [148, 64], [212, 64], [52, 26], [116, 26], [180, 26], [244, 26], [52, 102], [116, 102], [180, 102], [244, 102]]) { h.beginPath(); for (let i = 0; i < 5; i++) h.lineTo(x + Math.sin(i * 1.2566) * 12, y - Math.cos(i * 1.2566) * 11); h.fill(); } const b = this.top = new T.Mesh(new T.SphereGeometry(R * 1.35, 18, 14), new T.MeshLambertMaterial({ map: tex(q, 4) })); b.castShadow = true; s.add(b); }
-    { const [q, h] = tuval(128, 128); h.strokeStyle = '#fff'; h.lineWidth = 13; h.beginPath(); h.arc(64, 64, 52, 0, 7); h.stroke(); const m = this.halka = new T.Mesh(new T.PlaneGeometry(2.1, 2.1), new T.MeshBasicMaterial({ map: tex(q), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .03; s.add(m); const [oc, og] = tuval(64, 64); og.fillStyle = '#fff'; og.strokeStyle = 'rgba(10,30,18,.75)'; og.lineWidth = 6; og.lineJoin = 'round'; og.beginPath(); og.moveTo(8, 14); og.lineTo(56, 14); og.lineTo(32, 52); og.closePath(); og.stroke(); og.fill(); const o = this.ok = new T.Sprite(new T.SpriteMaterial({ map: tex(oc), depthTest: false })); o.scale.set(.85, .85, 1); s.add(o); const w = this.ref = new T.Mesh(new T.PlaneGeometry(2.1, 2.1), m.material.clone()); w.material.opacity = .45; w.rotation.x = -Math.PI / 2; w.position.y = .028; w.visible = false; s.add(w); }
+    { const [q, h] = tuval(128, 128); h.strokeStyle = '#fff'; h.lineWidth = 13; h.beginPath(); h.arc(64, 64, 52, 0, 7); h.stroke(); const m = this.halka = new T.Mesh(new T.PlaneGeometry(2.1, 2.1), new T.MeshBasicMaterial({ map: tex(q), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .03; s.add(m); const [oc, og] = tuval(64, 64); og.fillStyle = '#fff'; og.strokeStyle = 'rgba(10,30,18,.75)'; og.lineWidth = 6; og.lineJoin = 'round'; og.beginPath(); og.moveTo(8, 14); og.lineTo(56, 14); og.lineTo(32, 52); og.closePath(); og.stroke(); og.fill(); const o = this.ok = new T.Sprite(new T.SpriteMaterial({ map: tex(oc), depthTest: false })); o.scale.set(.85, .85, 1); s.add(o); const w = this.ref = new T.Mesh(new T.PlaneGeometry(2.1, 2.1), m.material.clone()); w.material.opacity = .45; w.rotation.x = -Math.PI / 2; w.position.y = .028; w.visible = false; s.add(w);
+      /* pasın gideceği arkadaş: yol boşsa dolu, araya giren varsa içi boş üçgen */ const uc = (renk, bos) => { const [c, g] = tuval(64, 64), yol = (a, b, y) => { g.moveTo(32 - a, b); g.lineTo(32 + a, b); g.lineTo(32, y); g.closePath(); }; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,24,14,.8)'; g.lineWidth = 9; g.beginPath(); yol(22, 12, 50); g.stroke(); g.fillStyle = renk; g.beginPath(); yol(22, 12, 50); if (bos) { g.moveTo(32 - 9, 20); g.lineTo(32, 36); g.lineTo(32 + 9, 20); g.closePath(); } g.fill('evenodd'); const p = new T.Sprite(new T.SpriteMaterial({ map: tex(c), depthTest: false })); p.scale.set(.95, .95, 1); p.renderOrder = 5; p.visible = false; s.add(p); return p; }; this.pasA = uc('#c8f560', false); this.pasR = uc('#ffb03a', true); }
     this.konfeti(); this.kp = new T.Vector3(0, 34, 26); this.kb = new T.Vector3(); this.od = new T.Vector3(); this.cos = 0; this.cosH = .12; this.sarsinti = 0; this.t = 0; this.eski = new T.Vector3(); this.kes = true;
   }
   kaleler() {
@@ -44,7 +45,7 @@ export class Sahne {
   }
   patla(t, x, z) { const c = new T.Color(); this.kon.visible = true; this.konT = 0; this.kn.forEach((k, i) => { k.p.set(x + (Math.random() - .5) * 16, 9 + Math.random() * 9, z + (Math.random() - .5) * 14); k.v.set((Math.random() - .5) * 2, -1.5 - Math.random() * 1.6, (Math.random() - .5) * 2); k.a = Math.random() * 6; this.kon.setColorAt(i, c.set(this.renk[t][i % 2])); }); this.kon.instanceColor.needsUpdate = true; }
   /* piksel sayısı sınırlı: büyük ekranlı tablet, telefonun üç dört katını çizmesin */
-  boyut(w, h) { this.pr = Math.min(this.pr, Math.sqrt((this.dusuk ? .95e6 : 4e6) / Math.max(1, w * h))); this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.k.aspect = w / h; this.dik = h > w; this.kes = true; }
+  boyut(w, h) { this.pr = Math.min(this.pr, Math.sqrt((this.dusuk ? .95e6 : 4e6) / Math.max(1, w * h))); this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.k.aspect = w / h; this.dik = h > w; this.en = w; this.boy = h; this.kes = true; }
   /* tur: 'mac' | 'gol' (golcü) | 'tekrar' (açı no) | 'menu' */
   kamera(k, dt, { tur = 'mac', n = 0, kisi = 0, taraf = 0 } = {}) {
     const P = this.kp, B = this.kb, o = this.od, v = this.k; let fov = 48, hiz = 4.2; if (tur === 'mac') {
@@ -54,11 +55,12 @@ export class Sahne {
     else { const a = this.t * .06; P.set(Math.sin(a) * 34, 15, Math.cos(a) * 38); B.set(0, 2, 0); hiz = 2; }
     const e = this.kes ? 1 : 1 - Math.exp(-dt * hiz); this.kes = false; v.position.lerp(P, e); o.lerp(B, e); if (Math.abs(v.fov - fov) > .05) { v.fov += (fov - v.fov) * e; } if (this.sarsinti > .01) { this.sarsinti *= Math.exp(-dt * 6); v.position.y += Math.sin(this.t * 71) * this.sarsinti * .25; } v.lookAt(o); v.updateProjectionMatrix();
   }
-  ciz(k, dt, kam, aktif = -1, alici = -1) {
+  ciz(k, dt, kam, aktif = -1, pas = null) {
     this.t += dt; const u = this.u; u.uT.value = this.t; this.cos += (this.cosH - this.cos) * Math.min(1, dt * 2.5); u.uC.value = this.cos; const b = this.top, E = this.eski, dx = k[0] - E.x, dz = k[2] - E.z, d = Math.hypot(dx, dz); b.position.set(k[0], Math.max(R * 1.35, k[1] * 1.12), k[2]); if (d > .0005 && d < 2) { b.quaternion.premultiply(Q.setFromAxisAngle(V.set(dz / d, 0, -dx / d), d / (R * 1.35))); } E.set(k[0], k[1], k[2]);
-    this.adam.ciz(k, dt); const h = (m, i) => { m.visible = i >= 0; if (i >= 0) { const j = 3 + i * ALAN; m.position.x = k[j]; m.position.z = k[j + 1]; } }; h(this.halka, aktif); h(this.ref, alici); h(this.ok, aktif); this.ok.position.y = 2.95 + Math.sin(this.t * 5) * .08;
+    this.adam.ciz(k, dt); const h = (m, i) => { m.visible = i >= 0; if (i >= 0) { const j = 3 + i * ALAN; m.position.x = k[j]; m.position.z = k[j + 1]; } }; h(this.halka, aktif); h(this.ref, pas ? pas.n : -1); h(this.ok, aktif); this.pasA.visible = !!pas?.acik; this.pasR.visible = !!pas && !pas.acik; this.ok.position.y = 2.95 + Math.sin(this.t * 5) * .08;
     if (this.kon.visible) { this.konT += dt; if (this.konT > 7) this.kon.visible = false; this.kn.forEach((q, i) => { q.p.addScaledVector(q.v, dt); if (q.p.y < .06) { q.p.y = .06; q.v.set(0, 0, 0); } else { q.a += dt * 7; q.p.x += Math.sin(q.a) * dt * .8; } this.kon.setMatrixAt(i, M.compose(q.p, Q.setFromEuler(EU.set(q.a, q.a * .7, 0)), BIR)); }); this.kon.instanceMatrix.needsUpdate = true; }
-    this.kamera(k, dt, kam); const g = this.gun, f = this.od; g.position.set(f.x - 17, 32, f.z + 13); g.target.position.set(f.x, 0, f.z); this.r.render(this.s, this.k);
+    this.kamera(k, dt, kam); if (pas) { /* arkadaş ekranın dışındaysa işaret onun tarafındaki kenarda durur */ const j = 3 + pas.n * ALAN, q = pas.acik ? this.pasA : this.pasR, c = this.k; c.updateMatrixWorld(); q.position.set(k[j], 2.7, k[j + 1]).project(c); const x = cl(q.position.x, -.9, .9), en = this.en || 390, y = cl(q.position.y, -.8, 1 - 2 * ((x + 1) / 2 * en < 290 ? 70 : 26) / (this.boy || 800)); /* sol üstte skor tabelası var */ q.position.set(x, y, q.position.z).unproject(c); q.material.opacity = x === cl(x, -.89, .89) ? 1 : .8; }
+    const g = this.gun, f = this.od; g.position.set(f.x - 17, 32, f.z + 13); g.target.position.set(f.x, 0, f.z); this.r.render(this.s, this.k);
   }
 }
 const Q = new T.Quaternion(), V = new T.Vector3(), M = new T.Matrix4(), EU = new T.Euler(), BIR = new T.Vector3(1, 1, 1);

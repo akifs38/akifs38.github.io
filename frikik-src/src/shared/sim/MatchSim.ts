@@ -4,7 +4,7 @@ import { type Ball, type Capsule, type Contact, type Goal, newBall, packBall, Pa
 import { BallController } from '../systems/BallController.ts';
 import { GoalkeeperAI } from '../systems/GoalkeeperAI.ts';
 import { Keeper, KEEPER_SKILL, type Level, Mode } from '../systems/Keeper.ts';
-import { PassingSystem } from '../systems/PassingSystem.ts';
+import { type Foe, PassingSystem, type PassPlan, REACT } from '../systems/PassingSystem.ts';
 import { Act, ACT_HIT, PlayerController, type PlayerInput } from '../systems/PlayerController.ts';
 import { applyLaunch, kick, type ShotCommand } from '../systems/ShootingSystem.ts';
 
@@ -24,6 +24,7 @@ export class MatchSim {
   /** steered player of each team */ active: [number, number] = [0, 0]; owner = -1; lastTouch = -1; charge: [number, number] = [0, 0]; held = -1; heldT = 0;
   stats: [TeamStats, TeamStats]; on: ((e: MatchEvent) => void) | null = null;
   private prev: [number, number] = [0, 0]; private pend: [number, number, number, number, number][] = []; private bodies: Capsule[] = []; private all: Capsule[] = []; private shotTeam = -1; private shotOn = 0; private stuck = 0; private rest: [number, number] = [0, 0]; private readonly grip = v3(); private aiT: number[] = []; private aiD: number[] = []; /** the team is told to press, this tick */ private hunt: [boolean, boolean] = [false, false];
+  /** the man a pass is on its way to, −1 none, and how long he goes for it */ recv: [number, number] = [-1, -1]; private recvT: [number, number] = [0, 0]; /** seconds since the last pass left a foot */ private fresh = 9; /** a button pressed while the ball was still coming: 1 pass, 2 through, 3 shot; power; seconds it stays valid */ private want: [[number, number, number], [number, number, number]] = [[0, 0, 0], [0, 0, 0]]; /** where each steered man points, for the mark on the pitch */ private aimAt: [number, number] = [Math.PI, 0];
 
   constructor(readonly cfg: MatchConfig) {
     const hz = ARENA.l / 2; this.goals = [{ z: hz, dir: -1, size: SMALL_GOAL }, { z: -hz, dir: 1, size: SMALL_GOAL }]; this.engine.goals = [...this.goals]; this.engine.boards = { hx: ARENA.w / 2, hz, h: ARENA.wall }; this.rng = new Rng(cfg.seed); this.clock = cfg.seconds;
@@ -40,7 +41,7 @@ export class MatchSim {
   target(t: number): number { return t === 0 ? -ARENA.l / 2 : ARENA.l / 2; }
 
   lineUp(first: number): void {
-    this.phase = MPhase.Kickoff; this.t = 0; this.kickoff = first; Object.assign(this.ball, newBall()); this.owner = -1; this.held = -1; this.charge = [0, 0]; this.stuck = 0; this.pend.forEach(p => p.fill(0));
+    this.phase = MPhase.Kickoff; this.t = 0; this.kickoff = first; Object.assign(this.ball, newBall()); this.owner = -1; this.held = -1; this.charge = [0, 0]; this.stuck = 0; this.recv = [-1, -1]; this.fresh = 9; this.want.forEach(w => w.fill(0)); this.pend.forEach(p => p.fill(0));
     for (let t = 0; t < 2; t++) { const L = this.team(t), s = t === 0 ? 1 : -1; L.forEach((p, i) => { const taker = i === 0 && (t === first || this.cfg.practice); p.place(taker ? 0 : i === 0 ? 0 : i % 2 ? 4.5 : -4.5, taker ? s * 0.75 : s * (i === 0 ? 5.5 : 7.5), t === 0 ? Math.PI : 0); }); if (L[0]) this.active[t] = L[0].id; const k = this.keepers[t]; k?.reset(0, 0.9); }
     this.colliders(); this.on?.({ t: 'phase', phase: this.phase });
   }
@@ -49,10 +50,10 @@ export class MatchSim {
     this.tick++; this.t += DT; const live = this.phase === MPhase.Play || (this.phase === MPhase.Kickoff && this.t > (this.cfg.practice ? 0 : 1.6));
     if (this.phase === MPhase.Goal && this.t > 3.6) { if (this.golden && !this.cfg.practice) this.finish(); else this.lineUp(this.cfg.practice ? 0 : this.kickoff); }
     if (this.phase === MPhase.Play && !this.cfg.practice) { this.clock = Math.max(0, this.clock - DT); if (this.clock <= 0 && !this.golden && this.held < 0) { if (this.score[0] === this.score[1]) { this.golden = 1; this.clock = 0; } else this.finish(); } else if (this.golden && this.t > 90) this.finish(); }
-    for (let t = 0; t < 2; t++) {
-      const h = inputs[t], L = this.team(t); if (!L.length) continue; const human = this.cfg.sides[t] === 'human';
+    this.fresh = Math.min(9, this.fresh + DT); for (let t = 0; t < 2; t++) {
+      if (this.recv[t]! >= 0 && ((this.recvT[t]! -= DT) <= 0 || this.held >= 0 || this.owner >= 0)) this.recv[t] = -1; const h = inputs[t], L = this.team(t); if (!L.length) continue; const human = this.cfg.sides[t] === 'human';
       if (human) this.choose(t, h ?? noInput()); this.hunt[t] = human && !!h?.press && this.held < 0 && this.players[this.owner]?.team !== t;
-      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.chase(p, this.clean(h)) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); if (this.phase === MPhase.Kickoff && p.team !== this.kickoff && !this.cfg.practice) { /* outside the circle until the ball is in play */ const d = Math.hypot(p.x, p.z); if (d < 4.2) { const k = 4.2 / (d || 1); p.x *= k; p.z = d ? p.z * k : this.target(p.team) < 0 ? 4.2 : -4.2; } } }
+      for (const p of L) { const mine = human && p.id === this.active[t], i = mine ? this.receive(p, this.chase(p, this.clean(h))) : this.think(p, !human && p.id === this.active[t]); if (!live) { i.mx = i.mz = 0; } p.step(i, this.owner === p.id); if (live) { if (mine || !human) this.buttons(p, i, mine ? t : -1); this.touch(p, i); } this.contain(p); if (this.phase === MPhase.Kickoff && p.team !== this.kickoff && !this.cfg.practice) { /* outside the circle until the ball is in play */ const d = Math.hypot(p.x, p.z); if (d < 4.2) { const k = 4.2 / (d || 1); p.x *= k; p.z = d ? p.z * k : this.target(p.team) < 0 ? 4.2 : -4.2; } } }
       if (!human) this.active[t] = this.nearest(L).id;
     }
     this.separate(); this.colliders(); this.keep(live); this.resolvePending(live);
@@ -74,11 +75,21 @@ export class MatchSim {
 
   private buttons(p: PlayerController, i: MatchInput, t: number): void {
     if (t < 0) return; const was = this.prev[t]!, now = (i.swap ? 1 : 0) | (i.shoot ? 2 : 0) | (i.pass ? 4 : 0) | (i.through ? 8 : 0) | (i.tackle ? 16 : 0) | (i.slide ? 32 : 0) | (i.jump ? 64 : 0) | (i.press ? 128 : 0), down = now & ~was, up = was & ~now; this.prev[t] = now;
-    const near = this.owner === p.id || BallController.reachable(p, this.ball, 0.5), dir = Number.isFinite(i.ax) && Number.isFinite(i.az) ? Math.atan2(i.ax - p.x, i.az - p.z) : Math.hypot(i.mx, i.mz) > 0.2 ? Math.atan2(i.mx, i.mz) : p.face;
+    const near = this.owner === p.id || BallController.reachable(p, this.ball, 0.5), dir = Number.isFinite(i.ax) && Number.isFinite(i.az) ? Math.atan2(i.ax - p.x, i.az - p.z) : Math.hypot(i.mx, i.mz) > 0.2 ? Math.atan2(i.mx, i.mz) : p.face, coming = this.recv[t] === p.id, W = this.want[t]!; this.aimAt[t] = dir;
+    if (W[0] && (W[2] -= DT) <= 0) W[0] = 0; if (W[0] && this.owner === p.id && p.free) { this.queue(p, W[0] === 3 ? Act.Kick : Act.Pass, dir, W[0] === 3 ? W[1] : W[0] - 1); W[0] = 0; return; }
+    if (coming && !near) { if (down & 4) W.splice(0, 3, 1, 0, 0.7); else if (down & 8) W.splice(0, 3, 2, 0, 0.7); else if (up & 2) W.splice(0, 3, 3, Math.max(0.12, this.charge[t]!), 0.7); }
     if (i.shoot) this.charge[t] = Math.min(1, this.charge[t]! + DT / CHARGE); if (up & 2) { if (near && p.free) this.queue(p, Act.Kick, dir, Math.max(0.12, this.charge[t]!)); this.charge[t] = 0; } if (!i.shoot && !(up & 2)) this.charge[t] = 0;
     if (near && p.free && down & 4) this.queue(p, Act.Pass, dir, 0); if (near && p.free && down & 8) this.queue(p, Act.Pass, dir, 1);
     if (this.owner !== p.id && p.free) { if (down & 32 && p.speed > 2) this.lunge(p, Act.Slide); else if (down & 16 && !(i.press && Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z) > 2)) { this.lunge(p, Act.Tackle); this.aiT[p.id] = 0.7; } if (down & 64) { p.jump(); } }
   }
+  /** The man a pass is meant for goes to meet it; a stick that is still held from before the pass only bends his way a little. Close to the ball it decides where the first touch goes. */
+  private receive(p: PlayerController, i: MatchInput): MatchInput {
+    if (this.recv[p.team] !== p.id || this.hunt[p.team]) return i; const b = this.ball; if (b.p.y < 0.8 && Math.hypot(b.p.x - p.x, b.p.z - p.z) < 1.15) return i;
+    const q = PassingSystem.meet(p, b), dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), k = Math.min(1, d / 0.7), n = Math.hypot(i.mx, i.mz) > 0.3 ? 0.18 : 0; let mx = d > 0.12 ? dx / d * k : 0, mz = d > 0.12 ? dz / d * k : 0; mx += i.mx * n; mz += i.mz * n; const l = Math.max(1, Math.hypot(mx, mz)); return { ...i, mx: mx / l, mz: mz / l, control: false, sprint: d > 1.2 };
+  }
+  /** the pass the steered man of a team would play now */
+  passPlan(t: number, through = false): PassPlan | null { const p = this.players[this.active[t]!]; if (!p || this.held >= 0 || this.owner !== p.id && !(this.owner < 0 && this.fresh > REACT && BallController.reachable(p, this.ball, 0.5))) return null; return this.planFor(p, this.aimAt[t]!, through); }
+  private planFor(p: PlayerController, dir: number, through: boolean): PassPlan | null { const k = this.keepers[1 - p.team], F: Foe[] = this.players.filter(q => q.team !== p.team && !q.down); if (k) F.push({ x: k.x, z: k.z, vx: k.vx, vz: k.vz, arm: 1.6 }); return PassingSystem.plan(p, this.ball, dir, this.team(p.team), F, through, this.target(p.team) < 0 ? -1 : 1); }
   private lunge(p: PlayerController, a: number): void { p.start(a); const v = a === Act.Slide ? Math.max(p.speed, 6.4) : Math.max(p.speed, 3.6), fx = Math.sin(p.face), fz = Math.cos(p.face); p.vx += clamp(fx * v - p.vx, -2.4, 2.4); p.vz += clamp(fz * v - p.vz, -2.4, 2.4); }
   /** power of the shot a player is taking or has just taken, 0-1 */
   power(id: number): number { return this.pend[id]?.[2] ?? 0; }
@@ -89,7 +100,7 @@ export class MatchSim {
     for (const p of this.players) {
       const q = this.pend[p.id]!; if (p.act === Act.Tackle || p.act === Act.Slide) { if (live) this.challenge(p); continue; } if (!q[3]) continue; if (p.at < (ACT_HIT[p.act] ?? 0) && p.act) continue; q[3] = 0; const b = this.ball; if (!live || this.held >= 0 || !p.act || Math.hypot(b.p.x - p.x, b.p.z - p.z) > 1.35 || b.p.y > 2.4 + p.y) continue;
       const mates = this.team(p.team), pressure = this.players.some(o => o.team !== p.team && Math.hypot(o.x - p.x, o.z - p.z) < 1.2) ? 1.6 : 1; p.cool = 0.35; this.owner = -1; this.lastTouch = p.id;
-      if (q[0] === Act.Pass) { this.stats[p.team]!.passes++; const m = PassingSystem.target(p, q[1], mates), thr = q[2] === 1; if (m) { const to = PassingSystem.lead(m, b, thr ? 2.5 : 4.2, thr, this.target(p.team)); PassingSystem.release(b, clamp(to.x, -ARENA.w / 2 + 0.6, ARENA.w / 2 - 0.6), clamp(to.z, -ARENA.l / 2 + 0.8, ARENA.l / 2 - 0.8), thr ? 2.5 : 4.2, this.rng, 0.022 * pressure); if (this.cfg.sides[p.team] === 'human') this.active[p.team] = m.id; } else PassingSystem.release(b, p.x + Math.sin(q[1]) * 9, p.z + Math.cos(q[1]) * 9, 3, this.rng, 0.03); this.on?.({ t: 'pass', id: p.id }); }
+      if (q[0] === Act.Pass) { this.stats[p.team]!.passes++; const thr = q[2] === 1, plan = this.cfg.sides[p.team] === 'human' ? this.planFor(p, q[1], thr) : null, m = PassingSystem.target(p, q[1], mates); if (plan) { PassingSystem.play(b, plan, this.rng, 0.012 * pressure); this.active[p.team] = plan.to; this.recv[p.team] = plan.to; this.recvT[p.team] = plan.time + 1.4; } else if (m) { const to = PassingSystem.lead(m, b, thr ? 2.5 : 4.2, thr, this.target(p.team)); PassingSystem.release(b, clamp(to.x, -ARENA.w / 2 + 0.6, ARENA.w / 2 - 0.6), clamp(to.z, -ARENA.l / 2 + 0.8, ARENA.l / 2 - 0.8), thr ? 2.5 : 4.2, this.rng, 0.022 * pressure); if (this.cfg.sides[p.team] === 'human') this.active[p.team] = m.id; } else PassingSystem.release(b, p.x + Math.sin(q[1]) * 9, p.z + Math.cos(q[1]) * 9, 3, this.rng, 0.03); this.fresh = 0; this.on?.({ t: 'pass', id: p.id }); }
       else this.strike(p, q[1], q[2], pressure * (this.cfg.sides[p.team] === 'ai' ? WILD[this.rank(p.team)]! : 1), p.act === Act.Header);
     }
   }
@@ -119,7 +130,8 @@ export class MatchSim {
   private restart(o: PlayerController, by: PlayerController): void { const b = this.ball; set3(b.v, 0, 0, 0); set3(b.w, 0, 0, 0); b.p.y = BALL.r; this.owner = o.id; this.lastTouch = o.id; by.cool = 1.6; by.start(Act.Rise); for (const p of this.players) if (p.team === by.team) p.cool = Math.max(p.cool, 1.3); }
 
   private touch(p: PlayerController, i: MatchInput): void {
-    if (this.held >= 0 || this.pend[p.id]![3]) return; const o = this.players[this.owner];
+    // nobody traps a ball in the instant it is struck next to him; his legs can still block it
+    if (this.held >= 0 || this.pend[p.id]![3]) return; if (this.fresh < REACT && this.players[this.lastTouch]?.team !== p.team) return; const o = this.players[this.owner];
     // shielding: a man who has the ball within reach keeps it; it must be won by a tackle or because his touch ran too far
     if (o && o !== p) { const od = Math.hypot(this.ball.p.x - o.x, this.ball.p.z - o.z), pd = Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z); if (o.team === p.team || (!o.down && (od < (this.cfg.sides[o.team] === 'ai' ? LOOSE_AI[this.rank(o.team)]! : LOOSE) || pd > od * 0.6))) return; }
     const q = BallController.dribble(p, this.ball, i, this.owner === p.id); if (q < 0) { if (this.owner === p.id && Math.hypot(this.ball.p.x - p.x, this.ball.p.z - p.z) > 2.6) this.owner = -1; return; } this.owner = p.id; this.lastTouch = p.id; this.shotTeam = -1; this.on?.({ t: 'touch', id: p.id });
@@ -146,6 +158,8 @@ export class MatchSim {
       const k = Math.floor((this.tick + p.id * 97) / 150) % 3, side = p.x >= o.x ? 1 : -1, foe = this.players.find(q => q.team !== p.team && Math.abs(wrapAngle(Math.atan2(q.x - o.x, q.z - o.z) - Math.atan2(p.x - o.x, p.z - o.z))) < 0.22 && Math.hypot(q.x - o.x, q.z - o.z) < Math.hypot(p.x - o.x, p.z - o.z));
       let x = o.x + side * [4.5, 5.5, 7.5][k]!, z = o.z + dir * [9, 1.5, 5][k]!; if (foe) x += (p.x >= foe.x ? 1 : -1) * 2.4; if (Math.abs(x) > ARENA.w / 2 - 1.6) x = o.x - side * 5.5; this.runTo(p, i, clamp(x, -ARENA.w / 2 + 1.6, ARENA.w / 2 - 1.6), clamp(z, -ARENA.l / 2 + 4, ARENA.l / 2 - 4), 0.5, 3); return i;
     }
+    // he has just passed: give and go, not after his own ball
+    const r = this.players[this.recv[p.team]!]; if (r && r !== p) { this.runTo(p, i, clamp(p.x + (p.x >= r.x ? 1 : -1) * 1.5, -ARENA.w / 2 + 1.6, ARENA.w / 2 - 1.6), clamp(p.z + dir * 6, -ARENA.l / 2 + 4, ARENA.l / 2 - 4), 0.5, 2); return i; }
     const d = Math.hypot(b.p.x - p.x, b.p.z - p.z), ad = a && a !== p ? Math.hypot(b.p.x - a.x, b.p.z - a.z) : 99, hunt = this.hunt[p.team]!;
     if (this.held >= 0) { this.runTo(p, i, clamp(p.x, -6, 6), this.held === p.team ? own * 0.35 : own * 0.15, 0.8, 5); return i; }
     if (!o) { if (this.nearest(L) === p || ad > 6) { this.hound(p, i, 0.9); return i; } }
@@ -220,7 +234,7 @@ export class MatchSim {
   recall(): void { const p = this.players[this.active[0]]; if (!p) return; Object.assign(this.ball, newBall()); this.held = -1; this.owner = p.id; this.lastTouch = p.id; this.shotTeam = -1; for (const k of this.keepers) if (k?.mode === Mode.Hold) k.mode = Mode.Set; this.phase = MPhase.Play; this.ball.p.x = clamp(p.x + Math.sin(p.face) * 0.6, -ARENA.w / 2 + 0.4, ARENA.w / 2 - 0.4); this.ball.p.z = clamp(p.z + Math.cos(p.face) * 0.6, -ARENA.l / 2 + 0.4, ARENA.l / 2 - 0.4); }
 
   pack(k: Packer): void {
-    this.phase = k.n(this.phase); this.t = k.n(this.t); this.tick = packInt(k, this.tick); this.clock = k.n(this.clock); this.score[0] = k.n(this.score[0]); this.score[1] = k.n(this.score[1]); this.kickoff = k.n(this.kickoff); this.golden = k.n(this.golden); this.active[0] = k.n(this.active[0]); this.active[1] = k.n(this.active[1]); this.owner = k.n(this.owner); this.lastTouch = k.n(this.lastTouch); this.charge[0] = k.n(this.charge[0]); this.charge[1] = k.n(this.charge[1]); this.held = k.n(this.held); this.heldT = k.n(this.heldT); this.prev[0] = k.n(this.prev[0]); this.prev[1] = k.n(this.prev[1]); this.rest[0] = k.n(this.rest[0]); this.rest[1] = k.n(this.rest[1]); this.shotTeam = k.n(this.shotTeam); this.shotOn = k.n(this.shotOn); this.rng.s = packInt(k, this.rng.s); packBall(k, this.ball);
+    this.phase = k.n(this.phase); this.t = k.n(this.t); this.tick = packInt(k, this.tick); this.clock = k.n(this.clock); this.score[0] = k.n(this.score[0]); this.score[1] = k.n(this.score[1]); this.kickoff = k.n(this.kickoff); this.golden = k.n(this.golden); this.active[0] = k.n(this.active[0]); this.active[1] = k.n(this.active[1]); this.owner = k.n(this.owner); this.lastTouch = k.n(this.lastTouch); this.charge[0] = k.n(this.charge[0]); this.charge[1] = k.n(this.charge[1]); this.held = k.n(this.held); this.heldT = k.n(this.heldT); this.prev[0] = k.n(this.prev[0]); this.prev[1] = k.n(this.prev[1]); this.fresh = k.n(this.fresh); for (let t = 0; t < 2; t++) { this.recv[t] = k.n(this.recv[t]!); this.recvT[t] = k.n(this.recvT[t]!); this.aimAt[t] = k.n(this.aimAt[t]!); const w = this.want[t]!; for (let n = 0; n < 3; n++) w[n] = k.n(w[n]!); } this.rest[0] = k.n(this.rest[0]); this.rest[1] = k.n(this.rest[1]); this.shotTeam = k.n(this.shotTeam); this.shotOn = k.n(this.shotOn); this.rng.s = packInt(k, this.rng.s); packBall(k, this.ball);
     for (const p of this.players) { p.pack(k); const q = this.pend[p.id]!; for (let n = 0; n < 5; n++) q[n] = k.n(q[n]!); this.aiT[p.id] = k.n(this.aiT[p.id]!); this.aiD[p.id] = k.n(this.aiD[p.id]!); } for (const g of this.keepers) g?.pack(k); for (const a of this.ais) a?.pack(k); if (!k.writing) this.colliders();
   }
 }
