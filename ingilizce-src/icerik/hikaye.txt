@@ -1,0 +1,199 @@
+== h-a1a | A1 | Yanlış otobüs | af_bella
+It is Monday morning. Sam is late for work. = Pazartesi sabahı. Sam işe geç kalmış.
+He runs to the bus stop. = Otobüs durağına koşuyor.
+A bus comes, and he gets on. = Bir otobüs geliyor, biniyor.
+He sits down and drinks his coffee. = Oturuyor, kahvesini içiyor.
+After ten minutes, he looks out of the window. = On dakika sonra pencereden dışarı bakıyor.
+"Where are we?" he asks the woman next to him. = Yanındaki kadına "Neredeyiz?" diye soruyor.
+"We're near the beach," she says. = Kadın "Sahile yakınız" diyor.
+"The beach? But I work in a bank!" = "Sahil mi? Ama ben bankada çalışıyorum!"
+The woman smiles. "It's a beautiful day. The bank will still be there tomorrow." = Kadın gülümsüyor. "Hava çok güzel. Banka yarın da orada."
+Sam looks at the sea. Then he takes off his shoes. = Sam denize bakıyor. Sonra ayakkabılarını çıkarıyor.
+? Sam neden sahilde? | Yanlış otobüse bindi | Tatilde | Sahilde çalışıyor
+? Sonunda ne yapıyor? | Sahilde kalıyor | Bankaya koşuyor | Eve dönüyor
+== h-a1b | A1 | Kedinin adı | am_michael
+Mrs. Green lives alone in a small house. = Bayan Green küçük bir evde yalnız yaşıyor.
+Every morning, a black cat sits in her garden. = Her sabah bahçesinde siyah bir kedi oturuyor.
+She gives him milk, and she calls him Tom. = Ona süt veriyor, adını da Tom koymuş.
+One day, she sees her neighbor with the cat. = Bir gün komşusunu kediyle görüyor.
+"Good morning, Max!" the neighbor says to the cat. = Komşu kediye "Günaydın Max!" diyor.
+"Max? His name is Tom," says Mrs. Green. = Bayan Green "Max mi? Onun adı Tom" diyor.
+A boy on the street stops. "That's my cat. His name is Leo." = Sokaktaki bir çocuk duruyor. "O benim kedim. Adı Leo."
+They all look at the cat. The cat has three names and three breakfasts. = Hepsi kediye bakıyor. Kedinin üç adı, üç kahvaltısı var.
+He is a very clever cat. = Çok akıllı bir kedi.
+? Kedinin gerçek sahibi kim? | Sokaktaki çocuk | Bayan Green | Komşu
+? Kedi neden akıllı? | Üç yerde kahvaltı ediyor | Konuşabiliyor | Kapıyı açıyor
+== h-a1c | A1 | Her aya bir pasta | am_puck
+Dan has a big family, and they all love cake. = Dan'in ailesi kalabalık, hepsi de pastaya bayılıyor.
+In January, it's his uncle's birthday. In February, it's his aunt's. = Ocakta amcasının doğum günü var. Şubatta teyzesinin.
+His brother's birthday is in March, and his sister's is in April. = Erkek kardeşininki martta, kız kardeşininki nisanda.
+In May and June, his two young cousins have a party. = Mayısta ve haziranda iki küçük kuzeni parti veriyor.
+July and August are too hot, but his parents want cake too. = Temmuz ve ağustos çok sıcak ama annesiyle babası da pasta istiyor.
+September, October, November: three more birthdays, three more cakes. = Eylül, ekim, kasım: üç doğum günü daha, üç pasta daha.
+Dan's birthday is in December. = Dan'in doğum günü aralıkta.
+"What kind of cake do you want this year?" his wife asks. = Karısı "Bu yıl nasıl bir pasta istiyorsun?" diye soruyor.
+Dan looks at his stomach in the mirror. = Dan aynada göbeğine bakıyor.
+"No cake, please," he says. "I'd like an apple." = "Pasta olmasın lütfen" diyor. "Bir elma isterim."
+? Dan'in doğum günü ne zaman? | Aralıkta | Ocakta | Temmuzda
+? Dan neden pasta istemiyor? | Bütün yıl pasta yedi | Pastayı hiç sevmiyor | Karısı pasta yapamıyor
+== h-a1d | A1 | Peynir nereye gitti? | af_kore
+It's a hot Wednesday. Anna is hungry and thirsty. = Sıcak bir çarşamba. Anna aç ve susamış.
+She sits under a big tree in the park. = Parkta büyük bir ağacın altına oturuyor.
+She has bread, cheese, a green apple and a bottle of water. = Ekmeği, peyniri, yeşil bir elması ve bir şişe suyu var.
+A little girl with long brown hair sits down next to her. = Uzun kahverengi saçlı küçük bir kız yanına oturuyor.
+"Is that cheese?" the girl asks. "My dog loves cheese." = Kız "O peynir mi?" diye soruyor. "Köpeğim peynire bayılır."
+Anna looks around. "Where's your dog?" = Anna etrafına bakıyor. "Köpeğin nerede?"
+"Behind you," says the girl. = Kız "Arkanda" diyor.
+Anna turns. A big white dog looks up at her with a happy face. = Anna dönüyor. Büyük beyaz bir köpek mutlu bir yüzle ona bakıyor.
+There is no cheese on her plate now. There is no bread either. = Artık tabağında peynir yok. Ekmek de yok.
+"He likes you," says the girl. "Can I have the apple?" = Kız "Seni sevdi" diyor. "Elmayı alabilir miyim?"
+? Peyniri kim yedi? | Köpek | Küçük kız | Anna
+? Kız sonunda ne istiyor? | Elmayı | Suyu | Biraz daha peynir
+== h-a2a | A2 | Asansörde yirmi dakika | bf_emma
+Last Friday, Anna got into the elevator on the ninth floor. = Geçen cuma Anna dokuzuncu katta asansöre bindi.
+There was only one other person, a man with a big box. = Sadece bir kişi daha vardı, elinde büyük bir kutu olan bir adam.
+Between the fifth and the fourth floor, the elevator stopped. = Beşinci ile dördüncü kat arasında asansör durdu.
+Anna pressed the button, but nothing happened. = Anna düğmeye bastı ama hiçbir şey olmadı.
+"Don't worry," the man said. "I've called for help." = Adam "Merak etmeyin, yardım çağırdım" dedi.
+They waited. It was getting hot. = Beklediler. İçerisi ısınıyordu.
+"What's in the box?" Anna asked, because she was nervous. = Anna gergin olduğu için "Kutuda ne var?" diye sordu.
+"A birthday cake. For my boss. The party started ten minutes ago." = "Doğum günü pastası. Patronum için. Parti on dakika önce başladı."
+They looked at each other. Then they sat down on the floor and opened the box. = Birbirlerine baktılar. Sonra yere oturup kutuyu açtılar.
+When the doors finally opened, there was half a cake left, and they were good friends. = Kapılar sonunda açıldığında yarım pasta kalmıştı, onlar da iyi arkadaş olmuştu.
+? Asansör nerede durdu? | Beşinci ile dördüncü kat arasında | Dokuzuncu katta | Zemin katta
+? Pasta kimin içindi? | Adamın patronu | Anna | Tamirci
+== h-a2b | A2 | Büyükannenin telefonu | am_fenrir
+My grandmother bought her first smartphone when she was eighty. = Büyükannem ilk akıllı telefonunu seksen yaşında aldı.
+I showed her how to send messages, and she learned very quickly. = Ona nasıl mesaj atılacağını gösterdim, çok çabuk öğrendi.
+The next day, I got a photo of her breakfast. = Ertesi gün kahvaltısının fotoğrafı geldi.
+Then I got a photo of her cat, her shoes and her doctor. = Sonra kedisinin, ayakkabılarının ve doktorunun fotoğrafı geldi.
+"Grandma, you don't have to send me everything," I said. = "Büyükanne, bana her şeyi göndermek zorunda değilsin" dedim.
+"I'm not sending them to you," she wrote. "I'm sending them to the family group." = "Sana göndermiyorum" diye yazdı. "Aile grubuna gönderiyorum."
+There were forty-two people in that group. = O grupta kırk iki kişi vardı.
+Last week, she was in the hospital for two days. = Geçen hafta iki gün hastanede kaldı.
+She wasn't lonely at all. Forty-two people sent her their breakfast. = Hiç yalnız kalmadı. Kırk iki kişi ona kahvaltısını gönderdi.
+? Büyükanne fotoğrafları kime gönderiyordu? | Aile grubuna | Sadece torununa | Doktoruna
+? Hastanede ne oldu? | Herkes kahvaltısının fotoğrafını attı | Telefonu bozuldu | Kimse aramadı
+== h-a2c | A2 | Duvarın yanındaki ağaç | bf_isabella
+When Grace was young, she lived in a small house in the country. = Grace küçükken köyde küçük bir evde yaşıyordu.
+Her father built a stone wall around the garden. = Babası bahçenin etrafına taş bir duvar ördü.
+On her tenth birthday, she planted a tiny lemon tree next to it. = Onuncu doğum gününde duvarın yanına minicik bir limon ağacı dikti.
+Then the family moved to a big city in the north, and her life changed. = Sonra aile kuzeyde büyük bir şehre taşındı, hayatı değişti.
+She finished college, found a job and met her husband. = Üniversiteyi bitirdi, iş buldu, kocasıyla tanıştı.
+Forty years later, they drove past the old house on vacation. = Kırk yıl sonra tatilde eski evin önünden geçtiler.
+The house was empty, and the wall was broken. = Ev boştu, duvar yıkılmıştı.
+But above the wall stood a tall, strong tree full of yellow lemons. = Ama duvarın üstünde sarı limonlarla dolu, uzun, güçlü bir ağaç duruyordu.
+Her husband picked one and gave it to her. = Kocası bir tane koparıp ona verdi.
+"It smells like home," she said, and she put it in her pocket. = "Ev gibi kokuyor" dedi ve onu cebine koydu.
+? Grace ağacı ne zaman dikti? | Onuncu doğum gününde | Üniversitedeyken | Tatildeyken
+? Kırk yıl sonra ne buldular? | Limon dolu bir ağaç | Yeni bir ev | Babasının mektubunu
+== h-a2d | A2 | Duvarın arkasındaki ses | am_liam
+Every evening at nine, Leo heard a voice through the wall. = Her akşam dokuzda Leo duvarın arkasından bir ses duyuyordu.
+Someone next door was singing, and the voice was terrible. = Yan dairede biri şarkı söylüyordu, sesi de berbattı.
+Leo turned up the radio, but the singing only got louder. = Leo radyonun sesini açtı ama şarkı daha da yükseldi.
+One night he was really angry, so he went next door and knocked. = Bir gece gerçekten sinirlendi, yan daireye gidip kapıyı çaldı.
+An old man opened the door with a baby in his arms. = Kapıyı kucağında bebek olan yaşlı bir adam açtı.
+"I'm so sorry," the man said softly. "She only sleeps when I sing." = Adam alçak sesle "Çok özür dilerim" dedi. "Yalnızca ben şarkı söyleyince uyuyor."
+Leo looked at the baby. Her eyes were wide open. = Leo bebeğe baktı. Gözleri kocaman açıktı.
+"Do you know any other songs?" asked the old man. "She's tired of mine." = Yaşlı adam "Başka şarkı biliyor musun?" diye sordu. "Benimkilerden bıktı."
+Leo sat down and sang the only song he knew, a song about football. = Leo oturdu, bildiği tek şarkıyı söyledi: bir futbol şarkısı.
+Two minutes later, the baby and her grandfather were both asleep. = İki dakika sonra bebek de dedesi de uyumuştu.
+? Yaşlı adam neden şarkı söylüyordu? | Bebek uyusun diye | Şarkıcı olduğu için | Radyosu bozulduğu için
+? Sonunda kim uyudu? | Bebek ve dedesi | Leo | Hiç kimse
+== h-b1a | B1 | Kayıp eldiven | af_heart
+I found a single red glove on the train last winter. = Geçen kış trende tek bir kırmızı eldiven buldum.
+It looked handmade, so I couldn't just leave it there. = El yapımı görünüyordu, orada öylece bırakamadım.
+I put a photo of it online, expecting nothing. = Hiçbir şey beklemeden internete fotoğrafını koydum.
+Within a day, a woman had written to me. She sounded upset. = Bir gün içinde bir kadın bana yazmıştı. Üzgün görünüyordu.
+Her mother had made the gloves just before she died. = Annesi eldivenleri ölmeden hemen önce örmüş.
+We arranged to meet at the station, and I gave it back to her. = İstasyonda buluşmaya karar verdik, eldiveni ona geri verdim.
+She put both gloves on, and then she did something strange. = İki eldiveni de giydi, sonra tuhaf bir şey yaptı.
+She took the left one off and handed it to me. = Sol tekini çıkarıp bana uzattı.
+"If you ever lose hope in people," she said, "wear this." = "Bir gün insanlardan umudunu kesersen bunu giy" dedi.
+I've never worn it. But I've never needed to, either. = Hiç giymedim. Ama hiç ihtiyacım da olmadı.
+? Eldiven neden değerliydi? | Annesinin son ördüğü şeydi | Çok pahalıydı | Çocukluğundan kalmaydı
+? Kadın sonunda ne yaptı? | Eldivenin tekini verdi | Para verdi | Eldiveni attı
+== h-b1b | B1 | Bir dakikalık sessizlik | bm_george
+When Daniel started his new job, he noticed that nobody talked at lunch. = Daniel yeni işine başladığında öğle yemeğinde kimsenin konuşmadığını fark etti.
+Everyone sat at the same long table, staring at their phones. = Herkes aynı uzun masada oturup telefonuna bakıyordu.
+On his third day, he put a small sign in the middle. = Üçüncü gününde ortaya küçük bir yazı koydu.
+It said: "Tell me the worst haircut you've ever had." = Şöyle yazıyordu: "Bana hayatındaki en kötü saç kesimini anlat."
+For a minute, nothing happened. Then somebody laughed. = Bir dakika hiçbir şey olmadı. Sonra biri güldü.
+An accountant showed a photo from nineteen ninety-four, and that was the end of the silence. = Bir muhasebeci 1994'ten bir fotoğraf gösterdi, sessizlik de orada bitti.
+Now there's a new question every Monday. = Şimdi her pazartesi yeni bir soru var.
+People who used to eat alone have started coming early to get a seat. = Eskiden yalnız yiyenler yer kapmak için erken gelmeye başladı.
+Daniel left the company last year, but the sign is still there. = Daniel geçen yıl şirketten ayrıldı ama yazı hâlâ orada.
+? Daniel ne yaptı? | Masaya soru yazılı bir kâğıt koydu | Telefonları topladı | Herkese yemek ısmarladı
+? Bugün durum nasıl? | Her pazartesi yeni soru var | Yazı kaldırıldı | Kimse gelmiyor
+== h-b2a | B2 | Haritadaki hata | bf_isabella
+For years, my town appeared on a popular map app as a lake. = Kasabam yıllarca yaygın bir harita uygulamasında göl olarak göründü.
+Nobody knew how it had happened, and at first it was merely annoying. = Nasıl olduğunu kimse bilmiyordu, başta yalnızca can sıkıcıydı.
+Delivery drivers called to ask whether we had a boat. = Kuryeler arayıp teknemiz olup olmadığını soruyordu.
+Then tourists started turning up with fishing rods, and the local café saw an opportunity. = Sonra turistler oltalarla gelmeye başladı, mahalledeki kafe de fırsatı gördü.
+They renamed themselves The Lakeside and put deckchairs in the car park. = Adlarını Göl Kenarı koyup otoparka şezlong dizdiler.
+By the summer, we had T-shirts, a festival and an imaginary monster. = Yaza kadar tişörtlerimiz, bir şenliğimiz, bir de hayalî canavarımız olmuştu.
+When the company finally offered to correct the mistake, the mayor called a meeting. = Şirket sonunda hatayı düzeltmeyi teklif edince belediye başkanı toplantı yaptı.
+The vote was unanimous. We asked them to leave the lake exactly where it was. = Oylama oy birliğiyle bitti. Gölü olduğu yerde bırakmalarını istedik.
+? Turistler neden oltayla geldi? | Haritada göl göründüğü için | Festivali duydukları için | Nehir olduğu için
+? Kasaba ne karar verdi? | Hatanın kalmasına | Hatanın düzeltilmesine | Göl yapılmasına
+== h-b2b | B2 | Ayda bir gün hayır | am_michael
+I used to say yes to everything, and I was proud of it. = Eskiden her şeye evet derdim, bununla da gurur duyardım.
+Extra shifts, birthday parties, helping people move house: I was always available. = Fazla vardiya, doğum günü, ev taşıma: her zaman hazırdım.
+It took a doctor to point out that I hadn't slept properly for two years. = İki yıldır doğru düzgün uyumadığımı bir doktor yüzüme vurdu.
+She didn't give me pills. She gave me a strange prescription instead. = Bana hap vermedi. Onun yerine tuhaf bir reçete yazdı.
+"One day a month, say no to every request, whatever it is." = "Ayda bir gün, ne olursa olsun her isteğe hayır de."
+The first time was awful. I turned down my own mother. = İlk seferi korkunçtu. Öz annemi geri çevirdim.
+To my surprise, she laughed and said, "It's about time." = Şaşırtıcı biçimde güldü ve "Zamanı gelmişti" dedi.
+What I learned is that people had never needed all of my yeses. = Öğrendiğim şu ki insanlar bütün evetlerime hiç muhtaç değilmiş.
+I was the one who did. = Muhtaç olan benmişim.
+? Doktorun reçetesi neydi? | Ayda bir gün her isteğe hayır demek | Uyku hapı | Tatile çıkmak
+? Anlatan ne öğrendi? | Evetlere kendisi muhtaçmış | Annesi kırılmış | Hayır demek kabalıkmış
+== h-c1a | C1 | Saatçinin itirafı | bm_fable
+The watchmaker on our street had a reputation for honesty that bordered on rudeness. = Sokağımızdaki saatçinin kabalığa varan bir dürüstlük ünü vardı.
+If your watch wasn't worth repairing, he told you so, and often in front of others. = Saatin tamire değmiyorsa bunu söylerdi, çoğu zaman da başkalarının önünde.
+So when I brought in my grandfather's, I was braced for the worst. = O yüzden dedeminkini götürdüğümde en kötüsüne hazırdım.
+He opened it, frowned, and for once seemed lost for words. = Açtı, kaşlarını çattı, ilk kez söyleyecek söz bulamadı.
+"I repaired this in nineteen seventy-two," he said eventually. "Badly." = Sonunda "Bunu 1972'de tamir etmiştim" dedi. "Kötü."
+He'd been an apprentice, he explained, and too embarrassed to admit that he'd lost a tiny screw. = Çırakmış, minicik bir vidayı kaybettiğini itiraf etmeye utanmış.
+"Your grandfather came back every year to tell me it was running slow. He never blamed me. He'd just smile." = "Deden her yıl gelip saatin geri kaldığını söylerdi. Beni hiç suçlamadı. Yalnızca gülümserdi."
+He refused to charge me, naturally. = Doğal olarak benden para almadı.
+But what struck me was that my grandfather had known all along, and had gone on giving him the chance to say so. = Ama beni çarpan şu oldu: Dedem baştan beri biliyormuş ve ona bunu söyleme fırsatını vermeyi sürdürmüş.
+? Saatçi neyi saklamıştı? | Bir vidayı kaybettiğini | Saati çaldığını | Fazla para aldığını
+? Dede her yıl neden geliyordu? | İtiraf etme fırsatı vermek için | Şikâyet etmek için | Saati satmak için
+== h-c2a | C2 | Köprünün iki ucu | bf_emma
+It was said of the old bridge that no two people had ever described it in quite the same way. = Eski köprü için derlerdi ki onu tıpatıp aynı biçimde anlatan iki kişi çıkmamıştır.
+To the farmers on the eastern bank, it was a lifeline; to those on the western side, an open wound. = Doğu yakasındaki çiftçiler için can damarıydı; batı yakasındakiler içinse açık bir yara.
+Had it been merely a matter of stone and mortar, it would have been rebuilt long before. = İş yalnızca taşla harçtan ibaret olsaydı çoktan yeniden yapılırdı.
+But every proposal foundered on the same question: whose name should it bear? = Ama her öneri aynı soruda karaya oturuyordu: Kimin adını taşıyacaktı?
+Committees came and went, each more eloquent than the last. = Kurullar gelip geçti, her biri bir öncekinden daha ağzı laf yapan.
+In the end, it was a child who settled it, by asking what the river was called on the other side. = Sonunda işi bir çocuk çözdü, nehre öbür yakada ne dendiğini sorarak.
+It turned out that both banks had been using the same name all along, each convinced it was theirs alone. = Meğer iki yaka da baştan beri aynı adı kullanıyormuş, her biri yalnızca kendisinin sanarak.
+The new bridge has no plaque. People simply say, "Meet me in the middle." = Yeni köprünün levhası yok. İnsanlar yalnızca "Ortada buluşalım" diyor.
+? Köprü neden yapılamıyordu? | Adı üzerinde anlaşılamıyordu | Taş bulunamıyordu | Nehir çok genişti
+? Çocuğun sorusu neyi ortaya çıkardı? | İki yakanın aynı adı kullandığını | Köprünün hiç var olmadığını | Nehrin adının unutulduğunu
+== h-m1 | Mühendislik 1 | Sessiz fan | am_fenrir
+My first week in the factory was very quiet. = Fabrikadaki ilk haftam çok sessizdi.
+On Thursday, I walked past a big electrical panel and I noticed something. = Perşembe günü büyük bir elektrik panosunun yanından geçerken bir şey fark ettim.
+The fan on the door was not moving. = Kapıdaki fan dönmüyordu.
+I told my manager. "It's only a fan," he said. = Müdürüme söyledim. "Alt tarafı bir fan" dedi.
+I opened the log book. The panel temperature was fifty-five degrees. = Kayıt defterini açtım. Pano sıcaklığı elli beş dereceydi.
+The limit was forty. = Sınır kırktı.
+We changed the fan on Friday morning. It cost twelve euros. = Cuma sabahı fanı değiştirdik. On iki avro tuttu.
+On Friday afternoon, the temperature was thirty-one. = Cuma öğleden sonra sıcaklık otuz birdi.
+A new panel costs nine thousand euros. = Yeni bir pano dokuz bin avro.
+My manager looked at me and said, "Walk past more panels, please." = Müdürüm bana baktı ve "Lütfen daha çok panonun yanından geç" dedi.
+? Sorun neydi? | Panonun fanı dönmüyordu | Pano yeniydi | Kapı kapanmıyordu
+? Fan değişince sıcaklık kaç oldu? | 31 | 40 | 55
+== h-m2 | Mühendislik 2 | Gece gelen alarm | bm_george
+The same alarm woke me up three nights in a row. = Aynı alarm beni üç gece üst üste uyandırdı.
+Each time, I drove to the plant, and each time, everything looked normal. = Her seferinde fabrikaya gittim, her seferinde her şey normal görünüyordu.
+The level sensor in tank five said the tank was empty, but it was full. = Beşinci tanktaki seviye sensörü tankın boş olduğunu söylüyordu ama tank doluydu.
+We replaced the sensor. The alarm came back. = Sensörü değiştirdik. Alarm geri geldi.
+We replaced the cable. The alarm came back. = Kabloyu değiştirdik. Alarm geri geldi.
+On the fourth night, I decided to stay and watch. = Dördüncü gece kalıp izlemeye karar verdim.
+At ten past two, a cleaning robot came around the corner and parked under the tank. = İkiyi on geçe bir temizlik robotu köşeden dönüp tankın altına park etti.
+It was using the same radio channel as our sensor. = Bizim sensörle aynı radyo kanalını kullanıyordu.
+We changed the channel, and I finally slept. = Kanalı değiştirdik, sonunda uyudum.
+The lesson: before you replace the part, watch the room. = Çıkardığım ders: Parçayı değiştirmeden önce odayı izle.
+? Alarmın nedeni neydi? | Temizlik robotunun aynı radyo kanalı | Bozuk sensör | Boş tank
+? Çözüm nasıl bulundu? | Gece kalıp izleyerek | Kabloyu değiştirerek | Tankı boşaltarak

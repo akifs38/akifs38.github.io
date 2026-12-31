@@ -1,0 +1,269 @@
+== b2-01 | Haberi gördün mü? | Gündemi tartışmak | kafe | Oliver
+d: Şehir merkezine araç girişi yasaklanıyor. Arkadaşınla tartışıyorsunuz.
+h: Bir konunun iki yanını da tartıp görüşünü savunabilirsin.
+Oliver> Did you hear they're banning cars from the city center? = Şehir merkezine araç yasağı geliyormuş, duydun mu?
+Sen> Yeah, and to be honest, I'm in favor of it. = Evet, açıkçası ben destekliyorum.
+Oliver> Really? What about the shops? They'll lose customers. = Gerçekten mi? Ya dükkânlar? Müşteri kaybederler.
+Sen> That's what people said about the pedestrian street, but it turned out fine. = Yaya yolu için de öyle demişlerdi ama iyi sonuç verdi.
+Oliver> Fair point. On the other hand, not everyone can walk that far. = Haklısın. Öte yandan herkes o kadar yürüyemez.
+Sen> True. There should be exceptions for elderly people. = Doğru. Yaşlılar için istisna olmalı.
+Oliver> So you'd support it as long as public transport improves? = Yani toplu taşıma iyileştiği sürece desteklersin?
+Sen> Exactly. Otherwise, it's just punishing people who live outside. = Aynen. Yoksa dışarıda oturanları cezalandırmaktan başka şey değil.
+Oliver> I still have my doubts, but you've made me think. = Hâlâ şüphelerim var ama beni düşündürdün.
+s: Deniz'in şartı ne? | Toplu taşımanın iyileşmesi | Dükkânların kapanması | Yasağın kaldırılması
+k: I'm in favor of ___. :: banning cars = Araçların yasaklanmasından yanayım. ;; the new rule = Yeni kuraldan yanayım. ;; working from home = Evden çalışmaktan yanayım. ;; it = Ben bundan yanayım.
+k: On the other hand, ___. :: it's cheaper = Öte yandan daha ucuz. ;; not everyone can walk = Öte yandan herkes yürüyemez. ;; we'd save time = Öte yandan zaman kazanırız. ;; it could go wrong = Öte yandan ters gidebilir.
+k: It's fine as long as ___. :: you tell me first = Önce bana söylediğin sürece sorun yok. ;; everyone agrees = Herkes kabul ettiği sürece sorun yok. ;; it's safe = Güvenli olduğu sürece sorun yok. ;; nobody gets hurt = Kimse zarar görmediği sürece sorun yok.
+k: It turned out ___. :: fine = İyi sonuç verdi. ;; to be true = Doğru çıktı. ;; better than expected = Beklenenden iyi çıktı. ;; he was right = Haklı olduğu ortaya çıktı.
+k: There should be ___. :: exceptions = İstisnalar olmalı. ;; more buses = Daha çok otobüs olmalı. ;; a better way = Daha iyi bir yolu olmalı. ;; a limit = Bir sınır olmalı.
+i: Karşı görüşü önce tart | Fair point, True, I see that deyip sonra kendi görüşünü söylemek İngilizce tartışmanın iskeletidir. Doğrudan "No" konuşmayı bitirir.
+r: Oliver> I think it's a terrible idea. = Bence berbat bir fikir.
++ I get that, but look at the long-term benefits. = Anlıyorum ama uzun vadeli yararına bak.
+- I don't think like you. = "Aynı fikirde değilim" I see it differently.
+- You think wrong. = Kişiye değil fikre karşı çık: I'm not sure that's right.
+r: Oliver> So you're against it? = Yani karşı mısın?
++ Not exactly. I'd support it as long as it's fair. = Tam olarak değil. Adil olduğu sürece desteklerim.
+- Not exactly. I support as long as fair. = Eksik parçalar: support it, as long as it's fair.
+- No, I'm pro to it. = in favor of it denir.
+r: Oliver> It'll never work. = Asla işe yaramaz.
++ That's what they said last time, and it turned out fine. = Geçen sefer de öyle dediler, iyi sonuç verdi.
+- It worked never. = Sıra: It never worked. Ama burada gelecekten söz ediyor.
+- You're always so negative. = Kişiye yöneldin. Örnekle cevap ver.
+g: Gündemden bir konu seç. İki cümle lehte, iki cümle aleyhte konuş.
+
+== b2-02 | Biraz iner mi? | İkinci el pazarlığı | sokak | James
+d: İkinci el bir bisiklet beğendin ama fiyatı yüksek.
+h: Karşındakini kırmadan pazarlık edip anlaşabilirsin.
+James> So, what do you think? It's hardly been used. = Eee, ne diyorsun? Neredeyse hiç kullanılmadı.
+Sen> It's in great shape. But I was hoping to spend a little less. = Durumu çok iyi. Ama biraz daha az harcamayı umuyordum.
+James> What did you have in mind? = Aklından ne geçiyordu?
+Sen> Would you take two hundred? = İki yüze verir misin?
+James> I couldn't go that low. It's worth at least three. = O kadar inemem. En az üç yüz eder.
+Sen> I understand. The thing is, I'd have to replace the tires. = Anlıyorum. Mesele şu, lastikleri değiştirmem gerekecek.
+James> Hmm. I could do two fifty if you pick it up today. = Hmm. Bugün alırsan iki yüz elliye olur.
+Sen> Throw in the lock and we've got a deal. = Kilidi de ver, anlaşalım.
+James> You drive a hard bargain. All right, it's yours. = Sıkı pazarlıkçısın. Tamam, senin olsun.
+s: Kaça anlaştılar? | İki yüz elli ve kilit | İki yüz | Üç yüz ve kilit
+k: I was hoping to ___. :: spend a little less = Biraz daha az harcamayı umuyordum. ;; talk to you = Seninle konuşmayı umuyordum. ;; leave early today = Bugün erken çıkmayı umuyordum. ;; hear from you = Senden haber almayı umuyordum.
+k: Would you ___? :: take two hundred = İki yüze verir misin? ;; consider a discount = Bir indirim düşünür müsünüz? ;; mind waiting = Beklemende sakınca var mı? ;; be open to that = Buna açık olur musun?
+k: The thing is, ___. :: I can't afford it = Mesele şu ki param yetmiyor. ;; I need it today = Mesele şu ki bugün lazım. ;; she doesn't know yet = Mesele şu ki o daha bilmiyor. ;; it's not mine = Mesele şu ki benim değil.
+k: I could ___ if you pick it up today. :: do two fifty = Bugün alırsan iki yüz elliye olur. ;; lower the price = Bugün alırsan fiyatı düşürebilirim. ;; include the lock = Bugün alırsan kilidi de ekleyebilirim. ;; hold it for you = Bugün alacaksan senin için ayırabilirim.
+k: It's worth ___. :: at least three hundred = En az üç yüz eder. ;; a try = Denemeye değer. ;; the wait = Beklediğine değer. ;; seeing = Görülmeye değer.
+i: Geçmiş zaman burada nezaket | I was hoping, geçmişi değil çekingenliği anlatır. "Umuyordum da..." gibi. I want to pay less dersen kapı kapanır.
+r: James> I can't go any lower. = Daha aşağı inemem.
++ What if I pay cash today? = Bugün peşin ödesem?
+- Then I don't buy. = Köprüyü yakma. What if ile yeni teklif aç.
+- Go lower, please. = Yalvarma, karşılık ver: What if I...?
+r: James> What did you have in mind? = Aklından ne geçiyordu?
++ I was thinking around two hundred. = İki yüz civarı düşünüyordum.
+- I have nothing in mind. = Fiyat soruyor, sayı söyle.
+- My mind is two hundred. = I was thinking around two hundred.
+r: James> All right, two fifty. = Tamam, iki yüz elli.
++ Deal. Thanks for being flexible. = Anlaştık. Esnek davrandığın için sağ ol.
+- Okay, you lost. = Kaybeden hissettirme. Deal de, teşekkür et.
+- I agree you. = I agree with you; pazarlıkta Deal yeter.
+g: Bir eşyanı satıyormuş gibi yap, iki tarafı da kendin konuş.
+
+== b2-03 | Özür dilerim | Araları düzeltmek | park | Maya
+d: Arkadaşının doğum gününü unuttun. Kırgın. Barışmaya çalışıyorsun.
+h: İçten özür dileyip olanı telafi edebilirsin.
+Sen> Maya, can I say something? I owe you an apology. = Maya, bir şey söyleyebilir miyim? Sana bir özür borçluyum.
+Maya> It's fine. Forget it. = Önemli değil. Boş ver.
+Sen> It's not fine. I should have called you on your birthday. = Önemli. Doğum gününde seni aramalıydım.
+Maya> Honestly, I was hurt. I thought you'd be the first one to call. = Açıkçası kırıldım. İlk arayan sen olursun sanmıştım.
+Sen> I know. I've been so caught up in work, but that's no excuse. = Biliyorum. İşe öyle dalmıştım ki, ama bu bahane değil.
+Maya> You could've just sent a message. = Bir mesaj atabilirdin bari.
+Sen> You're right. I let you down, and I'm really sorry. = Haklısın. Seni hayal kırıklığına uğrattım, gerçekten üzgünüm.
+Maya> Well, thanks for saying that. It means a lot. = Peki, bunu söylediğin için sağ ol. Benim için değerli.
+Sen> Let me make it up to you. Dinner on Friday? = Telafi edeyim. Cuma akşam yemeği?
+Maya> Only if there's cake. = Ancak pasta varsa.
+s: Maya neden kırgın? | Doğum günü unutulmuş | Yemeğe gelinmemiş | Pastası yenmiş
+k: I should have ___. :: called you = Seni aramalıydım. ;; told you earlier = Sana daha önce söylemeliydim. ;; listened to you = Seni dinlemeliydim. ;; checked first = Önce kontrol etmeliydim.
+k: You could've ___. :: sent a message = Bir mesaj atabilirdin. ;; asked me = Bana sorabilirdin. ;; been hurt = Yaralanabilirdin. ;; warned us = Bizi uyarabilirdin.
+k: I didn't mean to ___. :: hurt you = Seni kırmak istemedim. ;; be rude = Kabalık etmek istemedim. ;; interrupt = Sözünü kesmek istemedim. ;; wake you up = Seni uyandırmak istemedim.
+k: Let me ___. :: make it up to you = Telafi edeyim. ;; explain = Açıklayayım. ;; know what you think = Ne düşündüğünü bana söyle. ;; get this one = Bu benden olsun.
+k: I've been caught up in ___. :: work = İşe dalıp gitmişim. ;; traffic = Trafiğe takıldım. ;; meetings = Toplantılardan başımı kaldıramadım. ;; other things = Başka şeylere dalmışım.
+i: "-meliydim" should have | Aramalıydım: I should have called. Konuşurken should've, hatta "şudıv" diye duyulur. Yazarken should of değil should have.
+r: Maya> I waited for an hour. = Bir saat bekledim.
++ I'm so sorry. I should have called. = Çok özür dilerim. Aramalıydım.
+- I'm sorry, I must called. = Geçmiş için should have called.
+- The traffic was bad, not me. = Bahane özrü siler. Önce özür dile.
+r: Maya> It's fine. = Önemli değil.
++ It's not. I let you down. = Önemli. Seni hayal kırıklığına uğrattım.
+- Great, let's eat then. = "It's fine" her zaman iyi değildir, tonuna bak.
+- I let down you. = Araya girer: I let you down.
+r: Maya> Thanks for saying that. = Bunu söylediğin için sağ ol.
++ I mean it. Let me make it up to you. = İçimden geldi. Telafi edeyim.
+- You're welcome. = Özürden sonra tuhaf kaçar. I mean it de.
+- I make up you. = Kalıp: make it up to you.
+g: Geçmişte yapmadığın üç şey için söyle: I should have...
+
+== b2-04 | Hayır demenin yolu | Kibarca geri çevirmek | ofis | Grace
+d: İş arkadaşın hafta sonu onun yerine çalışmanı istiyor. İstemiyorsun.
+h: İlişkiyi bozmadan hayır diyebilir, dolaylı ricayı anlayabilirsin.
+Grace> Deniz, you wouldn't happen to be free on Saturday, would you? = Deniz, cumartesi boş olma ihtimalin var mı acaba?
+Sen> That depends. What's going on? = Duruma göre. Ne oldu?
+Grace> I was wondering if you could cover my shift. = Vardiyamı devralabilir misin diye soracaktım.
+Sen> I wish I could, but I've already made plans. = Keşke yapabilsem ama plan yaptım bile.
+Grace> Is there any chance you could move them? = Onları kaydırma ihtimalin var mı?
+Sen> I'm afraid not. It's my cousin's wedding. = Maalesef hayır. Kuzenimin düğünü.
+Grace> Oh, of course. Sorry to put you on the spot. = Tabii canım. Seni zor durumda bıraktım, kusura bakma.
+Sen> Not at all. Have you tried asking Tom? He owes me a favor. = Hiç önemli değil. Tom'a sordun mu? Bana bir iyilik borcu var.
+Grace> That's a great idea. I'll give him a call. = Harika fikir. Onu arayayım.
+Sen> Tell him I sent you! = Benim gönderdiğimi söyle!
+s: Deniz neden hayır diyor? | Düğüne gidecek | Tom'a sözü var | Hasta
+k: I was wondering if ___. :: you could help me = Bana yardım edebilir misin diye soracaktım. ;; you're free = Boş musun diye soracaktım. ;; I could leave early = Erken çıkabilir miyim diye soracaktım. ;; this is still available = Bu hâlâ duruyor mu diye soracaktım.
+k: I wish I could, but ___. :: I've made plans = Keşke yapabilsem ama planım var. ;; I'm away that week = Keşke yapabilsem ama o hafta yokum. ;; it's not up to me = Keşke yapabilsem ama bana bağlı değil. ;; I promised my kids = Keşke yapabilsem ama çocuklara söz verdim.
+k: I'm afraid ___. :: not = Maalesef hayır. ;; we're closed = Maalesef kapalıyız. ;; I can't do that = Maalesef bunu yapamam. ;; there's been a mistake = Maalesef bir yanlışlık olmuş.
+k: Is there any chance ___? :: you could move it = Kaydırma ihtimalin var mı? ;; of a discount = İndirim olma ihtimali var mı? ;; we could meet earlier = Daha erken buluşma ihtimalimiz var mı? ;; you're wrong = Yanılıyor olabilir misin?
+k: I don't want to ___, but I need an answer. :: put you on the spot = Seni zor durumda bırakmak istemem ama bir cevap lazım. ;; rush you = Seni acele ettirmek istemem ama bir cevap lazım. ;; bother you = Rahatsız etmek istemem ama bir cevap lazım. ;; be difficult = Zorluk çıkarmak istemem ama bir cevap lazım.
+i: I'm afraid "korkuyorum" değil | I'm afraid not, "maalesef hayır" demek. Tek başına No yerine bunu kullanırsan kibar kalırsın.
+r: Grace> Could you possibly stay late tonight? = Bu akşam geç saate kadar kalabilir misin acaba?
++ I wish I could, but I have to pick up my son. = Keşke kalabilsem ama oğlumu almam lazım.
+- No, I don't want. = Doğru ama soğuk. I wish I could, but...
+- I wish I can. = wish'ten sonra geçmiş hâl: I wish I could.
+r: Grace> You wouldn't happen to have a charger, would you? = Şarj aletin var mı acaba?
++ I do, actually. Here you go. = Var aslında. Buyur.
+- No, I wouldn't. = Olumsuz görünür ama kibar bir ricadır. Varsa I do de.
+- What will happen? = "Happen to have" "acaba sende var mı" demek.
+r: Grace> Sorry to ask at the last minute. = Son dakikada sorduğum için kusura bakma.
++ Not at all. I'm just sorry I can't help. = Hiç önemli değil. Yardım edemediğime üzüldüm.
+- Yes, it's late. = Suçluluk yükler. Not at all de.
+- It's not matter. = It doesn't matter.
+g: Üç isteği geri çevir: borç, davet, fazla mesai. Her birinde I wish I could, but...
+
+== b2-05 | Tanışma etkinliği | Sohbet açmak, işini anlatmak | ofis | Emma
+d: Kimseyi tanımadığın bir etkinliktesin. Birine yaklaşıyorsun.
+h: Sohbet başlatıp sürdürebilir, nazikçe bitirebilirsin.
+Sen> Hi, is it your first time at one of these? = Merhaba, bu etkinliklere ilk gelişin mi?
+Emma> Second, actually. I only came for the free food last time. = İkinci aslında. Geçen sefer yalnızca bedava yemek için gelmiştim.
+Sen> Ha! Good strategy. So what line of work are you in? = İyi taktik. Peki hangi işle uğraşıyorsun?
+Emma> I run a small design studio. We mostly work with museums. = Küçük bir tasarım stüdyom var. Çoğunlukla müzelerle çalışıyoruz.
+Sen> That sounds fascinating. How did you get into that? = Çok ilginç. Bu işe nasıl girdin?
+Emma> By accident, really. I was supposed to be a lawyer. = Tamamen tesadüf. Aslında avukat olacaktım.
+Sen> No kidding! I nearly studied law myself. = Şaka yapıyorsun! Ben de az kalsın hukuk okuyordum.
+Emma> We both had a lucky escape, then. = İkimiz de iyi kurtulmuşuz o zaman.
+Sen> Definitely. Listen, I don't want to keep you, but it was great talking to you. = Kesinlikle. Seni tutmayayım ama seninle konuşmak çok güzeldi.
+Emma> You too. Let's stay in touch. = Seninle de. Haberleşelim.
+s: Emma aslında ne olacakmış? | Avukat | Müzeci | Aşçı
+k: How did you get into ___? :: that = Bu işe nasıl girdin? ;; design = Tasarıma nasıl başladın? ;; teaching = Öğretmenliğe nasıl başladın? ;; the building = Binaya nasıl girdin?
+k: I was supposed to ___. :: be a lawyer = Aslında avukat olacaktım. ;; call you = Seni arayacaktım aslında. ;; finish it yesterday = Dün bitirmem gerekiyordu. ;; meet her at six = Onunla altıda buluşacaktım.
+k: I nearly ___. :: studied law = Az kalsın hukuk okuyordum. ;; forgot = Az kalsın unutuyordum. ;; missed it = Az kalsın kaçırıyordum. ;; said yes = Az kalsın evet diyordum.
+k: It was great ___. :: talking to you = Seninle konuşmak çok güzeldi. ;; meeting you = Seninle tanışmak çok güzeldi. ;; seeing everyone again = Herkesi yeniden görmek çok güzeldi. ;; working with you = Seninle çalışmak çok güzeldi.
+k: Is it your first time ___? :: here = Buraya ilk gelişin mi? ;; in Istanbul = İstanbul'a ilk gelişin mi? ;; at this event = Bu etkinliğe ilk gelişin mi? ;; flying = İlk uçuşun mu?
+i: Cevap + ayrıntı + soru | Tek sözcüklük cevap sohbeti öldürür. "I'm an engineer" deyip durma; bir ayrıntı ekle, bir soru sor.
+r: Emma> So, what do you do? = Peki, sen ne yapıyorsun?
++ I teach math. It's louder than it sounds! What about you? = Matematik öğretiyorum. Sanıldığından gürültülüdür! Ya sen?
+- Teacher. = Sohbet burada biter. Ayrıntı ve soru ekle.
+- I'm doing well. = O "How are you doing?" cevabı.
+r: Emma> I run a design studio. = Bir tasarım stüdyom var.
++ Oh nice! How did you get into that? = Ne güzel! Nasıl girdin bu işe?
+- You run? I run too. = Burada run "işletmek" demek, koşmak değil.
+- How much do you earn? = Yeni tanıştığın birine sorulmaz.
+r: Emma> It was great talking to you. = Seninle konuşmak çok güzeldi.
++ You too. Let's stay in touch. = Seninle de. Haberleşelim.
+- Me too. = "Ben de benimle" gibi olur. You too denir.
+- Where are you going? = Vedalaşıyor, soruyla tutma.
+g: Kendi işini 20 saniyede anlat: ne yapıyorsun, ilginç bir ayrıntı, bir soru.
+
+== b2-06 | Makineler işimizi alır mı? | Gelecek üzerine tahmin | kafe | Ryan
+d: Arkadaşınla yapay zekâ üzerine konuşuyorsunuz.
+h: Emin olma dereceni ayarlayarak tahmin yürütebilirsin.
+Ryan> Do you think AI will replace us all one day? = Sence yapay zekâ bir gün hepimizin yerini alır mı?
+Sen> Not all of us, but some jobs are bound to change. = Hepimizin değil ama bazı işler değişecek, kaçarı yok.
+Ryan> My cousin is a translator. She's already getting less work. = Kuzenim çevirmen. Şimdiden daha az iş geliyor.
+Sen> I'm not surprised. She'll probably have to specialize. = Şaşırmadım. Muhtemelen uzmanlaşması gerekecek.
+Ryan> What if it makes us lazy, though? = Ya bizi tembelleştirirse?
+Sen> It might. Then again, they said the same about calculators. = Olabilir. Gerçi hesap makinesi için de öyle demişlerdi.
+Ryan> A calculator never wrote my emails for me. = Hesap makinesi hiç benim yerime e-posta yazmadı.
+Sen> Good point. I suppose it comes down to how we use it. = Doğru. Sanırım iş nasıl kullandığımıza bakıyor.
+Ryan> So we'll be fine, as long as we keep learning? = Yani öğrenmeyi bırakmazsak sorun yok?
+Sen> I'd like to think so. No one knows for sure. = Öyle olduğunu düşünmek isterim. Kimse kesin bilemez.
+s: Deniz'e göre asıl önemli olan ne? | Nasıl kullandığımız | Ne kadar pahalı olduğu | Kimin ürettiği
+k: ___ is bound to change. :: Everything = Her şey değişecek, kaçarı yok. ;; The plan = Plan değişecek, kaçarı yok. ;; Your opinion = Fikrin değişecek, kaçarı yok. ;; The way we work = Çalışma biçimimiz değişecek, kaçarı yok.
+k: It comes down to ___. :: how we use it = İş nasıl kullandığımıza bakıyor. ;; money = İş paraya bakıyor. ;; trust = İş güvene bakıyor. ;; what you want = İş senin ne istediğine bakıyor.
+k: What if ___? :: it doesn't work = Ya işe yaramazsa? ;; she says no = Ya hayır derse? ;; we're wrong = Ya yanılıyorsak? ;; they find out = Ya öğrenirlerse?
+k: I suppose ___. :: you're right = Sanırım haklısın. ;; so = Sanırım öyle. ;; it's possible = Sanırım mümkün. ;; we'll see = Sanırım göreceğiz.
+k: Then again, ___. :: I could be wrong = Gerçi yanılıyor olabilirim. ;; it's early days = Gerçi daha yolun başındayız. ;; who knows = Gerçi kim bilir. ;; nobody asked me = Gerçi bana soran olmadı.
+i: Kesinlik merdiveni | It will > It's bound to > It'll probably > It might. Tahminde basamağı doğru seç. Hep will dersen fazla iddialı duyulursun.
+r: Ryan> Will robots cook our food? = Yemeğimizi robotlar mı yapacak?
++ They probably will, at least in restaurants. = Büyük ihtimalle, en azından lokantalarda.
+- They will probably, at least in restaurants. = Kısa cevapta yer değişir: They probably will.
+- Yes, they are cook. = Fiil cook, are gerekmez.
+r: Ryan> Are you worried about your job? = İşin için endişeli misin?
++ A bit. Then again, someone has to fix the robots. = Biraz. Gerçi robotları birinin tamir etmesi lazım.
+- I'm worry a bit. = I'm worried ya da I worry.
+- No, robot is stupid. = Fikir ver ama gerekçele.
+r: Ryan> So who's right? = Peki kim haklı?
++ I suppose it depends on how fast things change. = Sanırım ne kadar hızlı değiştiğine bağlı.
+- I suppose me. = Şaka olabilir ama tam cümle kur.
+- It's depend how fast. = It depends on how fast...
+g: On yıl sonrası için üç tahmin yap. Biri kesin, biri olası, biri belki.
+
+== b2-07 | Ne demiş, ne demiş? | Duyduğunu aktarmak | telefon | Kate
+d: Toplantıyı kaçıran arkadaşına kimin ne dediğini anlatıyorsun.
+h: Başkalarının sözünü doğru ve tarafsız aktarabilirsin.
+Kate> So, what did I miss? = Eee, ne kaçırdım?
+Sen> A lot. James said that they're moving the office. = Çok şey. James ofisi taşıyacaklarını söyledi.
+Kate> What? Did he say when? = Ne? Ne zaman, söyledi mi?
+Sen> He told us it would happen before the summer. = Yazdan önce olacağını söyledi.
+Kate> How did people take it? = Herkes nasıl karşıladı?
+Sen> Mixed. Emma asked if we'd get help with travel costs. = Karışık. Emma yol masrafı için destek alıp almayacağımızı sordu.
+Kate> And? What did he say to that? = Eee? Buna ne dedi?
+Sen> He avoided the question, basically. He promised to look into it. = Soruyu geçiştirdi desem yeridir. Bakacağına söz verdi.
+Kate> Typical. Did anyone mention my project? = Hep böyle. Projemden söz eden oldu mu?
+Sen> Yes! Apparently, the client loved it. = Evet! Söylenene göre müşteri bayılmış.
+s: James yol masrafı için ne dedi? | Bakacağına söz verdi | Ödeneceğini söyledi | Hayır dedi
+k: He said that ___. :: they're moving = Taşındıklarını söyledi. ;; he was tired = Yorgun olduğunu söyledi. ;; it would be fine = İyi olacağını söyledi. ;; you knew = Senin bildiğini söyledi.
+k: She asked if ___. :: we'd get help = Yardım alıp almayacağımızı sordu. ;; I was okay = İyi olup olmadığımı sordu. ;; you were coming = Gelip gelmeyeceğini sordu. ;; it was true = Doğru olup olmadığını sordu.
+k: He promised to ___. :: look into it = Bakacağına söz verdi. ;; call back = Geri arayacağına söz verdi. ;; be careful = Dikkatli olacağına söz verdi. ;; pay for it = Ödeyeceğine söz verdi.
+k: Apparently, ___. :: the client loved it = Söylenene göre müşteri bayılmış. ;; she quit = Söylenene göre işi bırakmış. ;; it's haunted = Söylenene göre orası perili. ;; he's a genius = Söylenene göre adam dâhi.
+k: Did anyone ___? :: mention my project = Projemden söz eden oldu mu? ;; see what happened = Ne olduğunu gören var mı? ;; call for me = Beni arayan oldu mu? ;; complain = Şikâyet eden oldu mu?
+i: "-miş" için apparently | İngilizcede -miş eki yok. "Müşteri bayılmış" Apparently, the client loved it. Kendin görmediğini bu sözcükle belirtirsin.
+r: Kate> What did she say? = Ne dedi?
++ She said she'd be late. = Geç kalacağını söyledi.
+- She said me she'd be late. = told me ya da said: She told me...
+- She said that will be late. = Kim olduğunu söyle: she'd be late.
+r: Kate> What did they want to know? = Ne öğrenmek istediler?
++ They asked if we were ready. = Hazır olup olmadığımızı sordular.
+- They asked are we ready. = Aktarırken soru düz cümleye döner: if we were ready.
+- They asked that we are ready. = "-ip -mediğini" if ile kurulur.
+r: Kate> Is it true that Tom quit? = Tom'un ayrıldığı doğru mu?
++ Apparently so, but I haven't talked to him. = Öyleymiş, ama kendisiyle konuşmadım.
+- Yes, I saw he quit apparently. = Gördüysen apparently denmez.
+- Yes, Tom has quitted. = quit'in üçüncü hâli de quit.
+g: Bugün duyduğun üç sözü aktar: She said... He asked if... Apparently...
+
+== b2-08 | Alışmak zaman alıyor | Başka ülkede yaşamak | lokanta | Oliver
+d: Yurt dışında ilk yılın bitti. Neye alıştığını, neyi özlediğini anlatıyorsun.
+h: Kültür farklarını genellemeye kaçmadan anlatabilirsin.
+Oliver> So, a whole year here! Has it been what you expected? = Koca bir yıl oldu! Beklediğin gibi miydi?
+Sen> Not at all. It took me months to get used to the silence on the bus. = Hiç değildi. Otobüsteki sessizliğe alışmam aylar sürdü.
+Oliver> Ha! Do people talk on the bus in Turkey? = Türkiye'de otobüste konuşulur mu?
+Sen> They tend to. Someone always asks where you're from. = Genelde evet. Biri mutlaka nereli olduğunu sorar.
+Oliver> What do you miss the most? = En çok neyi özlüyorsun?
+Sen> Breakfast. It's not just a meal, it's an event. = Kahvaltıyı. Sadece bir öğün değil, başlı başına bir olay.
+Oliver> Was there anything that shocked you? = Seni şaşkına çeviren bir şey oldu mu?
+Sen> When people say "How are you?", they don't actually want an answer! = İnsanlar "Nasılsın?" deyince aslında cevap beklemiyor!
+Oliver> Guilty. I say it all the time without thinking. = Suçluyum. Ben de düşünmeden hep söylerim.
+Sen> I'm used to it now. I even do it myself. = Artık alıştım. Ben bile yapıyorum.
+s: Deniz'i ne şaşırtmış? | "Nasılsın"a cevap beklenmemesi | Kahvaltının uzun sürmesi | Otobüslerin gecikmesi
+k: I'm used to ___. :: it now = Artık alıştım. ;; getting up early = Erken kalkmaya alışkınım. ;; the noise = Gürültüye alışkınım. ;; living alone = Yalnız yaşamaya alışkınım.
+k: It took me ___. :: months to get used to it = Alışmam aylar sürdü. ;; an hour to find it = Bulmam bir saat sürdü. ;; a while to understand = Anlamam biraz zaman aldı. ;; all day = Bütün günümü aldı.
+k: People here tend to ___. :: be quiet on the bus = Buradakiler otobüste genelde sessiz olur. ;; eat early = Buradakiler genelde erken yer. ;; avoid the topic = Buradakiler genelde o konudan kaçınır. ;; plan ahead = Buradakiler genelde önceden plan yapar.
+k: What I miss most is ___. :: breakfast = En çok kahvaltıyı özlüyorum. ;; my family = En çok ailemi özlüyorum. ;; the food = En çok yemekleri özlüyorum. ;; speaking my own language = En çok kendi dilimi konuşmayı özlüyorum.
+k: It's not just ___, it's an event. :: a meal = Sadece bir öğün değil, başlı başına bir olay. ;; a game = Sadece bir maç değil, başlı başına bir olay. ;; a wedding = Sadece bir düğün değil, başlı başına bir olay. ;; tea = Sadece çay değil, başlı başına bir olay.
+i: used to do ile used to doing | I used to live here: eskiden yaşardım. I'm used to living here: yaşamaya alışkınım. be ya da get varsa ardından isim ya da -ing gelir.
+r: Oliver> Isn't the weather hard for you? = Hava sana zor gelmiyor mu?
++ I'm used to it by now. = Artık alıştım.
+- I used to it. = "Alıştım" için am gerekir: I'm used to it.
+- I'm use to it. = Yazarken used.
+r: Oliver> How are people different? = İnsanlar nasıl farklı?
++ They tend to be more direct here. = Burada genelde daha açık sözlüler.
+- All people here are rude. = Genelleme kırıcı olur. tend to kullan.
+- They are tending direct. = They tend to be direct.
+r: Oliver> What do you miss? = Neyi özlüyorsun?
++ What I miss most is my mother's cooking. = En çok annemin yemeklerini özlüyorum.
+- I miss to eat with my family. = miss'ten sonra -ing: eating.
+- I missed my family's. = Hâlâ özlüyorsan I miss my family.
+g: Taşındığın ya da değiştirdiğin bir yeri anlat: It took me... I'm used to...

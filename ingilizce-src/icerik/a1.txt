@@ -1,0 +1,337 @@
+== a1-01 | Kapıda yeni komşu | Tanışmak | kapi | Tom
+d: Kapı çalıyor. Karşında yan daireye yeni taşınan biri var.
+h: Adını, nereli olduğunu ve ne iş yaptığını söyleyebilirsin.
+Tom> Hi! I'm Tom. I just moved in next door. = Selam! Ben Tom. Yan daireye yeni taşındım.
+Sen> Hi, Tom. Nice to meet you. I'm Deniz. = Selam Tom. Tanıştığıma memnun oldum. Ben Deniz.
+Tom> Nice to meet you too. Are you from here? = Ben de memnun oldum. Buralı mısın?
+Sen> No, I'm from Turkey. I live here now. = Hayır, Türkiye'denim. Şimdi burada yaşıyorum.
+Tom> Oh, cool. What do you do? = Ne güzel. Ne iş yapıyorsun?
+Sen> I'm a teacher. How about you? = Öğretmenim. Ya sen?
+Tom> I work at a hospital. I'm a nurse. = Hastanede çalışıyorum. Hemşireyim.
+Sen> That's great. See you around! = Çok iyi. Görüşürüz!
+s: Tom kim? | Yeni komşu | Deniz'in öğretmeni | Kargo görevlisi
+k: I'm from ___. :: Turkey = Türkiye'denim. ;; Izmir = İzmirliyim. ;; a small town = Küçük bir kasabadanım. ;; here = Buralıyım.
+k: I'm ___. :: a teacher = Öğretmenim. ;; a student = Öğrenciyim. ;; an engineer = Mühendisim. ;; new here = Burada yeniyim.
+k: I work ___. :: at a hospital = Hastanede çalışıyorum. ;; in a bank = Bankada çalışıyorum. ;; from home = Evden çalışıyorum. ;; with my brother = Kardeşimle çalışıyorum.
+k: Are you ___? :: from here = Buralı mısın? ;; a student = Öğrenci misin? ;; busy = Meşgul müsün? ;; okay = İyi misin?
+k: How about ___? :: you = Ya sen? ;; tomorrow = Yarına ne dersin? ;; your family = Ya ailen? ;; a coffee = Bir kahveye ne dersin?
+i: Türkçede "-im", İngilizcede "I'm" | "Öğretmenim" tek sözcük, İngilizcesi üç parça: I + 'm + a teacher. "I teacher" denmez. Tek bir meslekten söz ederken önüne a ya da an gelir.
+r: Tom> So, what do you do? = Peki, ne iş yapıyorsun?
++ I'm an engineer. = Mühendisim.
+- I'm engineer. = Tek bir meslekten önce a ya da an gerekir: an engineer.
+- I do engineer. = Soruda do var ama cevap I'm ile kurulur: I'm an engineer.
+r: Tom> Are you from here? = Buralı mısın?
++ No, I'm from Turkey. = Hayır, Türkiye'denim.
+- No, I from Turkey. = 'm düştü. Türkçede ek yeter, İngilizcede am gerekir: I'm from.
+- Yes, I'm from Turkey. = Hem "evet, buralıyım" hem "Türkiye'denim" demiş oldun.
+r: Tom> Nice to meet you! = Tanıştığıma memnun oldum!
++ Nice to meet you too. = Ben de memnun oldum.
+- I'm fine, thanks. = Bu, "Nasılsın?" sorusunun cevabı.
+- Yes, please. = Bu, bir şey ikram edildiğinde söylenir.
+g: Aynanın karşısında kendini üç cümleyle tanıt: adın, nereli olduğun, işin.
+
+== a1-02 | Kafede sıra sende | Sipariş vermek | kafe | Maya
+d: Kahveciden kahve ve yiyecek bir şey alacaksın. Sıra sana geldi.
+h: Kibarca sipariş verebilir, ödemeyi yapabilirsin.
+Maya> Hi there! What can I get you? = Merhaba! Ne alırdınız?
+Sen> Hi. Can I get a coffee, please? = Merhaba. Bir kahve alabilir miyim, lütfen?
+Maya> Sure. Small or large? = Tabii. Küçük mü, büyük mü?
+Sen> Small, please. With milk. = Küçük, lütfen. Sütlü.
+Maya> Anything else? = Başka bir şey?
+Sen> Yes, I'd like a sandwich too. = Evet, bir de sandviç istiyorum.
+Maya> For here or to go? = Burada mı, paket mi?
+Sen> To go, please. How much is it? = Paket, lütfen. Ne kadar?
+Maya> That's nine fifty. = Dokuz elli.
+Sen> Here you go. Thank you! = Buyurun. Teşekkürler!
+s: Deniz ne istiyor? | Paket kahve ve sandviç | Burada içmek için çay | Sadece büyük bir kahve
+k: Can I get ___, please? :: a coffee = Bir kahve alabilir miyim, lütfen? ;; some water = Biraz su alabilir miyim, lütfen? ;; the bill = Hesabı alabilir miyim, lütfen? ;; two teas = İki çay alabilir miyim, lütfen?
+k: I'd like ___. :: a sandwich = Bir sandviç istiyorum. ;; a small one = Küçük boy istiyorum. ;; this one = Bunu istiyorum. ;; to pay = Ödemek istiyorum.
+k: How much is ___? :: it = Ne kadar? ;; this = Bu ne kadar? ;; a large coffee = Büyük kahve ne kadar? ;; the ticket = Bilet ne kadar?
+k: ___, please. :: To go = Paket, lütfen. ;; With milk = Sütlü, lütfen. ;; No sugar = Şekersiz, lütfen. ;; Just one = Sadece bir tane, lütfen.
+k: Do you have ___? :: any cake = Kek var mı? ;; cold drinks = Soğuk içecek var mı? ;; a menu = Menünüz var mı? ;; oat milk = Yulaf sütünüz var mı?
+i: "I want" yerine "Can I get" ya da "I'd like" | Türkçede "Bir kahve istiyorum" kibardır. İngilizcede "I want a coffee" emir gibi duyulur. Aynı kibarlık için I'd like ya da Can I get de.
+r: Maya> What can I get you? = Ne alırdınız?
++ Can I get a tea, please? = Bir çay alabilir miyim, lütfen?
+- Give me a tea. = Anlaşılır ama kaba durur. Can I get ile başla.
+- I can get a tea. = Bu "Çay alabiliyorum" demek. Soru için can başa geçer.
+r: Maya> For here or to go? = Burada mı, paket mi?
++ To go, please. = Paket, lütfen.
+- Yes, please. = İki seçenek sordu, evet demek cevap olmaz.
+- I go now. = "To go" burada "paket" demek, "gitmek" değil.
+r: Maya> Anything else? = Başka bir şey?
++ No, that's all. Thanks. = Hayır, bu kadar. Teşekkürler.
+- No, I'm not. = Soru senin hakkında değil. That's all de.
+- Finish. = Tek başına "bitir" demek. That's all de.
+g: Bugün bir şey ısmarlarken cümleyi önce içinden İngilizce söyle: Can I get ..., please?
+
+== a1-03 | Bir daha söyler misin? | Anlamayınca kurtaran cümleler | sokak | Ryan
+d: Biri sana hızlıca bir şey söylüyor, anlamıyorsun. Konuşmayı kaybetmeden kurtaracaksın.
+h: Anlamadığında durdurabilir, tekrar ettirebilir, anlam sorabilirsin.
+Ryan> Excuse me, is this seat taken? = Affedersin, burası dolu mu?
+Sen> Sorry, I don't understand. = Kusura bakma, anlamıyorum.
+Ryan> Oh, no problem. Is anyone sitting here? = Sorun değil. Burada oturan var mı?
+Sen> Sorry, can you say that again? = Pardon, bir daha söyler misin?
+Ryan> Sure. Can I sit here? = Tabii. Buraya oturabilir miyim?
+Sen> Ah, yes! Of course. = Ha, evet! Tabii ki.
+Ryan> Thanks. It's a long line today, isn't it? = Sağ ol. Bugün sıra uzun, değil mi?
+Sen> What does "line" mean? = "Line" ne demek?
+Ryan> All these people, waiting. = Bekleyen bütün bu insanlar.
+Sen> Oh, I see. Yes, it's very long! = Ha, anladım. Evet, çok uzun!
+s: Ryan ne istiyor? | Oturmak | Yer satmak | Yol sormak
+k: Can you ___, please? :: say that again = Bir daha söyler misin, lütfen? ;; speak slowly = Yavaş konuşur musun, lütfen? ;; write it down = Yazar mısın, lütfen? ;; help me = Bana yardım eder misin, lütfen?
+k: What does ___ mean? :: this word = Bu sözcük ne demek? ;; that = O ne demek? ;; this sign = Bu tabela ne demek? ;; it = Ne demek?
+k: How do you ___? :: say this in English = Buna İngilizcede ne denir? ;; spell it = Nasıl yazılıyor? ;; say your name = Adın nasıl söyleniyor? ;; use this = Bu nasıl kullanılıyor?
+k: Sorry, I don't ___. :: understand = Kusura bakma, anlamıyorum. ;; know = Kusura bakma, bilmiyorum. ;; speak much English = Kusura bakma, çok İngilizce konuşamıyorum. ;; remember = Kusura bakma, hatırlamıyorum.
+k: Is this ___? :: seat taken = Burası dolu mu? ;; right = Bu doğru mu? ;; your bag = Bu senin çantan mı? ;; the line = Sıra bu mu?
+i: Susmak yerine sor | Anlamadığında susarsan konuşma biter. "Sorry, can you say that again?" dersen karşındaki yavaşlar. Bu tek cümle, yüz sözcükten çok işe yarar.
+r: Ryan> Hey, d'you mind if I grab this chair? = Şu sandalyeyi alsam olur mu?
++ Sorry, can you say that again? = Pardon, bir daha söyler misin?
+- What? = Çok sert durur. Başına sorry ekle, cümleyi tamamla.
+- I'm not understand. = Fiille I don't kullanılır: I don't understand.
+r: Ryan> It's called a "stool". = Buna "stool" deniyor.
++ What does "stool" mean? = "Stool" ne demek?
+- What means "stool"? = Soruda does gerekir: What does "stool" mean?
+- What is mean "stool"? = is ile mean yan yana gelmez: What does "stool" mean?
+r: Ryan> Can I sit here? = Buraya oturabilir miyim?
++ Of course. Go ahead. = Tabii ki. Buyur.
+- Yes, you sit. = Emir gibi oldu. Of course ya da Go ahead de.
+- I don't know you. = Yer soruyor, tanışıklık değil.
+g: "Sorry, can you say that again?" cümlesini on kere sesli söyle. Düşünmeden çıkana kadar.
+
+== a1-04 | Metro nerede? | Yol sormak | sokak | Emma
+d: Yabancı bir şehirdesin, metroyu bulamıyorsun. Yoldan geçen birine soruyorsun.
+h: Yol sorabilir, kısa bir tarifi anlayabilirsin.
+Sen> Excuse me. Where's the nearest metro station? = Affedersiniz. En yakın metro istasyonu nerede?
+Emma> It's not far. Go straight and turn left at the bank. = Uzak değil. Düz gidin, bankadan sola dönün.
+Sen> Straight, then left. Okay. = Düz, sonra sol. Tamam.
+Emma> It's next to the park. You can't miss it. = Parkın yanında. Hemen görürsünüz.
+Sen> How long does it take? = Ne kadar sürer?
+Emma> About five minutes on foot. = Yürüyerek yaklaşık beş dakika.
+Sen> Great. Is it open now? = Harika. Şu an açık mı?
+Emma> Yes, it's open until midnight. = Evet, gece yarısına kadar açık.
+Sen> Thank you so much! = Çok teşekkür ederim!
+Emma> You're welcome. Have a nice day! = Rica ederim. İyi günler!
+s: Metro nerede? | Parkın yanında | Bankanın içinde | Otobüsle beş dakika uzakta
+k: Where's ___? :: the metro station = Metro istasyonu nerede? ;; the bathroom = Tuvalet nerede? ;; my phone = Telefonum nerede? ;; the bus stop = Otobüs durağı nerede?
+k: Is there ___ near here? :: a bank = Yakınlarda banka var mı? ;; a pharmacy = Yakınlarda eczane var mı? ;; a good restaurant = Yakınlarda iyi bir lokanta var mı? ;; an ATM = Yakınlarda bankamatik var mı?
+k: Turn left ___. :: at the bank = Bankadan sola dön. ;; at the lights = Işıklardan sola dön. ;; here = Buradan sola dön. ;; after the bridge = Köprüden sonra sola dön.
+k: It's ___. :: next to the park = Parkın yanında. ;; on the right = Sağda. ;; across from the hotel = Otelin karşısında. ;; behind the school = Okulun arkasında.
+k: How long does it take ___? :: on foot = Yürüyerek ne kadar sürer? ;; by bus = Otobüsle ne kadar sürer? ;; to get there = Oraya varmak ne kadar sürer? ;; from here = Buradan ne kadar sürer?
+i: "-de, -da" eki İngilizcede öne geçer | Türkçede ek sona gelir: parkın yanında. İngilizcede yer sözcüğü başa gelir: next to the park. Önce nerede, sonra neresi.
+r: Emma> Hello, can I help you? = Merhaba, yardım edebilir miyim?
++ Yes, where's the bus stop? = Evet, otobüs durağı nerede?
+- Yes, where the bus stop? = is düştü: Where's the bus stop?
+- Yes, bus stop is where? = Soru sözcüğü başa gelir: Where's the bus stop?
+r: Emma> Turn right at the lights. = Işıklardan sağa dönün.
++ Right at the lights. Got it. = Işıklardan sağa. Anladım.
+- Yes, you're right. = Burada right "haklı" değil, "sağ" demek.
+- The lights are good. = Işıkları övmüyor, tarif veriyor. Tekrar edip doğrula.
+r: Emma> It takes ten minutes on foot. = Yürüyerek on dakika.
++ Okay, thank you so much. = Tamam, çok teşekkür ederim.
+- My foot is okay. = On foot "yürüyerek" demek.
+- I take ten minutes. = Süre için özne it olur: It takes ten minutes.
+g: Evinden markete giden yolu sesli tarif et: Go straight, turn left, it's next to...
+
+== a1-05 | Bir beden büyüğü | Mağazada alışveriş | magaza | Kate
+d: Bir ceket beğendin ama küçük geldi.
+h: Beden, renk ve fiyat sorabilir, almaya karar verebilirsin.
+Kate> Hi, do you need any help? = Merhaba, yardıma ihtiyacınız var mı?
+Sen> Yes, please. Do you have this in a large? = Evet, lütfen. Bunun large bedeni var mı?
+Kate> Let me check. Yes, we have black and blue. = Bakayım. Evet, siyah ve mavi var.
+Sen> Can I try on the blue one? = Mavi olanı deneyebilir miyim?
+Kate> Of course. The fitting room is over there. = Tabii ki. Deneme kabini şurada.
+Sen> Thanks. I like it, but it's too expensive. = Teşekkürler. Beğendim ama çok pahalı.
+Kate> It's on sale today. It's only thirty. = Bugün indirimde. Sadece otuz.
+Sen> Oh, really? I'll take it! = Ya, gerçekten mi? Alıyorum!
+Kate> Great. Cash or card? = Harika. Nakit mi, kart mı?
+Sen> Card, please. = Kart, lütfen.
+s: Deniz neden ceketi alıyor? | İndirimde | Siyah olduğu için | En pahalısı o
+k: Do you have this in ___? :: a large = Bunun large bedeni var mı? ;; black = Bunun siyahı var mı? ;; another color = Bunun başka rengi var mı? ;; my size = Bunun benim bedenim var mı?
+k: Can I ___? :: try it on = Deneyebilir miyim? ;; pay by card = Kartla ödeyebilir miyim? ;; see that one = Şuna bakabilir miyim? ;; have a bag = Bir poşet alabilir miyim?
+k: It's too ___. :: expensive = Çok pahalı. ;; small = Çok küçük. ;; big for me = Bana çok büyük. ;; late = Çok geç.
+k: I like ___. :: it = Beğendim. ;; the blue one = Mavi olanı beğendim. ;; these shoes = Bu ayakkabıları beğendim. ;; the color = Rengini beğendim.
+k: I'm looking for ___. :: a jacket = Ceket arıyorum. ;; a gift = Hediye arıyorum. ;; my friend = Arkadaşımı arıyorum. ;; something cheaper = Daha ucuz bir şey arıyorum.
+i: "Çok" iki ayrı sözcük: very ve too | It's very big: çok büyük, belki hoşuna gitti. It's too big: gereğinden büyük, olmaz. Sorun varsa too kullan.
+r: Kate> Do you need any help? = Yardıma ihtiyacınız var mı?
++ No, thanks. I'm just looking. = Hayır, teşekkürler. Sadece bakıyorum.
+- No, I'm only see. = Bakmak için look: I'm just looking.
+- Nothing. = Sert duyulur. I'm just looking de.
+r: Kate> How is it? = Nasıl oldu?
++ It's too small. Do you have a large? = Çok küçük. Large var mı?
+- It's too small. Have you large? = Have başa geçmez: Do you have a large?
+- It's very nice small. = Sorun olduğunu too ile söyle: too small.
+r: Kate> Cash or card? = Nakit mi, kart mı?
++ Card, please. = Kart, lütfen.
+- Yes, card or cash. = Birini seçmen gerekiyor.
+- I'm card. = I'm "ben ...yim" demek. Card, please yeter.
+g: Dolabındaki üç parçayı anlat: It's too big. I like this one. It's blue.
+
+== a1-06 | Bir günüm | Günlük düzen ve saat | park | Maya
+d: Parkta bir arkadaşınla günlerinizin nasıl geçtiğini konuşuyorsunuz.
+h: Her gün ne yaptığını ve saat kaçta yaptığını anlatabilirsin.
+Maya> You look tired. What time do you get up? = Yorgun görünüyorsun. Kaçta kalkıyorsun?
+Sen> I get up at six every day. = Her gün altıda kalkıyorum.
+Maya> Six! Why so early? = Altı mı! Neden bu kadar erken?
+Sen> I start work at eight, and the bus is slow. = Sekizde işe başlıyorum, otobüs de yavaş.
+Maya> When do you finish? = Kaçta çıkıyorsun?
+Sen> I usually finish at five. Then I cook dinner. = Genelde beşte çıkıyorum. Sonra yemek yapıyorum.
+Maya> Do you go to the gym? = Spor salonuna gidiyor musun?
+Sen> No, I don't. I don't have time. = Hayır, gitmiyorum. Vaktim yok.
+Maya> We can walk here in the evenings! = Akşamları burada yürüyebiliriz!
+Sen> That's a good idea. = İyi fikir.
+s: Deniz neden erken kalkıyor? | İş sekizde başlıyor | Spora gidiyor | Yemek yapıyor
+k: I ___ every day. :: get up at six = Her gün altıda kalkıyorum. ;; take the bus = Her gün otobüse biniyorum. ;; drink coffee = Her gün kahve içiyorum. ;; call my mom = Her gün annemi arıyorum.
+k: What time do you ___? :: get up = Kaçta kalkıyorsun? ;; start work = İşe kaçta başlıyorsun? ;; have lunch = Öğle yemeğini kaçta yiyorsun? ;; go to bed = Kaçta yatıyorsun?
+k: I usually ___. :: finish at five = Genelde beşte çıkıyorum. ;; walk to work = İşe genelde yürüyerek gidiyorum. ;; eat at home = Genelde evde yiyorum. ;; sleep late on Sundays = Pazarları genelde geç kalkıyorum.
+k: I don't ___. :: have time = Vaktim yok. ;; work on Fridays = Cumaları çalışmıyorum. ;; eat meat = Et yemiyorum. ;; watch TV = Televizyon izlemiyorum.
+k: Do you ___? :: go to the gym = Spora gidiyor musun? ;; like music = Müzik sever misin? ;; live near here = Buraya yakın mı oturuyorsun? ;; have any brothers = Erkek kardeşin var mı?
+i: "Her gün içiyorum": I drink, I'm drinking değil | "Her gün kahve içiyorum" cümlesi I drink coffee every day olur. I'm drinking dersen "şu anda içiyorum" demiş olursun.
+r: Maya> What time do you get up? = Kaçta kalkıyorsun?
++ I get up at seven. = Yedide kalkıyorum.
+- I'm getting up at seven. = Alışkanlık için I get up yeter.
+- I get up in seven. = Saatten önce at gelir: at seven.
+r: Maya> Do you work on Saturdays? = Cumartesileri çalışıyor musun?
++ No, I don't. = Hayır, çalışmıyorum.
+- No, I'm not. = Soru do ile başladı, cevap da don't ile biter.
+- No, I not work. = Olumsuz için don't gerekir: I don't work.
+r: Maya> What do you do in the evenings? = Akşamları ne yaparsın?
++ I usually cook and watch TV. = Genelde yemek yapıp televizyon izlerim.
+- I'm an engineer. = Mesleğini değil, akşamlarını soruyor.
+- I usually cooking. = usually yalın fiille gider: I usually cook.
+g: Yarın sabah kalkınca yaptığın ilk beş şeyi İngilizce söyle: I get up. I make tea...
+
+== a1-07 | Fotoğraftakiler | Aile ve insanlar | ev | Grace
+d: Telefonundaki aile fotoğrafını gösteriyorsun.
+h: Aileni tanıtabilir, insanları kısaca tarif edebilirsin.
+Grace> Is this your family? = Bu senin ailen mi?
+Sen> Yes, this is my mother, and that's my father. = Evet, bu annem, şu da babam.
+Grace> Who's this? She looks like you. = Bu kim? Sana benziyor.
+Sen> That's my sister, Ece. She's a doctor. = O kız kardeşim Ece. Doktor.
+Grace> Does she live in Turkey? = Türkiye'de mi yaşıyor?
+Sen> No, she lives in Germany. She has two kids. = Hayır, Almanya'da yaşıyor. İki çocuğu var.
+Grace> They're so cute! How old are they? = Çok tatlılar! Kaç yaşındalar?
+Sen> He's five and she's three. = Oğlan beş, kız üç yaşında.
+Grace> You have a lovely family! = Çok güzel bir ailen var!
+s: Ece nerede yaşıyor? | Almanya'da | Türkiye'de | Fotoğraftaki evde
+k: This is my ___. :: mother = Bu annem. ;; best friend = Bu en iyi arkadaşım. ;; wife = Bu eşim. ;; boss = Bu patronum.
+k: She lives ___. :: in Germany = Almanya'da yaşıyor. ;; alone = Yalnız yaşıyor. ;; with her parents = Ailesiyle yaşıyor. ;; near me = Bana yakın oturuyor.
+k: He has ___. :: two kids = İki çocuğu var. ;; a big dog = Büyük bir köpeği var. ;; a new job = Yeni bir işi var. ;; blue eyes = Mavi gözleri var.
+k: I have ___. :: one sister = Bir kız kardeşim var. ;; a question = Bir sorum var. ;; a big family = Büyük bir ailem var. ;; no idea = Hiçbir fikrim yok.
+k: How old ___? :: are you = Kaç yaşındasın? ;; is he = O kaç yaşında? ;; are your kids = Çocukların kaç yaşında? ;; is this house = Bu ev kaç yıllık?
+i: "O" üçe ayrılır: he, she, it | Türkçede tek sözcük var. İngilizcede erkek için he, kadın için she, nesne için it. He, she, it gelince fiile -s eklenir: she lives.
+r: Grace> Where does your brother live? = Erkek kardeşin nerede yaşıyor?
++ He lives in Ankara. = Ankara'da yaşıyor.
+- She lives in Ankara. = Erkek kardeş için he denir.
+- He live in Ankara. = He ile fiil -s alır: lives.
+r: Grace> Do you have any kids? = Çocuğun var mı?
++ Yes, I have a daughter. = Evet, bir kızım var.
+- Yes, there is my daughter. = "Benim var" için have kullanılır.
+- Yes, my daughter is. = Cümle yarım kaldı: I have a daughter.
+r: Grace> How old is she? = O kaç yaşında?
++ She's four. = Dört yaşında.
+- She has four. = Yaş is ile söylenir: She's four.
+- She's four year. = Ya yalnız four de ya da four years old.
+g: Telefonundan bir fotoğraf aç, içindeki herkesi bir cümleyle tanıt.
+
+== a1-08 | Cumartesi boş musun? | Plan yapmak | telefon | Tom
+d: Tom telefonda. Hafta sonu için bir şey teklif ediyor.
+h: Teklif edebilir, kabul edebilir, saat ve yer kararlaştırabilirsin.
+Tom> Hey Deniz! Are you free on Saturday? = Selam Deniz! Cumartesi boş musun?
+Sen> I think so. Why? = Sanırım. Neden?
+Tom> Let's watch the game at my place. = Maçı bizde izleyelim.
+Sen> Sounds good! What time? = Güzel olur! Saat kaçta?
+Tom> It starts at seven. Come at six thirty. = Yedide başlıyor. Altı buçukta gel.
+Sen> Okay. Can I bring something? = Tamam. Bir şey getireyim mi?
+Tom> Maybe some snacks. = Belki biraz atıştırmalık.
+Sen> No problem. Can my friend come too? = Olur. Arkadaşım da gelebilir mi?
+Tom> Sure! See you on Saturday. = Tabii! Cumartesi görüşürüz.
+Sen> See you! = Görüşürüz!
+s: Cumartesi ne yapacaklar? | Maç izleyecekler | Yemeğe çıkacaklar | Alışveriş yapacaklar
+k: Are you free ___? :: on Saturday = Cumartesi boş musun? ;; tonight = Bu akşam boş musun? ;; at six = Altıda boş musun? ;; this weekend = Bu hafta sonu boş musun?
+k: Let's ___. :: watch the game = Maçı izleyelim. ;; meet at seven = Yedide buluşalım. ;; go out = Dışarı çıkalım. ;; take a break = Mola verelim.
+k: Can I ___? :: bring something = Bir şey getireyim mi? ;; call you later = Seni sonra arayabilir miyim? ;; ask you something = Sana bir şey sorabilir miyim? ;; come too = Ben de gelebilir miyim?
+k: Sounds ___! :: good = Güzel olur! ;; fun = Eğlenceli olur! ;; perfect = Harika olur! ;; like a plan = Anlaştık!
+k: Sorry, I can't. I have to ___. :: work = Kusura bakma, gelemem. Çalışmam lazım. ;; go home = Kusura bakma, olmaz. Eve gitmem lazım. ;; study = Kusura bakma, gelemem. Ders çalışmam lazım. ;; help my dad = Kusura bakma, olmaz. Babama yardım etmem lazım.
+i: Gün için on, saat için at | Türkçede ikisi de kısa: cumartesi, yedide. İngilizcede günden önce on, saatten önce at gelir: on Saturday at seven.
+r: Tom> Are you free tonight? = Bu akşam boş musun?
++ Sorry, I can't. I have to work. = Kusura bakma, olmaz. Çalışmam lazım.
+- No. = Tek başına no soğuk kaçar. Sorry deyip nedenini ekle.
+- I'm not empty tonight. = İnsan için "boş" free olur. Empty bardak içindir.
+r: Tom> Let's meet at seven. = Yedide buluşalım.
++ Sounds good. Where? = Olur. Nerede?
+- Yes, let's. Which place we meet? = Yer sormak için where yeter.
+- I meet you. = Onay için Sounds good ya da See you there denir.
+r: Tom> Can I bring something? = Bir şey getireyim mi?
++ Just yourself! = Kendin gel yeter!
+- Yes, you can bring. = Neyi getireceğini söyle ya da "Just yourself" de.
+- No, don't bring. = Emir gibi oldu. "Just yourself" daha sıcak.
+g: Bir arkadaşına İngilizce tek cümlelik mesaj yaz: Are you free on Saturday?
+
+== a1-09 | Anahtarlarım nerede? | Evde eşya bulmak | ev | Kate
+d: Evden çıkacaksın ama anahtarların yok. Ev arkadaşın yardım ediyor.
+h: Eşyaların nerede olduğunu sorup söyleyebilirsin.
+Sen> Kate, where are my keys? I'm late! = Kate, anahtarlarım nerede? Geç kaldım!
+Kate> I don't know. Are they on the table? = Bilmiyorum. Masanın üstünde mi?
+Sen> No, there's nothing on the table. = Hayır, masanın üstünde hiçbir şey yok.
+Kate> Look in your bag. = Çantana bak.
+Sen> They're not in my bag either. = Çantamda da yok.
+Kate> Hmm. There's something under the chair. = Hmm. Sandalyenin altında bir şey var.
+Sen> That's not my key. That's a spoon! = O benim anahtarım değil. O kaşık!
+Kate> Wait. They're in the door! = Dur. Kapının üstünde duruyorlar!
+Sen> Oh no. Thank you! Bye! = Olamaz. Teşekkürler! Hoşça kal!
+Kate> Take your phone too! = Telefonunu da al!
+s: Anahtarlar neredeymiş? | Kapının üstünde | Çantanın içinde | Sandalyenin altında
+k: Where are my ___? :: keys = Anahtarlarım nerede? ;; glasses = Gözlüğüm nerede? ;; shoes = Ayakkabılarım nerede? ;; headphones = Kulaklığım nerede?
+k: There's ___. :: nothing on the table = Masanın üstünde hiçbir şey yok. ;; something under the chair = Sandalyenin altında bir şey var. ;; a problem = Bir sorun var. ;; someone at the door = Kapıda biri var.
+k: They're ___. :: in the door = Kapının üstündeler. ;; on the sofa = Kanepenin üstündeler. ;; in the kitchen = Mutfaktalar. ;; under the bed = Yatağın altındalar.
+k: Look ___. :: in your bag = Çantana bak. ;; at this = Şuna bak. ;; behind you = Arkana bak. ;; over there = Şuraya bak.
+k: I need ___. :: my phone = Telefonum lazım. ;; a pen = Bana kalem lazım. ;; more time = Daha çok zaman lazım. ;; some help = Biraz yardıma ihtiyacım var.
+i: "Var" için iki ayrı kalıp | Bir yerde bir şey varsa There's: There's a key on the table. Bir şey seninse I have: I have a key. Türkçede ikisi de "var".
+r: Kate> Is there any milk? = Süt var mı?
++ Yes, there's some in the fridge. = Evet, dolapta biraz var.
+- Yes, it has in the fridge. = "Bir yerde var" için there's kullanılır.
+- Yes, is milk in fridge. = Cümle there's ile başlar: There's some in the fridge.
+r: Kate> Where are your glasses? = Gözlüğün nerede?
++ They're on my head! = Başımın üstünde!
+- It's on my head! = Glasses çoğuldur, they're denir.
+- There on my head! = Aynı duyulur ama yazarken they're.
+r: Kate> What do you need? = Neye ihtiyacın var?
++ I need a pen. = Bana kalem lazım.
+- I'm need a pen. = need zaten fiil, 'm gerekmez.
+- A pen is need. = Özne sensin: I need a pen.
+g: Bulunduğun odada beş eşyanın yerini söyle: There's a cup on the desk...
+
+== a1-10 | Eczanede | Hasta olunca | eczane | James
+d: Başın ağrıyor, eczaneye geldin.
+h: Neren ağrıdığını söyleyip ne yapman gerektiğini anlayabilirsin.
+James> Hello. How can I help you? = Merhaba. Nasıl yardımcı olabilirim?
+Sen> Hi. I have a headache. = Merhaba. Başım ağrıyor.
+James> I'm sorry to hear that. Do you have a fever? = Geçmiş olsun. Ateşiniz var mı?
+Sen> I don't think so. But my throat hurts. = Sanmıyorum. Ama boğazım ağrıyor.
+James> Take one of these every eight hours. = Bundan sekiz saatte bir tane alın.
+Sen> Before or after food? = Yemekten önce mi, sonra mı?
+James> After food. And drink a lot of water. = Yemekten sonra. Bir de bol su için.
+Sen> Okay. Is it safe with other medicine? = Tamam. Başka ilaçla alınabilir mi?
+James> What do you take? = Ne kullanıyorsunuz?
+Sen> Just vitamins. = Sadece vitamin.
+James> That's fine. Get some rest. = Sorun olmaz. Biraz dinlenin.
+s: Deniz ilacı ne zaman alacak? | Yemekten sonra | Yemekten önce | Sadece geceleri
+k: I have ___. :: a headache = Başım ağrıyor. ;; a cold = Nezleyim. ;; a fever = Ateşim var. ;; an appointment = Randevum var.
+k: My ___ hurts. :: throat = Boğazım ağrıyor. ;; back = Sırtım ağrıyor. ;; stomach = Midem ağrıyor. ;; leg = Bacağım ağrıyor.
+k: I feel ___. :: sick = Kendimi hasta hissediyorum. ;; better = Daha iyiyim. ;; tired = Yorgunum. ;; cold = Üşüyorum.
+k: Drink ___. :: a lot of water = Bol su iç. ;; something hot = Sıcak bir şey iç. ;; your tea = Çayını iç. ;; more water = Daha çok su iç.
+k: Is it ___? :: safe = Güvenli mi? ;; open today = Bugün açık mı? ;; far = Uzak mı? ;; free = Ücretsiz mi?
+i: "Başım ağrıyor" için I have | Ağrı İngilizcede sahip olunan bir şeydir: I have a headache. Baş, diş ve mide için hazır sözcük var: a headache, a toothache, a stomachache. Geri kalanı için My ... hurts de: My back hurts.
+r: James> What's wrong? = Neyiniz var?
++ I have a headache. = Başım ağrıyor.
+- I have headache. = Tek bir ağrı için a gerekir: a headache.
+- My headache hurts. = Headache zaten "baş ağrısı". My head hurts da olur.
+r: James> How do you feel today? = Bugün nasılsınız?
++ I feel better, thanks. = Daha iyiyim, teşekkürler.
+- I feel me better. = "Kendimi" sözcüğü çevrilmez: I feel better.
+- I'm feel better. = feel tek başına yeter: I feel better.
+r: James> Get some rest. = Biraz dinlenin.
++ I will. Thank you. = Dinleneceğim. Teşekkür ederim.
+- Yes, I rest. = "Yapacağım" için I will de.
+- I want rest please. = Öneri aldın, karşılığı I will.
+g: Üç ağrı ve üç his söyle: My back hurts. I feel tired.

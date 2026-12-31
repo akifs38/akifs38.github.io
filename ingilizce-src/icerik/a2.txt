@@ -1,0 +1,338 @@
+== a2-01 | Hafta sonun nasıldı? | Geçmişi anlatmak | ofis | Maya
+d: Pazartesi sabahı. İş arkadaşın hafta sonunu soruyor.
+h: Ne yaptığını geçmiş zamanla anlatabilir, karşı soru sorabilirsin.
+Maya> Morning! How was your weekend? = Günaydın! Hafta sonun nasıldı?
+Sen> It was great, thanks. We went to the beach. = Çok güzeldi, sağ ol. Sahile gittik.
+Maya> Nice! Did you swim? = Güzel! Yüzdün mü?
+Sen> No, the water was freezing! We just walked and had lunch. = Hayır, su buz gibiydi! Sadece yürüdük, öğle yemeği yedik.
+Maya> Who did you go with? = Kiminle gittin?
+Sen> With my cousins. What did you do? = Kuzenlerimle. Sen ne yaptın?
+Maya> Not much. I stayed home and watched a series. = Pek bir şey yapmadım. Evde kaldım, dizi izledim.
+Sen> That sounds relaxing. Was it any good? = Ne güzel, dinlenmişsin. Memnun kaldın mı bari?
+Maya> It was okay. I fell asleep in the middle! = İdare eder. Ortasında uyuyakaldım!
+s: Deniz neden yüzmemiş? | Su çok soğukmuş | Yemek yiyormuş | Yüzme bilmiyormuş
+k: How was ___? :: your weekend = Hafta sonun nasıldı? ;; the movie = Film nasıldı? ;; your day = Günün nasıldı? ;; your trip = Yolculuğun nasıldı?
+k: We went ___. :: to the beach = Sahile gittik. ;; shopping = Alışverişe gittik. ;; out for dinner = Akşam yemeğine çıktık. ;; home early = Eve erken döndük.
+k: Did you ___? :: swim = Yüzdün mü? ;; sleep well = İyi uyudun mu? ;; see my message = Mesajımı gördün mü? ;; have a good time = İyi vakit geçirdin mi?
+k: I didn't ___. :: do much = Pek bir şey yapmadım. ;; go out = Dışarı çıkmadım. ;; know that = Bunu bilmiyordum. ;; see you there = Seni orada görmedim.
+k: What did you ___? :: do = Ne yaptın? ;; eat = Ne yedin? ;; buy = Ne aldın? ;; say = Ne dedin?
+i: Did geçmişi üstlenir | Soruda ve olumsuzda geçmişi did taşır, fiil yalın kalır: Did you go? I didn't go. "Did you went" denmez.
+r: Maya> What did you do last night? = Dün gece ne yaptın?
++ I watched a movie. = Film izledim.
+- I watch a movie. = Dün gece bitti, geçmiş zaman gerekir: watched.
+- I did watched a movie. = Düz cümlede did gerekmez: I watched.
+r: Maya> Did you see the message? = Mesajı gördün mü?
++ No, I didn't see it. = Hayır, görmedim.
+- No, I didn't saw it. = didn't geçmişi taşıyor, fiil yalın kalır: see.
+- No, I don't saw it. = Geçmiş için didn't, fiil yalın: didn't see.
+r: Maya> How was the food? = Yemek nasıldı?
++ It was delicious. = Çok lezzetliydi.
+- It is delicious last night. = Dün için was kullanılır.
+- I was delicious. = Kendini övmüş oldun! It was.
+g: Dün yaptığın beş şeyi sırayla söyle: I got up at..., I went to...
+
+== a2-02 | Havalimanında | Bilet, bagaj, kapı | havalimani | James
+d: Uçağa bineceksin. Kontuarda bagajını teslim ediyorsun.
+h: Havalimanındaki soruları anlayıp cevaplayabilirsin.
+James> Good morning. May I see your passport, please? = Günaydın. Pasaportunuzu görebilir miyim?
+Sen> Sure, here it is. = Tabii, buyurun.
+James> Are you checking any bags? = Bagaj verecek misiniz?
+Sen> Just this one. Is it too heavy? = Sadece bunu. Çok mu ağır?
+James> No, it's fine. Would you like a window or an aisle seat? = Hayır, uygun. Pencere mi, koridor mu istersiniz?
+Sen> A window seat, please, if possible. = Mümkünse pencere, lütfen.
+James> Here's your boarding pass. Your gate is B twelve. = Biniş kartınız burada. Kapınız B on iki.
+Sen> What time does boarding start? = Biniş kaçta başlıyor?
+James> At ten forty. Please don't be late. = On kırkta. Lütfen geç kalmayın.
+Sen> Is the flight on time? = Uçak zamanında mı?
+James> Yes, everything's on time today. = Evet, bugün her şey zamanında.
+s: Biniş ne zaman? | On kırkta | On ikide | Uçak gecikmeli
+k: What time does ___? :: boarding start = Biniş kaçta başlıyor? ;; the shop close = Dükkân kaçta kapanıyor? ;; the bus leave = Otobüs kaçta kalkıyor? ;; the movie end = Film kaçta bitiyor?
+k: Would you like ___? :: a window seat = Pencere kenarı ister misiniz? ;; some tea = Çay ister misiniz? ;; to sit down = Oturmak ister misiniz? ;; a receipt = Fiş ister misiniz?
+k: Is ___ on time? :: the flight = Uçak zamanında mı? ;; the train = Tren zamanında mı? ;; everything = Her şey zamanında mı? ;; the bus = Otobüs zamanında mı?
+k: Here's ___. :: my passport = Pasaportum burada. ;; your ticket = Biletiniz burada. ;; my address = Adresim bu. ;; the plan = Plan şu.
+k: I'd like ___, if possible. :: a window seat = Mümkünse pencere kenarı istiyorum. ;; to change my seat = Mümkünse yerimi değiştirmek istiyorum. ;; an earlier flight = Mümkünse daha erken bir uçuş istiyorum. ;; to pay now = Mümkünse şimdi ödemek istiyorum.
+i: Saatli tarife geniş zamanla söylenir | "Uçak yarın kalkıyor" The plane leaves tomorrow olur. Tarifesi belli olan işlerde gelecek zaman eki aranmaz.
+r: James> Are you checking any bags? = Bagaj verecek misiniz?
++ No, just my backpack. = Hayır, yalnızca sırt çantam var.
+- Yes, I check my bag, it's okay. = Bakıp bakmadığını değil, teslim edip etmeyeceğini soruyor.
+- I have not bag. = I don't have a bag ya da kısaca Just my backpack.
+r: James> Window or aisle? = Pencere mi, koridor mu?
++ Aisle, please. = Koridor, lütfen.
+- Island, please. = Aisle "ayl" okunur, island "ada" demek.
+- I like both. = Birini seçmen gerekiyor.
+r: James> Your flight is delayed. = Uçuşunuz gecikmeli.
++ How long is the delay? = Ne kadar gecikmeli?
+- How many is the delay? = Süre için how long.
+- Okay, delete it. = Delayed "gecikmiş" demek, "silinmiş" değil.
+g: Bir sonraki yolculuğunun saatlerini İngilizce söyle: The bus leaves at...
+
+== a2-03 | Odada sıcak su yok | Otelde sorun çözmek | otel | Emma
+d: Otele yerleştin ama odada sıcak su yok. Resepsiyonu arıyorsun.
+h: Bir sorunu kibarca anlatıp çözüm isteyebilirsin.
+Emma> Reception, how can I help? = Resepsiyon, nasıl yardımcı olabilirim?
+Sen> Hi, I'm in room three oh five. There's no hot water. = Merhaba, üç yüz beş numaralı odadayım. Sıcak su yok.
+Emma> I'm so sorry about that. I'll send someone up. = Çok özür dilerim. Hemen birini gönderiyorum.
+Sen> Thank you. How long will it take? = Teşekkürler. Ne kadar sürer?
+Emma> About twenty minutes. Or we could give you another room. = Yirmi dakika kadar. İsterseniz başka oda da verebiliriz.
+Sen> Another room would be better. We're very tired. = Başka oda daha iyi olur. Çok yorgunuz.
+Emma> Of course. I'll bring you the new key. = Tabii ki. Yeni anahtarı getiriyorum.
+Sen> Could we also have two more towels? = İki havlu daha alabilir miyiz?
+Emma> No problem at all. = Hiç sorun değil.
+s: Deniz neyi seçiyor? | Başka bir odaya geçmeyi | Tamirciyi beklemeyi | Oteli değiştirmeyi
+k: There's no ___. :: hot water = Sıcak su yok. ;; internet = İnternet yok. ;; signal here = Burada çekmiyor. ;; hurry = Acelesi yok.
+k: The ___ doesn't work. :: shower = Duş çalışmıyor. ;; key = Anahtar çalışmıyor. ;; air conditioning = Klima çalışmıyor. ;; Wi-Fi = Wi-Fi çalışmıyor.
+k: Could we have ___? :: two more towels = İki havlu daha alabilir miyiz? ;; another room = Başka bir oda alabilir miyiz? ;; the bill = Hesabı alabilir miyiz? ;; a quieter table = Daha sessiz bir masa alabilir miyiz?
+k: I'll ___. :: send someone = Birini gönderirim. ;; call you back = Seni geri ararım. ;; be right there = Hemen geliyorum. ;; think about it = Düşünürüm.
+k: ___ would be better. :: Another room = Başka oda daha iyi olur. ;; Tomorrow = Yarın daha iyi olur. ;; A taxi = Taksi daha iyi olur. ;; Something smaller = Daha küçük bir şey daha iyi olur.
+i: Şikâyet bile yumuşak başlar | "Fix the shower" yerine sorunu söyle, gerisini ona bırak: The shower doesn't work. Karşındaki çözümü kendisi önerir.
+r: Emma> Reception, how can I help? = Resepsiyon, nasıl yardımcı olabilirim?
++ Hi, the shower doesn't work. = Merhaba, duş çalışmıyor.
+- Hi, the shower isn't work. = Çalışmamak doesn't work olur.
+- Shower broken, come. = Anlaşılır ama emir gibi. Tam cümle kur.
+r: Emma> Would you like another room? = Başka bir oda ister misiniz?
++ Yes, that would be great. = Evet, çok iyi olur.
+- Yes, I would like it is great. = İki cümle karıştı: That would be great.
+- Yes, other room. = another room ya da yalnızca Yes, please.
+r: Emma> I'll send someone in ten minutes. = On dakikaya birini gönderiyorum.
++ Perfect, thank you. = Harika, teşekkürler.
+- Who is someone? = "Someone" bir isim değil, "birisi" demek.
+- I will send too. = Senin göndermen gerekmiyor.
+g: Evinde bozuk ya da eksik üç şeyi söyle: The lamp doesn't work. There's no milk.
+
+== a2-04 | Fıstığa alerjim var | Lokantada | lokanta | Oliver
+d: Yemeğe çıktın. Menüdeki bir yemeğin içinde ne olduğunu bilmiyorsun.
+h: Yemeği sorabilir, alerjini söyleyebilir, hesabı isteyebilirsin.
+Oliver> Are you ready to order? = Siparişe hazır mısınız?
+Sen> Almost. What do you recommend? = Az kaldı. Ne önerirsiniz?
+Oliver> The chicken is really popular. = Tavuk çok seviliyor.
+Sen> Does it have nuts in it? I'm allergic. = İçinde fıstık, fındık var mı? Alerjim var.
+Oliver> Let me ask the kitchen. No, it's safe. = Mutfağa sorayım. Hayır, güvenli.
+Sen> Great, I'll have that. And a salad to share. = Harika, onu alayım. Bir de ortaya salata.
+Oliver> Anything to drink? = İçecek bir şey?
+Sen> Just tap water, please. = Sadece musluk suyu, lütfen.
+Oliver> How was everything? = Her şey nasıldı?
+Sen> Really good, thank you. Can we get the check? = Çok güzeldi, teşekkürler. Hesabı alabilir miyiz?
+s: Deniz neden soru soruyor? | Alerjisi var | Tavuk sevmiyor | Çok acıkmış
+k: I'll have ___. :: the chicken = Tavuk alayım. ;; the same = Aynısından alayım. ;; the soup = Çorba alayım. ;; what she's having = Onun yediğinden alayım.
+k: Does it have ___ in it? :: nuts = İçinde fıstık, fındık var mı? ;; meat = İçinde et var mı? ;; milk = İçinde süt var mı? ;; sugar = İçinde şeker var mı?
+k: I'm allergic to ___. :: nuts = Kuruyemişe alerjim var. ;; cats = Kediye alerjim var. ;; eggs = Yumurtaya alerjim var. ;; this medicine = Bu ilaca alerjim var.
+k: What do you ___? :: recommend = Ne önerirsiniz? ;; think = Ne düşünüyorsun? ;; want to drink = Ne içmek istersin? ;; have for dessert = Tatlı olarak ne var?
+k: Can we get ___? :: the check = Hesabı alabilir miyiz? ;; some more bread = Biraz daha ekmek alabilir miyiz? ;; a table for four = Dört kişilik masa alabilir miyiz? ;; this to go = Bunu paket yapar mısınız?
+i: Sipariş anında I'll have | Kararı o anda veriyorsan I'll gelir: I'll have the soup. "I take the soup" Türkçe düşünülmüş bir cümledir.
+r: Oliver> Are you ready to order? = Siparişe hazır mısınız?
++ Yes, I'll have the soup. = Evet, çorba alayım.
+- Yes, I take a soup. = O anki karar için I'll have.
+- Yes, I order. = Ne istediğini söyle: I'll have the soup.
+r: Oliver> Any allergies? = Alerjiniz var mı?
++ Yes, I'm allergic to eggs. = Evet, yumurtaya alerjim var.
+- Yes, I'm allergic eggs. = to gerekir: allergic to eggs.
+- Yes, I have egg. = "Yumurtam var" demiş oldun.
+r: Oliver> How was everything? = Her şey nasıldı?
++ It was delicious, thank you. = Çok lezzetliydi, teşekkürler.
+- Everything is okay, let's go. = Soruya geçmişle cevap ver: It was...
+- I ate everything. = "Hepsini yedim" oldu. Nasıldı diye sordu.
+g: Sevdiğin bir yemeği anlat: It has rice and chicken in it. I recommend it.
+
+== a2-05 | Telefonda randevu | Dişçiden randevu almak | telefon | Grace
+d: Dişin ağrıyor. Kliniği arayıp randevu alacaksın.
+h: Telefonda randevu alabilir, gün ve saati değiştirebilirsin.
+Grace> Bright Dental, good afternoon. = Bright Diş Kliniği, iyi günler.
+Sen> Hello, I'd like to make an appointment, please. = Merhaba, randevu almak istiyorum.
+Grace> Certainly. What seems to be the problem? = Tabii. Şikâyetiniz nedir?
+Sen> I have a toothache. It started two days ago. = Dişim ağrıyor. İki gün önce başladı.
+Grace> We have an opening on Thursday at two. = Perşembe ikide boşluğumuz var.
+Sen> I'm working then. Do you have anything earlier? = O saatte çalışıyorum. Daha erken var mı?
+Grace> How about tomorrow at nine? = Yarın dokuz nasıl?
+Sen> Nine works for me. = Dokuz bana uyar.
+Grace> Can I have your name and number, please? = Adınızı ve numaranızı alabilir miyim?
+Sen> It's Deniz Kaya. D, E, N, I, Z. = Deniz Kaya. D, E, N, I, Z.
+s: Randevu ne zaman? | Yarın dokuzda | Perşembe ikide | İki gün sonra
+k: I'd like to ___. :: make an appointment = Randevu almak istiyorum. ;; cancel my order = Siparişimi iptal etmek istiyorum. ;; speak to a doctor = Bir doktorla görüşmek istiyorum. ;; book a table = Masa ayırtmak istiyorum.
+k: It started ___. :: two days ago = İki gün önce başladı. ;; last night = Dün gece başladı. ;; this morning = Bu sabah başladı. ;; after lunch = Öğle yemeğinden sonra başladı.
+k: ___ works for me. :: Nine = Dokuz bana uyar. ;; Friday = Cuma bana uyar. ;; Any time = Her saat bana uyar. ;; That = O bana uyar.
+k: Do you have anything ___? :: earlier = Daha erken var mı? ;; on Monday = Pazartesi var mı? ;; cheaper = Daha ucuz var mı? ;; for a cough = Öksürük için bir şey var mı?
+k: Can I have your ___? :: name = Adınızı alabilir miyim? ;; phone number = Telefon numaranızı alabilir miyim? ;; address = Adresinizi alabilir miyim? ;; attention, please = Dikkatinizi rica edebilir miyim?
+i: "Önce" için ago sona gelir | "İki gün önce" two days ago. "Before two days" denmez. Ago hep geçmiş zamanla gider: It started two days ago.
+r: Grace> How about Monday at ten? = Pazartesi on nasıl?
++ Monday works for me. = Pazartesi bana uyar.
+- Monday is work for me. = "Bana uyar" works for me olur.
+- I work Monday. = "Pazartesi çalışıyorum" demek, tam tersi anlaşılır.
+r: Grace> When did it start? = Ne zaman başladı?
++ It started three days ago. = Üç gün önce başladı.
+- It started before three days. = Üç gün önce: three days ago.
+- It starts three days ago. = ago geçmiş ister: started.
+r: Grace> Can you spell your name? = Adınızı harf harf söyler misiniz?
++ Sure. It's K, A, Y, A. = Tabii. K, A, Y, A.
+- Yes, I can. = Evet deyip bırakma, harfleri söyle.
+- My name is spell. = Harfleri sırayla söylemen yeter.
+g: Adını ve e-posta adresini harf harf İngilizce söyle. "@" için at, "." için dot.
+
+== a2-06 | Hangi ev? | Karşılaştırmak | ev | Ryan
+d: Bir emlakçıyla iki kiralık daireye baktın. Karar vermen lazım.
+h: İki şeyi karşılaştırıp hangisini neden istediğini söyleyebilirsin.
+Ryan> So, which apartment do you like better? = Eee, hangi daireyi daha çok beğendin?
+Sen> The first one is bigger, but it's more expensive. = İlki daha büyük ama daha pahalı.
+Ryan> True. The second one is closer to the station. = Doğru. İkincisi istasyona daha yakın.
+Sen> And it's quieter. But the kitchen is tiny. = Bir de daha sessiz. Ama mutfağı minicik.
+Ryan> How often do you cook? = Ne sıklıkla yemek yapıyorsun?
+Sen> Almost every day. That's important for me. = Neredeyse her gün. Benim için önemli.
+Ryan> Then maybe the first one? = O zaman ilki mi?
+Sen> How much is the rent again? = Kira ne kadardı?
+Ryan> Eleven hundred a month, bills included. = Ayda bin yüz, faturalar dahil.
+Sen> Hmm. Can I think about it until Friday? = Hmm. Cumaya kadar düşünebilir miyim?
+s: İkinci dairenin sorunu ne? | Mutfağı çok küçük | Çok gürültülü | İstasyona uzak
+k: It's ___ than the other one. :: bigger = Öbüründen daha büyük. ;; cheaper = Öbüründen daha ucuz. ;; more expensive = Öbüründen daha pahalı. ;; better = Öbüründen daha iyi.
+k: Which one do you ___? :: like better = Hangisini daha çok beğendin? ;; want = Hangisini istiyorsun? ;; recommend = Hangisini önerirsin? ;; use = Hangisini kullanıyorsun?
+k: It's close to ___. :: the station = İstasyona yakın. ;; my office = Ofisime yakın. ;; everything = Her şeye yakın. ;; the sea = Denize yakın.
+k: How often do you ___? :: cook = Ne sıklıkla yemek yaparsın? ;; go there = Oraya ne sıklıkla gidersin? ;; travel = Ne sıklıkla seyahat edersin? ;; see your family = Aileni ne sıklıkla görürsün?
+k: Can I ___ until Friday? :: think about it = Cumaya kadar düşünebilir miyim? ;; keep this = Bunu cumaya kadar tutabilir miyim? ;; wait = Cumaya kadar bekleyebilir miyim? ;; stay here = Cumaya kadar burada kalabilir miyim?
+i: Kısa sözcüğe -er, uzuna more | bigger, cheaper, quieter; ama more expensive, more comfortable. İkisi birden olmaz: "more bigger" denmez.
+r: Ryan> What do you think of this one? = Bunu nasıl buldun?
++ It's nicer than the first one. = İlkinden daha güzel.
+- It's more nice from the first one. = "-den" burada than olur, nice ise nicer.
+- It's nicer then the first one. = Yazarken dikkat: than "-den/-dan" demek; then "sonra".
+r: Ryan> Is it close to your office? = Ofisine yakın mı?
++ Yes, it's a ten-minute walk. = Evet, yürüyerek on dakika.
+- Yes, it closes my office. = Yakın olmak: is close to.
+- Yes, near to ten minutes. = It's ten minutes away ya da a ten-minute walk.
+r: Ryan> So, do you want to take it? = Peki, tutmak istiyor musun?
++ Can I think about it? = Biraz düşünebilir miyim?
+- I will think it. = about gerekir: think about it.
+- I don't think. = I don't think, "düşünmem" demek. "Sanmıyorum" için I don't think so.
+g: Evinle eski evini üç cümlede karşılaştır: This one is bigger than...
+
+== a2-07 | Yoldayım | Geç kalınca mesajlaşmak | telefon | Kate
+d: Arkadaşınla buluşacaktın, trafik kilit. Arıyorsun.
+h: Şu anda ne olduğunu anlatıp yeni bir saat verebilirsin.
+Kate> Hey, where are you? I'm at the café. = Selam, neredesin? Ben kafedeyim.
+Sen> I'm so sorry! I'm on my way. = Çok özür dilerim! Yoldayım.
+Kate> Are you driving? = Araba mı kullanıyorsun?
+Sen> No, I'm on the bus. We're not moving at all. = Hayır, otobüsteyim. Hiç ilerlemiyoruz.
+Kate> What's happening? = Ne oluyor?
+Sen> I think there was an accident. = Sanırım kaza olmuş.
+Kate> Oh no. How long will you be? = Eyvah. Ne kadar sürer gelmen?
+Sen> I'll be there in twenty minutes, I hope. = Yirmi dakikaya oradayım, umarım.
+Kate> Don't worry. I'm reading my book. = Merak etme. Kitabımı okuyorum.
+Sen> You're the best. Order me a tea, please! = Bir tanesin. Bana bir çay söyle, lütfen!
+s: Deniz neden geç kalıyor? | Trafik ilerlemiyor | Uyuyakalmış | Yanlış kafeye gitmiş
+k: I'm on ___. :: my way = Yoldayım. ;; the bus = Otobüsteyim. ;; the phone = Telefondayım. ;; a break = Moladayım.
+k: I'll be there in ___. :: twenty minutes = Yirmi dakikaya oradayım. ;; an hour = Bir saate oradayım. ;; a minute = Bir dakikaya oradayım. ;; a second = Hemen geliyorum.
+k: I'm ___ right now. :: reading = Şu an okuyorum. ;; working = Şu an çalışıyorum. ;; waiting for you = Şu an seni bekliyorum. ;; having lunch = Şu an öğle yemeği yiyorum.
+k: Don't ___. :: worry = Merak etme. ;; wait for me = Beni bekleme. ;; forget your keys = Anahtarlarını unutma. ;; be late = Geç kalma.
+k: Sorry ___. :: I'm late = Geç kaldım, kusura bakma. ;; about that = Onun için kusura bakma. ;; to bother you = Rahatsız ettiğim için kusura bakma. ;; for the wait = Beklettiğim için kusura bakma.
+i: "I'm late", "I was late" değil | Şu an gecikiyorsan I'm late ya da I'm running late. Otobüste, trende, uçakta için on; takside, arabada için in.
+r: Kate> Where are you? = Neredesin?
++ I'm on my way. = Yoldayım.
+- I'm in the way. = "Yolu kapatıyorum" demek. on my way.
+- I come now. = Şu an olan iş için I'm coming.
+r: Kate> How long will you be? = Ne kadar sürer?
++ I'll be there in ten minutes. = On dakikaya oradayım.
+- I'll be there after ten minutes. = "On dakikaya" in ten minutes olur.
+- I'm ten minutes long. = Boyunu söylemiş oldun!
+r: Kate> What are you doing? = Ne yapıyorsun?
++ I'm waiting for the bus. = Otobüs bekliyorum.
+- I wait the bus. = Şu an için I'm waiting, bir de for gerekir.
+- I'm waiting the bus. = wait hep for alır: waiting for the bus.
+g: Şu an çevrendeki insanların ne yaptığını söyle: She's reading. They're talking.
+
+== a2-08 | Nerelerdeydin? | Eski bir arkadaşla karşılaşmak | sokak | Tom
+d: Yıllardır görmediğin bir arkadaşınla yolda karşılaştın.
+h: Uzun zamandır neler yaptığını anlatabilirsin.
+Tom> Deniz? Is that you? I haven't seen you for years! = Deniz? Sen misin? Yıllardır görmedim seni!
+Sen> Tom! Wow, how have you been? = Tom! Vay, nasılsın, nasıl gidiyor?
+Tom> Really good. I got married last year. = Çok iyi. Geçen yıl evlendim.
+Sen> Congratulations! I've changed jobs twice since then. = Tebrikler! Ben o zamandan beri iki kere iş değiştirdim.
+Tom> Do you still play the guitar? = Hâlâ gitar çalıyor musun?
+Sen> Sometimes. I've never played in front of people, though. = Ara sıra. Ama hiç insanların önünde çalmadım.
+Tom> You should! Listen, have you had lunch yet? = Çalmalısın! Baksana, öğle yemeğini yedin mi?
+Sen> Not yet. Do you know a good place? = Daha yemedim. İyi bir yer biliyor musun?
+Tom> I've been to one near here. It's amazing. = Buralarda bir tanesine gitmiştim. Harika.
+Sen> Let's go, then. You have to tell me everything! = Hadi gidelim o zaman. Bana her şeyi anlatman lazım!
+s: Tom'un hayatında ne değişmiş? | Evlenmiş | İki kez iş değiştirmiş | Gitar almış
+k: I haven't ___ for years. :: seen you = Yıllardır seni görmedim. ;; been there = Yıllardır oraya gitmedim. ;; played = Yıllardır çalmadım. ;; eaten meat = Yıllardır et yemedim.
+k: Have you ___ yet? :: had lunch = Öğle yemeğini yedin mi? ;; finished = Bitirdin mi? ;; decided = Karar verdin mi? ;; met him = Onunla tanıştın mı?
+k: I've never ___. :: been to London = Londra'ya hiç gitmedim. ;; tried it = Hiç denemedim. ;; seen snow = Hiç kar görmedim. ;; heard of it = Hiç duymadım.
+k: I've already ___. :: eaten = Yemek yedim bile. ;; paid = Ödedim bile. ;; seen it = Onu zaten gördüm. ;; told you = Sana söyledim ya.
+k: Do you still ___? :: play the guitar = Hâlâ gitar çalıyor musun? ;; live there = Hâlâ orada mı oturuyorsun? ;; work here = Hâlâ burada mı çalışıyorsun? ;; have my number = Numaram hâlâ sende mi?
+i: Tarih yoksa have, tarih varsa düz geçmiş | "Londra'ya gittim" ne zaman olduğu belli değilse I've been to London. Tarih söylüyorsan I went to London last year.
+r: Tom> How have you been? = Nasıl gidiyor?
++ Really good, thanks. And you? = Çok iyi, sağ ol. Ya sen?
+- I've been to work. = Nereye gittiğini değil, nasıl olduğunu soruyor.
+- I have been thirty. = Yaşını sormuyor. Good, thanks yeter.
+r: Tom> Have you been to Italy? = İtalya'ya hiç gittin mi?
++ Yes, I went there last year. = Evet, geçen yıl gittim.
+- Yes, I have been there last year. = Tarih var, düz geçmiş gerekir: I went.
+- Yes, I go there. = Geçmiş gerekiyor: I went there.
+r: Tom> Have you had lunch yet? = Öğle yemeğini yedin mi?
++ Not yet. I'm starving! = Daha değil. Açlıktan ölüyorum!
+- I still didn't have. = Kısaca Not yet denir.
+- Already not. = "Henüz değil" Not yet olur.
+g: Hiç yapmadığın üç şey, yaptığın üç şey söyle: I've never... I've already...
+
+== a2-09 | Fişim var | Aldığını iade etmek | magaza | Emma
+d: Dün aldığın kulaklık çalışmıyor. Mağazaya geri getirdin.
+h: Bir ürünü iade edebilir, nedenini anlatabilirsin.
+Emma> Hi, how can I help? = Merhaba, nasıl yardımcı olabilirim?
+Sen> I bought these headphones yesterday, but they don't work. = Bu kulaklığı dün aldım ama çalışmıyor.
+Emma> Oh dear. What's wrong with them? = Hay aksi. Sorun ne?
+Sen> There's no sound on the left side. = Sol tarafta ses yok.
+Emma> Do you have the receipt? = Fişiniz var mı?
+Sen> Yes, it's here. Can I get a refund? = Evet, burada. Paramı geri alabilir miyim?
+Emma> Of course. Or would you like to exchange them? = Tabii ki. Ya da değiştirmek ister misiniz?
+Sen> I'd rather have my money back, please. = Paramı geri almayı tercih ederim, lütfen.
+Emma> No problem. It'll take three to five days. = Sorun değil. Üç ile beş gün sürer.
+Sen> That's fine. Thanks for your help. = Uygun. Yardımınız için teşekkürler.
+s: Deniz ne istiyor? | Parasını geri | Yeni bir kulaklık | Tamir edilmesini
+k: I bought ___ yesterday. :: this = Bunu dün aldım. ;; these headphones = Bu kulaklığı dün aldım. ;; a new phone = Dün yeni telefon aldım. ;; the wrong size = Dün yanlış beden almışım.
+k: What's wrong with ___? :: it = Bunun nesi var? ;; your phone = Telefonunun nesi var? ;; you = Neyin var? ;; that idea = O fikrin nesi kötü?
+k: Can I get ___? :: a refund = Paramı geri alabilir miyim? ;; a receipt = Fiş alabilir miyim? ;; a new one = Yenisini alabilir miyim? ;; some help = Biraz yardım alabilir miyim?
+k: I'd rather ___. :: have my money back = Paramı geri almayı tercih ederim. ;; stay home = Evde kalmayı tercih ederim. ;; walk = Yürümeyi tercih ederim. ;; not say = Söylememeyi tercih ederim.
+k: Thanks for ___. :: your help = Yardımın için teşekkürler. ;; waiting = Beklediğin için teşekkürler. ;; coming = Geldiğin için teşekkürler. ;; the coffee = Kahve için teşekkürler.
+i: "Bozuk" yerine doesn't work | Broken hem kırık hem bozuk demektir. Cihaz yalnızca çalışmıyorsa It doesn't work daha nettir.
+r: Emma> What's the problem? = Sorun nedir?
++ It doesn't turn on. = Açılmıyor.
+- It doesn't open. = Kapı ve kutu open olur, cihaz turn on.
+- It isn't turning. = "Dönmüyor" demek. Açılmak: turn on.
+r: Emma> Would you like to exchange it? = Değiştirmek ister misiniz?
++ No, I'd rather get a refund. = Hayır, paramı geri almayı tercih ederim.
+- No, I'd rather to get a refund. = rather'dan sonra to gelmez.
+- No, give my money. = Çok sert. I'd rather get a refund.
+r: Emma> Anything else I can do for you? = Yapabileceğim başka bir şey var mı?
++ No, that's everything. Thanks for your help. = Hayır, hepsi bu. Yardımınız için teşekkürler.
+- No, thanks for help me. = for'dan sonra helping me ya da your help.
+- No, you can't. = Soruyu yanlış cevapladın, biraz da kırıcı.
+g: Çalışmayan bir eşyanı anlat: I bought it last year. It doesn't turn on.
+
+== a2-10 | Yemeğe buyur | Misafirlik | ev | Maya
+d: Arkadaşının evine yemeğe geldin.
+h: İkramı kabul edip kibarca geri çevirebilir, övgü yapabilirsin.
+Maya> Come in, come in! You didn't have to bring anything. = Gel, gel! Bir şey getirmene gerek yoktu.
+Sen> It's just a small dessert. I made it myself. = Küçük bir tatlı sadece. Kendim yaptım.
+Maya> You're so sweet. Let me take your coat. = Çok tatlısın. Montunu alayım.
+Sen> Thanks. Something smells amazing! = Sağ ol. Bir şey harika kokuyor!
+Maya> It's lasagna. Help yourself to some salad. = Lazanya. Salatadan al, çekinme.
+Sen> This is delicious. How did you make it? = Bu çok lezzetli. Nasıl yaptın?
+Maya> It's easy. I'll send you the recipe. Would you like some more? = Kolay. Tarifini gönderirim. Biraz daha ister misin?
+Sen> No, thank you. I'm full. It was perfect. = Yok, teşekkür ederim. Doydum. Çok güzeldi.
+Maya> Tea or coffee, then? = Çay mı, kahve mi peki?
+Sen> Tea would be lovely. Can I help with the dishes? = Çay çok iyi olur. Bulaşıklara yardım edeyim mi?
+s: Deniz ne getirmiş? | Kendi yaptığı tatlıyı | Lazanya | Salata
+k: Something smells ___! :: amazing = Bir şey harika kokuyor! ;; good = Bir şey güzel kokuyor! ;; strange = Bir şey tuhaf kokuyor! ;; burnt = Bir şey yanık kokuyor!
+k: Would you like some more ___? :: salad = Biraz daha salata ister misin? ;; tea = Biraz daha çay ister misin? ;; rice = Biraz daha pilav ister misin? ;; time = Biraz daha zaman ister misin?
+k: No, thank you. I'm ___. :: full = Yok, teşekkür ederim. Doydum. ;; fine = Yok, teşekkür ederim. Böyle iyi. ;; driving = Yok, teşekkür ederim. Araba kullanıyorum. ;; okay for now = Yok, teşekkür ederim. Şimdilik iyi.
+k: You didn't have to ___. :: bring anything = Bir şey getirmene gerek yoktu. ;; wait = Beklemene gerek yoktu. ;; pay = Ödemene gerek yoktu. ;; do that = Bunu yapmana gerek yoktu.
+k: Can I help with ___? :: the dishes = Bulaşıklara yardım edeyim mi? ;; dinner = Yemeğe yardım edeyim mi? ;; anything = Yardım edebileceğim bir şey var mı? ;; your bags = Çantalarını taşımana yardım edeyim mi?
+i: "Eline sağlık" ve "geçmiş olsun" çevrilmez | Birebir karşılıkları yok. Yemek için This is delicious, hasta için I hope you feel better soon denir. Niyeti çevir, sözcüğü değil.
+r: Maya> Would you like some more? = Biraz daha ister misin?
++ No, thank you. I'm full. = Yok, teşekkür ederim. Doydum.
+- No, I'm fed up. = "Bıktım" demek! Doydum: I'm full.
+- No, I don't like. = "Beğenmiyorum" gibi duyulur. I'm full de.
+r: Maya> I hope you like it. = Umarım beğenirsin.
++ This is delicious! = Bu çok lezzetli!
+- Health to your hands! = Türkçe kalıp çevrilince anlaşılmaz. This is delicious de.
+- I liked my food. = Senin yemeğin değil. This is delicious.
+r: Maya> Let me take your coat. = Montunu alayım.
++ Oh, thank you. = Ah, teşekkür ederim.
+- No, it's mine. = Çalmıyor, asacak!
+- Yes, take it. = Emir gibi oldu. Thank you yeter.
+g: Bugün yediğin bir yemeği öv, sonra ikinci tabağı kibarca geri çevir.

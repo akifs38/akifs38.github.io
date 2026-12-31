@@ -1,0 +1,204 @@
+== c1-01 | Şehir mi, kasaba mı? | Görüşü inceltmek | kafe | Emma
+d: Arkadaşın büyük şehirden taşınmayı düşünüyor. Konuyu enine boyuna tartışıyorsunuz.
+h: Görüşünü yumuşatarak, ayrım yaparak savunabilirsin.
+Emma> I'm this close to leaving the city for good. = Şehri temelli bırakmama şu kadarcık kaldı.
+Sen> I can see the appeal, but aren't you romanticizing it a little? = Çekiciliğini anlıyorum ama biraz gözünde büyütmüyor musun?
+Emma> Maybe. It's not so much the quiet that I want as the time. = Belki. İstediğim sessizlikten çok zaman.
+Sen> That's an interesting distinction. You'd certainly save hours of commuting. = İlginç bir ayrım. Yolda geçen saatleri kesinlikle kazanırsın.
+Emma> And yet I'm worried I'd be bored within a month. = Yine de bir ayda sıkılmaktan korkuyorum.
+Sen> To some extent, that's down to you. Boredom isn't necessarily a bad thing. = Bir ölçüde bu sana bağlı. Sıkılmak illa kötü bir şey değil.
+Emma> Spoken like someone who's never lived in a village. = Hiç köyde yaşamamış biri gibi konuştun.
+Sen> Touché. All I'm saying is, try it for a season before you sell anything. = Haklısın, sustum. Demek istediğim, bir şey satmadan önce bir mevsim dene.
+Emma> That's annoyingly sensible. = Sinir bozucu derecede mantıklı.
+s: Emma'nın asıl istediği ne? | Zaman | Sessizlik | Ucuz bir ev
+k: It's not so much ___ as the time. :: the money = Mesele paradan çok zaman. ;; the distance = Mesele mesafeden çok zaman. ;; the work itself = Mesele işin kendisinden çok zaman. ;; the noise = Mesele gürültüden çok zaman.
+k: To some extent, ___. :: that's down to you = Bir ölçüde bu sana bağlı. ;; we're all responsible = Bir ölçüde hepimiz sorumluyuz. ;; it's true = Bir ölçüde doğru. ;; it was luck = Bir ölçüde şanstı.
+k: That isn't necessarily ___. :: a bad thing = Bu illa kötü bir şey değil. ;; true = Bu illa doğru değil. ;; the case = Durum illa böyle değil. ;; my fault = Bu illa benim suçum değil.
+k: All I'm saying is, ___. :: try it first = Demek istediğim, önce bir dene. ;; be careful = Demek istediğim, dikkatli ol. ;; we need a plan = Demek istediğim, bize bir plan lazım. ;; don't rush = Demek istediğim, acele etme.
+k: I can see ___, but I'm not convinced. :: the appeal = Çekiciliğini anlıyorum ama ikna olmadım. ;; the logic = Mantığını anlıyorum ama ikna olmadım. ;; why you'd say that = Neden öyle dediğini anlıyorum ama ikna olmadım. ;; both sides = İki tarafı da anlıyorum ama ikna olmadım.
+i: Keskin cümleyi yontmak | "Yanlış" yerine That isn't necessarily true. "Hep öyle" yerine To some extent. İleri düzeyde farkı yaratan, bilgi kadar bu ince ayardır.
+r: Emma> City people are just unhappy. = Şehirliler düpedüz mutsuz.
++ That isn't necessarily true. It depends on the person. = Bu illa doğru değil. Kişiye bağlı.
+- That isn't necessary true. = necessary "gerekli", necessarily "illa" demek.
+- No, that's a lie. = Yalan demek suçlamadır. Yumuşat.
+r: Emma> So you think I shouldn't go? = Yani gitmemeliyim mi diyorsun?
++ Not quite. All I'm saying is, don't burn your bridges. = Tam öyle değil. Diyorum ki köprüleri yakma.
+- Yes, don't go. = Senin söylediğin bu değildi. Not quite ile düzelt.
+- I didn't mean like this. = That's not what I meant ya da Not quite.
+r: Emma> What matters most to you? = Senin için en önemlisi ne?
++ It's not so much the place as the people. = Yerden çok insanlar.
+- It's not much the place, it's people. = Kalıp: not so much A as B.
+- The most matter is people. = What matters most is people.
+g: Keskin bir görüşünü yaz, sonra to some extent ve not necessarily ile yumuşat.
+
+== c1-02 | Zor bir konuşma | Kırmadan eleştirmek | ofis | Tom
+d: Ekibindeki Tom'un sunumu zayıftı. Ona söylemen gerekiyor.
+h: Olumsuz geri bildirimi açık, saygılı ve işe yarar biçimde verebilirsin.
+Sen> Thanks for making time. I wanted to talk about yesterday's presentation. = Zaman ayırdığın için sağ ol. Dünkü sunumu konuşmak istedim.
+Tom> I had a feeling you might. It was a disaster, wasn't it? = Tahmin etmiştim. Felaketti, değil mi?
+Sen> I wouldn't go that far. Your research was solid. = O kadar da değil. Araştırman sağlamdı.
+Tom> But? = Ama?
+Sen> But the main message got lost. By slide ten, people had stopped following. = Ama ana mesaj kayboldu. Onuncu slaytta insanlar takibi bırakmıştı.
+Tom> I tend to put everything in, just in case. = Ne olur ne olmaz diye her şeyi koyuyorum.
+Sen> I get that. What would happen if you only had three slides? = Anlıyorum. Sadece üç slaytın olsa ne olurdu?
+Tom> I'd have to decide what actually matters. = Gerçekten neyin önemli olduğuna karar vermem gerekirdi.
+Sen> Exactly. How about we go through the next one together beforehand? = Aynen. Bir sonrakinin üstünden önceden birlikte geçsek?
+Tom> I'd appreciate that. Thanks for being straight with me. = Çok sevinirim. Açık konuştuğun için sağ ol.
+s: Sunumun asıl sorunu neymiş? | Ana mesaj kaybolmuş | Araştırma zayıfmış | Çok kısaymış
+k: I wouldn't go that far, but ___. :: it needs work = O kadar da değil ama üstünde çalışmak lazım. ;; I was disappointed = O kadar da değil ama hayal kırıklığına uğradım. ;; it's a risk = O kadar da değil ama bir risk. ;; he has a point = O kadar da değil ama haklı bir yanı var.
+k: How about we ___ beforehand? :: go through it together = Önceden birlikte üstünden geçsek? ;; have a quick call = Önceden kısaca telefonda konuşsak? ;; agree on the goals = Önceden hedeflerde anlaşsak? ;; test it = Önceden denesek?
+k: I'd appreciate it if ___. :: you told me first = Önce bana söylersen sevinirim. ;; you kept this quiet = Bunu aramızda tutarsan sevinirim. ;; we started on time = Zamanında başlarsak sevinirim. ;; you could be specific = Daha somut konuşursan sevinirim.
+k: I had a feeling ___. :: you might say that = Bunu diyeceğini tahmin etmiştim. ;; something was wrong = Bir terslik olduğunu sezmiştim. ;; we'd meet again = Yine karşılaşacağımızı sezmiştim. ;; he wouldn't come = Gelmeyeceğini tahmin etmiştim.
+k: By ___, people had stopped following. :: slide ten = Onuncu slaytta insanlar takibi bırakmıştı. ;; the end of the hour = Saat dolduğunda insanlar takibi bırakmıştı. ;; that point = O noktada insanlar takibi bırakmıştı. ;; the third speaker = Üçüncü konuşmacıda insanlar takibi bırakmıştı.
+i: Kişiyi değil işi konuş | "You were confusing" kişiyi hedef alır. "The main message got lost" işi anlatır. Sonra soruyla çözümü ona buldur.
+r: Tom> Be honest. Was it terrible? = Dürüst ol. Berbat mıydı?
++ I wouldn't go that far, but the ending needs work. = O kadar da değil ama sonu üstünde çalışmak lazım.
+- Yes, it was terrible. = Dürüst ama yıkıcı. Neyin düzeleceğini söyle.
+- No, it was perfect. = Yalan işe yaramaz, güveni de zedeler.
+r: Tom> What should I do differently? = Neyi farklı yapmalıyım?
++ What would happen if you started with the result? = Sonuçla başlasan ne olurdu?
+- Everything. = Yıkıcı ve belirsiz. Tek bir somut öneri ver.
+- You must to start with result. = must'tan sonra to yok; soruyla önermek daha iyi.
+r: Tom> Thanks for being straight with me. = Açık konuştuğun için sağ ol.
++ Of course. I'd want the same from you. = Tabii ki. Ben de senden aynısını isterdim.
+- I'm always straight. = Bu bağlamda tuhaf kaçar. Of course de.
+- No problem, you're bad but okay. = Bütün konuşmayı bozdun.
+g: Birine vereceğin bir eleştiriyi üç cümlede kur: iyi yan, sorun, soru.
+
+== c1-03 | Satır arası | İma ve üstü kapalı söz | ofis | James
+d: İngiliz iş arkadaşın bir şey söylüyor ama başka bir şey kastediyor.
+h: Kibar görünen sözün altındaki gerçek anlamı yakalayabilirsin.
+James> I read your proposal. It's quite interesting. = Teklifini okudum. Oldukça ilginç.
+Sen> Quite interesting? That doesn't sound entirely positive. = Oldukça ilginç mi? Bu pek olumlu gelmedi.
+James> Well, I have one or two minor concerns. = Şey, bir iki ufak çekincem var.
+Sen> When you say "minor", how minor do you mean? = "Ufak" derken ne kadar ufak?
+James> You might want to have another look at the budget. = Bütçeye bir daha baksan iyi olur.
+Sen> I take it that means the numbers are wrong. = Bundan rakamların yanlış olduğunu anlıyorum.
+James> I'd say they're a touch optimistic. = Biraz iyimser diyelim.
+Sen> Right. So I should start over, basically. = Anladım. Yani baştan başlamalıyım.
+James> I couldn't have put it better myself. = Ben de bundan iyi ifade edemezdim.
+Sen> You know, you could have just said so! = Biliyor musun, düpedüz söyleyebilirdin!
+s: James aslında ne diyor? | Bütçe yanlış, yeniden yap | Teklifi beğendim | Küçük bir yazım hatası var
+k: You might want to ___. :: check the budget = Bütçeye bir baksan iyi olur. ;; sit down = Otursan iyi olur. ;; rethink that = Onu yeniden düşünsen iyi olur. ;; call ahead = Önceden arasan iyi olur.
+k: I take it ___. :: you're not happy = Anlaşılan memnun değilsin. ;; that means no = Anlaşılan bu hayır demek. ;; you've met = Anlaşılan tanışıyorsunuz. ;; the meeting's off = Anlaşılan toplantı iptal.
+k: When you say ___, what do you mean? :: soon = "Yakında" derken ne demek istiyorsun? ;; minor = "Ufak" derken ne demek istiyorsun? ;; we = "Biz" derken kimi kastediyorsun? ;; expensive = "Pahalı" derken ne demek istiyorsun?
+k: I'd say ___. :: they're a touch optimistic = Biraz iyimserler derim. ;; about fifty = Elli civarı derim. ;; it went well = İyi geçti derim. ;; we're nearly there = Neredeyse vardık derim.
+k: That doesn't sound entirely ___. :: positive = Bu pek olumlu gelmedi. ;; fair = Bu pek adil gelmedi. ;; convincing = Bu pek inandırıcı gelmedi. ;; safe = Bu pek güvenli gelmedi.
+i: Az söyleyip çok anlatmak | İngiliz İngilizcesinde quite interesting tonuna göre "ikna olmadım", a few minor points "ciddi değişiklik lazım" anlamına gelebilir. Sözcüğe değil, eksik coşkuya kulak ver.
+r: James> With respect, I see it slightly differently. = Saygı duyuyorum ama biraz farklı görüyorum.
++ I take it you disagree. What would you change? = Anlaşılan katılmıyorsun. Neyi değiştirirdin?
+- Great, so we agree. = Tam tersi! With respect bir itirazın başlangıcıdır.
+- Thank you for your respect. = Saygısını sunmuyor, itiraz ediyor.
+r: James> It's not bad at all. = Hiç fena değil.
++ Coming from you, that's high praise! = Senden gelince bu büyük övgü!
+- So it's bad? = Not bad at all bu tonda övgüdür.
+- Why bad? = Olumsuzluk övgüyü taşıyor: "gayet iyi".
+r: James> I'll bear it in mind. = Aklımda tutarım.
++ That sounds like a no. Am I right? = Bu hayır gibi geldi. Doğru mu?
+- Great, when do we start? = I'll bear it in mind bazen kibar bir hayırdır.
+- What bear? = Bear in mind "akılda tutmak" demek, ayı değil.
+g: Üç sert cümleyi İngiliz usulü yumuşat: It's wrong. I don't like it. Do it again.
+
+== c1-04 | İki dakikan var | Bir fikri kabul ettirmek | ofis | Grace
+d: Müdüre kısaltılmış toplantı fikrini satman gerekiyor. İki dakikan var.
+h: Fikrini sorunla açıp itirazı karşılayarak ikna edebilirsin.
+Grace> You've got two minutes. Go. = İki dakikan var. Başla.
+Sen> Right. Last month, we spent four hundred hours in meetings. = Tamam. Geçen ay toplantılarda dört yüz saat harcadık.
+Grace> Four hundred? That can't be right. = Dört yüz mü? Doğru olamaz.
+Sen> I was as surprised as you are. What if we cut every meeting in half? = Ben de senin kadar şaşırdım. Bütün toplantıları yarıya indirsek?
+Grace> People would just rush through everything. = Herkes her şeyi aceleye getirir.
+Sen> That's a legitimate concern, which is why I'd suggest a trial with one team. = Haklı bir endişe, zaten bu yüzden tek ekiple deneme öneriyorum.
+Grace> And how would we know whether it's working? = İşe yaradığını nasıl anlarız?
+Sen> We'd track two things: decisions made and hours saved. = İki şeyi izleriz: alınan karar ve kazanılan saat.
+Grace> And if it fails? = Ya olmazsa?
+Sen> Then we've lost a month. If it works, we gain fifty hours a week. = O zaman bir ay kaybederiz. Tutarsa haftada elli saat kazanırız.
+Grace> You had me at fifty hours. = Elli saat deyince beni ikna ettin.
+s: Deniz ne öneriyor? | Tek ekiple bir aylık deneme | Toplantıları kaldırmayı | Yeni eleman almayı
+k: That's a legitimate concern, which is why ___. :: I suggest a trial = Haklı bir endişe, zaten bu yüzden deneme öneriyorum. ;; we have a backup = Haklı bir endişe, zaten bu yüzden yedeğimiz var. ;; we started early = Haklı bir endişe, zaten bu yüzden erken başladık. ;; I called you first = Haklı bir endişe, zaten bu yüzden önce seni aradım.
+k: What if we ___? :: cut it in half = Yarıya indirsek? ;; started from scratch = Sıfırdan başlasak? ;; asked the customers = Müşterilere sorsak? ;; did nothing = Hiçbir şey yapmasak?
+k: How would we know whether ___? :: it's working = İşe yaradığını nasıl anlarız? ;; they're serious = Ciddi olduklarını nasıl anlarız? ;; it's worth it = Buna değdiğini nasıl anlarız? ;; people like it = İnsanların beğendiğini nasıl anlarız?
+k: Either way, ___. :: we learn something = Her iki durumda da bir şey öğreniriz. ;; you need to decide = Her iki durumda da karar vermen lazım. ;; it won't be easy = Her iki durumda da kolay olmayacak. ;; I'll support you = Her iki durumda da seni desteklerim.
+k: I was as ___ as you are. :: surprised = Ben de senin kadar şaşırdım. ;; worried = Ben de senin kadar endişeliydim. ;; skeptical = Ben de senin kadar şüpheciydim. ;; tired = Ben de senin kadar yorgundum.
+i: Sorunla aç, küçük iste | Çözümle başlarsan itiraz gelir. Önce rakamla sorunu göster, sonra küçük ve geri alınabilir bir adım iste: a trial with one team.
+r: Grace> It's too risky. = Çok riskli.
++ That's a fair concern, which is why I'd start small. = Haklı bir endişe, o yüzden küçük başlardım.
+- No risk, no gain. = Endişeyi küçümsedin. Önce kabul et, sonra cevapla.
+- It's not risk. = It's not risky; ama itirazı doğrudan reddetme.
+r: Grace> We tried that before. = Bunu daha önce denedik.
++ What do you think went wrong last time? = Sence geçen sefer ne ters gitti?
+- This time is different. = Herkes öyle der. Farkı sorarak bul.
+- When did you tried? = did'den sonra yalın: When did you try?
+r: Grace> What do you need from me? = Benden ne istiyorsun?
++ Just your approval for a one-month trial. = Sadece bir aylık deneme için onayını.
+- Everything. = Büyük istek küçük evetleri kaçırır.
+- I need you approve. = I need you to approve it ya da your approval.
+g: Bir fikrini 60 saniyede sat: sorun, küçük öneri, ölçü.
+
+== c1-05 | Sana bir şey anlatayım | Renkli anlatım ve deyim | lokanta | Ryan
+d: Sofrada herkese ev değiştirme maceranı anlatıyorsun.
+h: Deyim ve tempo kullanarak dinleyeni sürükleyen bir hikâye anlatabilirsin.
+Ryan> You look exhausted. Rough week? = Bitkin görünüyorsun. Zor hafta mıydı?
+Sen> You have no idea. We moved house, and everything that could go wrong did. = Bilemezsin. Ev taşıdık, ters gidebilecek her şey ters gitti.
+Ryan> Oh, this is going to be good. Go on. = Bu güzel olacak. Devam et.
+Sen> So there we were, sofa stuck in the stairwell, when the elevator broke down. = Kanepe merdivende sıkışmış, biz öylece duruyoruz, asansör bozuldu.
+Ryan> You're making this up. = Uyduruyorsun.
+Sen> I swear I'm not. And to top it all off, it started pouring. = Yemin ederim uydurmuyorum. Üstüne üstlük bardaktan boşanırcasına yağmur başladı.
+Ryan> How on earth did you get the sofa out? = Kanepeyi Allah aşkına nasıl çıkardınız?
+Sen> We didn't. Long story short, our neighbor now has a very nice sofa. = Çıkaramadık. Uzun lafın kısası, komşumuzun artık çok güzel bir kanepesi var.
+Ryan> That's hilarious. Well, look on the bright side. = Çok komik. Yine de iyi yanından bak.
+Sen> Yeah, there's less to carry next time! = Evet, bir dahaki sefere taşınacak şey daha az!
+s: Kanepeye ne oldu? | Komşuda kaldı | Yağmurda çürüdü | Asansörde parçalandı
+k: To top it all off, ___. :: it started raining = Üstüne üstlük yağmur başladı. ;; I lost my phone = Üstüne üstlük telefonumu kaybettim. ;; my boss called = Üstüne üstlük patronum aradı. ;; the car broke down = Üstüne üstlük araba bozuldu.
+k: Long story short, ___. :: we got married = Uzun lafın kısası evlendik. ;; I'm unemployed = Uzun lafın kısası işsizim. ;; nobody was hurt = Uzun lafın kısası kimseye bir şey olmadı. ;; never trust a cheap tent = Uzun lafın kısası ucuz çadıra güvenme.
+k: So there I was, ___. :: standing in the rain = Öylece yağmurda duruyorum. ;; talking to the wrong person = Öylece yanlış kişiyle konuşuyorum. ;; with no money = Öylece beş parasız kalmışım. ;; completely lost = Öylece kaybolmuşum.
+k: How on earth ___? :: did you do that = Bunu Allah aşkına nasıl yaptın? ;; did he find out = Allah aşkına nasıl öğrendi? ;; do you stay so calm = Allah aşkına nasıl bu kadar sakin kalıyorsun? ;; is that possible = Bu Allah aşkına nasıl mümkün olur?
+k: Look on the bright side, ___. :: it could be worse = İyi yanından bak, daha kötüsü olabilirdi. ;; you learned something = İyi yanından bak, bir şey öğrendin. ;; it's nearly Friday = İyi yanından bak, neredeyse cuma. ;; at least it's free = İyi yanından bak, en azından bedava.
+i: Hikâyenin dört direği | So there I was (sahne), when (olay), to top it all off (tırmanış), long story short (sonuç). Bu dört kalıp herhangi bir anıyı hikâyeye çevirir.
+r: Ryan> So what happened next? = Eee, sonra ne oldu?
++ To top it all off, the power went out. = Üstüne üstlük elektrik kesildi.
+- On top of, power finished. = to top it all off; elektrik goes out.
+- Nothing. The end. = Merakı söndürdün. Tırmanışı kur.
+r: Ryan> You're making this up. = Uyduruyorsun.
++ I swear, I have photos! = Yemin ederim, fotoğrafları var!
+- Yes, I make up every day. = make up burada "uydurmak".
+- I don't do makeup. = Ha ha, ama makyajdan söz etmiyor.
+r: Ryan> And in the end? = Peki sonunda?
++ Long story short, we got a refund. = Uzun lafın kısası paramızı geri aldık.
+- Long story is short. = Kalıp: Long story short.
+- In the end, it was end. = Sonucu söyle.
+g: Bir aksiliğini dört direkle anlat, 60 saniyeyi geçme.
+
+== c1-06 | Herkes aynı anda konuşuyor | Tartışma yönetmek | ofis | Maya, James
+d: Gergin bir toplantıyı sen yönetiyorsun. İki kişi atışıyor.
+h: Söz dağıtabilir, konuyu toparlayabilir, orta yol bulabilirsin.
+Maya> We can't launch in May. It's simply not realistic. = Mayısta çıkamayız. Düpedüz gerçekçi değil.
+Sen> Hold that thought, Maya. James, you were about to say something? = O düşünceyi aklında tut Maya. James, bir şey diyecektin?
+James> We promised the client May. End of story. = Müşteriye mayıs dedik. Konu kapandı.
+Sen> So if I've understood correctly, one of you is worried about quality, and the other about trust. = Doğru anladıysam biriniz kalite için, öbürünüz güven için endişeli.
+Maya> Well, yes. When you put it like that. = Şey, evet. Böyle söyleyince.
+Sen> Is there a version of this where we get both? = İkisini birden sağladığımız bir yolu var mı bunun?
+James> We could launch the basic version in May. = Mayısta temel sürümü çıkarabiliriz.
+Maya> And add the rest in July. I could live with that. = Gerisini de temmuzda ekleriz. Buna razı olurum.
+Sen> Great. Before we move on, does anyone have any objections? = Harika. Devam etmeden önce itirazı olan var mı?
+James> None from me. = Benden yok.
+Sen> Then let's sum up who's doing what. = O zaman kim ne yapıyor, toparlayalım.
+s: Nasıl uzlaştılar? | Mayısta temel sürüm, temmuzda gerisi | Her şey temmuzda | Mayısta tamamı
+k: If I've understood correctly, ___. :: you're worried about cost = Doğru anladıysam maliyet için endişelisin. ;; we have two options = Doğru anladıysam iki seçeneğimiz var. ;; nobody has tested it = Doğru anladıysam kimse denememiş. ;; that's a no = Doğru anladıysam bu bir hayır.
+k: You were about to ___? :: say something = Bir şey mi diyecektin? ;; leave = Çıkmak üzere miydin? ;; make a point = Bir noktaya mı değinecektin? ;; call him = Onu aramak üzere miydin?
+k: I could live with ___. :: that = Buna razı olurum. ;; a short delay = Kısa bir gecikmeye razı olurum. ;; the color = Rengine razı olurum. ;; either option = İki seçeneğe de razı olurum.
+k: Before we move on, ___. :: any objections? = Devam etmeden önce, itirazı olan? ;; let me check one thing = Devam etmeden önce bir şeye bakayım. ;; I'd like to hear from Tom = Devam etmeden önce Tom'u dinlemek isterim. ;; is everyone clear? = Devam etmeden önce, herkes anladı mı?
+k: Let's ___. :: sum up = Toparlayalım. ;; park that for now = Onu şimdilik kenara koyalım. ;; come back to this later = Buna sonra dönelim. ;; agree to disagree = Farklı düşündüğümüzü kabul edelim.
+i: Sözü al, sözü ver | Hold that thought sözü kesmenin en kibar yolu; düşüncesini değerli bulduğunu da söylersin. Sonra mutlaka ona dön.
+r: Maya> This is a waste of time! = Bu zaman kaybı!
++ I hear you. What would make it useful? = Seni anlıyorum. Ne olsa işe yarar?
+- Calm down. = Kimse "sakin ol" denince sakinleşmez.
+- You're wasting it. = Suçu geri attın, gerginlik artar.
+r: James> And another thing, the budget is a joke. = Bir de şu var, bütçe şaka gibi.
++ Let's park that for now and finish the date first. = Onu şimdilik kenara koyalım, önce tarihi bitirelim.
+- Where can we park? = Park burada "sonraya bırakmak".
+- It's not funny. = Joke burada "ciddiye alınmaz" demek.
+r: Maya> I suppose I could live with that. = Sanırım buna razı olurum.
++ Good. So we agree on the first of May. = Güzel. O zaman bir Mayıs'ta anlaştık.
+- Where will you live? = "Razı olmak" demek, oturmak değil.
+- You must be happy. = Zorlama. Kabulü alıp sonuca bağla.
+g: İki arkadaşının anlaşamadığı bir konuyu If I've understood correctly ile özetle.

@@ -1,0 +1,543 @@
+== m1-01 | Fabrikada ilk gün | Kendini ve işini tanıtmak | fabrika | Kate
+d: Yeni fabrikada ilk günün. Bakım sorumlusuyla tanışıyorsun.
+h: Mesleğini, uzmanlığını ve sorumluluğunu söyleyebilirsin.
+Kate> Hi, you must be the new engineer. I'm Kate, from maintenance. = Merhaba, yeni mühendis siz olmalısınız. Ben Kate, bakımdan.
+Sen> Nice to meet you, Kate. I'm Deniz. I'm an automation engineer. = Memnun oldum Kate. Ben Deniz. Otomasyon mühendisiyim.
+Kate> Great, we need one! What did you do before? = Harika, bize lazımdı! Daha önce ne yapıyordunuz?
+Sen> I worked for a packaging company. I programmed PLCs. = Bir ambalaj firmasında çalıştım. PLC programladım.
+Kate> Perfect. You'll be responsible for line two. = Çok iyi. İkinci hattan siz sorumlu olacaksınız.
+Sen> Okay. Who do I report to? = Tamam. Kime bağlıyım?
+Kate> To James, the plant manager. His office is upstairs. = Fabrika müdürü James'e. Odası yukarıda.
+Sen> And who's in charge of the electrical team? = Elektrik ekibinin başında kim var?
+Kate> That's me too. Come on, I'll show you around. = O da benim. Gelin, etrafı gezdireyim.
+s: Deniz neyden sorumlu olacak? | İkinci hattan | Elektrik ekibinden | Ambalajdan
+k: I'm ___ engineer. :: an automation = Otomasyon mühendisiyim. ;; a mechanical = Makine mühendisiyim. ;; an electrical = Elektrik mühendisiyim. ;; a maintenance = Bakım mühendisiyim.
+k: I'm responsible for ___. :: line two = İkinci hattan sorumluyum. ;; safety = İş güvenliğinden sorumluyum. ;; the control system = Kontrol sisteminden sorumluyum. ;; this project = Bu projeden sorumluyum.
+k: I work for ___. :: a packaging company = Bir ambalaj firmasında çalışıyorum. ;; a car manufacturer = Bir otomobil üreticisinde çalışıyorum. ;; myself = Kendi işimi yapıyorum. ;; the same company as you = Seninle aynı firmada çalışıyorum.
+k: Who's in charge of ___? :: the electrical team = Elektrik ekibinin başında kim var? ;; this machine = Bu makinenin başında kim var? ;; quality = Kalitenin başında kim var? ;; the night shift = Gece vardiyasının başında kim var?
+k: I programmed ___. :: PLCs = PLC programladım. ;; the robot = Robotu programladım. ;; three machines = Üç makine programladım. ;; it myself = Kendim programladım.
+i: Work for, work in, work on | work for a company (kimin yanında), work in maintenance (hangi bölümde), work on a project (neyin üzerinde). Türkçede üçü de "-de çalışmak".
+r: Kate> So what's your job here? = Buradaki işiniz ne?
++ I'm responsible for the control system. = Kontrol sisteminden sorumluyum.
+- I'm responsible of the control system. = responsible for denir.
+- My job is engineer. = I'm an engineer. Burada görevini soruyor.
+r: Kate> Who do you work for? = Kimin yanında çalışıyorsunuz?
++ I work for a packaging company. = Bir ambalaj firmasında çalışıyorum.
+- I work for money. = Şaka olur ama firma adını soruyor.
+- I work to a company. = work for a company.
+r: Kate> Have you worked with robots? = Robotlarla çalıştınız mı?
++ Yes, I programmed two robots last year. = Evet, geçen yıl iki robot programladım.
+- Yes, I program two robot last year. = Geçmiş: programmed; çoğul: robots.
+- Yes, I'm a robot. = Umarım değilsindir!
+g: Kendini 15 saniyede tanıt: I'm a ... engineer. I work for... I'm responsible for...
+
+== m1-02 | Kaç bar, kaç volt? | Sayı, birim ve ölçü | fabrika | Tom
+d: Kompresörün etiketindeki değerleri telsizle okuyorsun.
+h: Ondalık sayıları, birimleri ve aralıkları doğru okuyup anlayabilirsin.
+Tom> What does the gauge say? = Gösterge ne diyor?
+Sen> It says six point five bar. = Altı virgül beş bar diyor.
+Tom> That's a bit high. The limit is six. = Biraz yüksek. Sınır altı.
+Sen> And the motor is running at fourteen fifty RPM. = Motor da dakikada bin dört yüz elli devirle dönüyor.
+Tom> Good. What's the temperature? = İyi. Sıcaklık kaç?
+Sen> About eighty degrees Celsius. = Yaklaşık seksen santigrat derece.
+Tom> And the voltage at the panel? = Panodaki gerilim?
+Sen> Three hundred and ninety-eight volts. = Üç yüz doksan sekiz volt.
+Tom> Okay. Reduce the pressure to five point eight. = Tamam. Basıncı beş virgül sekize düşür.
+Sen> Reducing to five point eight. Done. = Beş virgül sekize düşürüyorum. Tamam.
+s: Sorun olan değer hangisi? | Basınç | Sıcaklık | Gerilim
+k: The ___ is too high. :: pressure = Basınç çok yüksek. ;; temperature = Sıcaklık çok yüksek. ;; speed = Hız çok yüksek. ;; current = Akım çok yüksek.
+k: Reduce the pressure ___. :: to five point eight = Basıncı beş virgül sekize düşür. ;; by ten percent = Basıncı yüzde on düşür. ;; slowly = Basıncı yavaşça düşür. ;; before you open the valve = Vanayı açmadan önce basıncı düşür.
+k: It's running at ___. :: fourteen fifty RPM = Dakikada bin dört yüz elli devirle dönüyor. ;; full speed = Tam hızda çalışıyor. ;; half load = Yarım yükte çalışıyor. ;; eighty percent = Yüzde seksende çalışıyor.
+k: It's ___ long. :: two meters = İki metre uzunluğunda. ;; thirty millimeters = Otuz milimetre uzunluğunda. ;; about half a meter = Yaklaşık yarım metre uzunluğunda. ;; three point two meters = Üç virgül iki metre uzunluğunda.
+k: What's the ___? :: temperature = Sıcaklık kaç? ;; voltage = Gerilim kaç? ;; flow rate = Debi kaç? ;; part number = Parça numarası ne?
+i: Virgül değil point | 6,5 İngilizcede 6.5 yazılır, six point five okunur. Virgülden sonrası rakam rakam söylenir: 3.25 three point two five.
+r: Tom> What's the reading? = Okuduğun değer kaç?
++ It's four point seven bar. = Dört virgül yedi bar.
+- It's four comma seven bar. = Ondalık için point denir.
+- It's reading good. = Sayıyı soruyor.
+r: Tom> Reduce it by ten percent. = Yüzde on düşür.
++ By ten percent. Okay. = Yüzde on. Tamam.
+- To ten percent. Okay. = to ten percent "yüzde ona düşür", by ten percent "yüzde on düşür" demek. Büyük fark!
+- Ten percent reduce is okay. = Tekrar ederken sayıyı ve by'ı koru.
+r: Tom> How long is the cable? = Kablo ne uzunlukta?
++ It's twelve meters long. = On iki metre uzunluğunda.
+- It's long twelve meters. = Sıra: sayı, birim, long.
+- It takes twelve minutes. = Süre değil uzunluk soruyor.
+g: Evindeki üç etiketten değer oku: 220 V, 1.5 kW, 50 Hz.
+
+== m1-03 | Hangi parça bu? | Parça tarif etmek | depo | Maya
+d: Depodan yedek parça istiyorsun ama parça numarasını bilmiyorsun.
+h: Bir parçayı biçimi, malzemesi ve göreviyle anlatabilirsin.
+Maya> Spare parts. What do you need? = Yedek parça. Ne lazım?
+Sen> I need a part for the conveyor, but I don't know the name. = Konveyör için bir parça lazım ama adını bilmiyorum.
+Maya> Okay. What does it look like? = Tamam. Neye benziyor?
+Sen> It's round, and it's made of steel. = Yuvarlak, çelikten yapılmış.
+Maya> How big is it? = Ne büyüklükte?
+Sen> About forty millimeters wide, with a hole in the middle. = Kırk milimetre kadar genişliğinde, ortası delik.
+Maya> What's it used for? = Ne işe yarıyor?
+Sen> It's used for holding the shaft. It lets it turn. = Mili tutmaya yarıyor. Dönmesini sağlıyor.
+Maya> Ah, a bearing! Is there a number on the old one? = Ha, rulman! Eskisinin üstünde numara var mı?
+Sen> Yes, six two zero four. = Evet, altı iki sıfır dört.
+s: Deniz ne arıyor? | Rulman | Vida | Kayış
+k: It's made of ___. :: steel = Çelikten yapılmış. ;; plastic = Plastikten yapılmış. ;; rubber = Kauçuktan yapılmış. ;; copper = Bakırdan yapılmış.
+k: It's used for ___. :: holding the shaft = Mili tutmaya yarar. ;; measuring pressure = Basınç ölçmeye yarar. ;; cutting metal = Metal kesmeye yarar. ;; lifting heavy parts = Ağır parçaları kaldırmaya yarar.
+k: It looks like ___. :: a ring = Halkaya benziyor. ;; a small box = Küçük bir kutuya benziyor. ;; the letter T = T harfine benziyor. ;; this one = Buna benziyor.
+k: I need ___ for the conveyor. :: a new bearing = Konveyör için yeni rulman lazım. ;; a belt = Konveyör için kayış lazım. ;; a spare motor = Konveyör için yedek motor lazım. ;; two screws = Konveyör için iki vida lazım.
+k: ___ in the middle. :: There's a hole = Ortasında delik var. ;; The button is = Düğme ortada. ;; Put it = Onu ortaya koy. ;; It's broken = Ortasından kırılmış.
+i: Adını bilmiyorsan tarif et | Biçim (It's round), malzeme (It's made of), görev (It's used for). Bu üçüyle dünyadaki her parçayı isteyebilirsin.
+r: Maya> What's it made of? = Neyden yapılmış?
++ It's made of rubber. = Kauçuktan.
+- It's made from by rubber. = made of rubber.
+- It made of rubber. = is düştü: It's made of.
+r: Maya> What's it for? = Ne işe yarıyor?
++ It's used for measuring temperature. = Sıcaklık ölçmeye yarıyor.
+- It's used for measure temperature. = for'dan sonra -ing: measuring.
+- It's using for temperature. = It's used for.
+r: Maya> What does it look like? = Neye benziyor?
++ It looks like a small box with four wires. = Dört kablolu küçük bir kutuya benziyor.
+- It like a small box. = looks düştü: It looks like.
+- I like it. = Beğenip beğenmediğini sormuyor.
+g: Masandaki bir eşyayı adını söylemeden tarif et: round, plastic, used for...
+
+== m1-04 | On üç anahtarı uzatır mısın? | Takım istemek, yer tarif etmek | fabrika | Ryan
+d: Makinenin altındasın, arkadaşından alet istiyorsun.
+h: Alet isteyebilir, basit talimat verip anlayabilirsin.
+Sen> Ryan, can you pass me the thirteen-millimeter wrench? = Ryan, on üç anahtarı uzatır mısın?
+Ryan> Which one? The one on the bench? = Hangisi? Tezgâhtaki mi?
+Sen> No, it's in the top drawer. = Hayır, üst çekmecede.
+Ryan> Got it. Anything else? = Buldum. Başka bir şey?
+Sen> Yes, hold this pipe for a second, please. = Evet, şu boruyu bir saniye tutar mısın, lütfen.
+Ryan> Like this? = Böyle mi?
+Sen> A little higher. Perfect. Now tighten that bolt. = Biraz daha yukarı. Tamam. Şimdi şu cıvatayı sık.
+Ryan> Which way do I turn it? = Hangi yöne çevireyim?
+Sen> Clockwise. Not too tight! = Saat yönünde. Çok sıkma!
+Ryan> Is it still leaking? = Hâlâ kaçırıyor mu?
+Sen> No, it's dry. Thanks for the hand. = Hayır, kuru. Yardımın için sağ ol.
+s: Anahtar nerede? | Üst çekmecede | Tezgâhın üstünde | Borunun yanında
+k: Can you pass me ___? :: the wrench = Anahtarı uzatır mısın? ;; the screwdriver = Tornavidayı uzatır mısın? ;; that cable = Şu kabloyu uzatır mısın? ;; the tape = Bandı uzatır mısın?
+k: Tighten ___. :: that bolt = Şu cıvatayı sık. ;; the screws = Vidaları sık. ;; it by hand = Elle sık. ;; all four = Dördünü de sık.
+k: Turn it ___. :: clockwise = Saat yönünde çevir. ;; to the left = Sola çevir. ;; off = Kapat. ;; slowly = Yavaşça çevir.
+k: Is it still ___? :: leaking = Hâlâ kaçırıyor mu? ;; hot = Hâlâ sıcak mı? ;; running = Hâlâ çalışıyor mu? ;; loose = Hâlâ gevşek mi?
+k: Hold ___ for a second. :: this pipe = Şu boruyu bir saniye tut. ;; the light = Işığı bir saniye tut. ;; it like this = Böyle bir saniye tut. ;; the door = Kapıyı bir saniye tut.
+i: İş arasında kısa emir kaba değildir | Hold this, Tighten that günlük iş dilidir. Yeni tanıştığın ya da üst konumdaki biriyse başına Can you ekle.
+r: Ryan> Which way do I turn it? = Hangi yöne çevireyim?
++ Clockwise. = Saat yönünde.
+- To the watch. = Kalıp: clockwise.
+- Turn off. = Bu "kapat" demek.
+r: Ryan> Is that better? = Böyle daha iyi mi?
++ A little higher, please. = Biraz daha yukarı, lütfen.
+- More up. = Anlaşılır ama doğrusu higher.
+- It's little better high. = A little higher.
+r: Ryan> Where's the screwdriver? = Tornavida nerede?
++ It's on the shelf, behind you. = Rafta, arkanda.
+- It's shelf, back you. = on the shelf, behind you.
+- It has on the shelf. = Yer için is: It's on the shelf.
+g: Bir işi yaparken kendine İngilizce talimat ver: Open it. Turn it left. Hold it.
+
+== m2-01 | Önce kilitle, sonra dokun | İş güvenliği | fabrika | Kate
+d: Makineye girmeden önce enerji kesme adımlarını konuşuyorsunuz.
+h: Güvenlik kurallarını anlayıp söyleyebilir, tehlikede uyarabilirsin.
+Kate> Before you open that panel, have you locked it out? = O panoyu açmadan önce kilitledin mi?
+Sen> Not yet. I've only switched it off. = Henüz değil. Sadece kapattım.
+Kate> That's not enough. Someone could turn it back on. = Yetmez. Biri yeniden açabilir.
+Sen> You're right. Where do I put the lock? = Haklısın. Kilidi nereye takayım?
+Kate> On the main switch, with your name on the tag. = Ana şaltere, etikette adınla birlikte.
+Sen> Done. What's next? = Tamam. Sırada ne var?
+Kate> Check that there's no voltage. Never assume it's dead. = Gerilim olmadığını kontrol et. Enerjisiz olduğunu asla varsayma.
+Sen> The meter reads zero. = Ölçü aleti sıfır gösteriyor.
+Kate> Good. And wear your gloves and safety glasses. = Güzel. Eldivenini ve koruyucu gözlüğünü de tak.
+Sen> Watch out! The floor is wet behind you. = Dikkat et! Arkandaki zemin ıslak.
+Kate> Oh! Thanks. Let's clean that up first. = Ah! Sağ ol. Önce şurayı temizleyelim.
+s: Kapatmak neden yetmiyor? | Biri yeniden açabilir | Zemin ıslak | Ölçü aleti bozuk
+k: Before you ___, lock it out. :: open the panel = Panoyu açmadan önce kilitle. ;; start = Başlamadan önce kilitle. ;; touch anything = Bir şeye dokunmadan önce kilitle. ;; remove the guard = Koruyucuyu sökmeden önce kilitle.
+k: Never ___. :: assume it's dead = Enerjisiz olduğunu asla varsayma. ;; work alone = Asla yalnız çalışma. ;; reach inside = Asla elini içeri sokma. ;; bypass a safety switch = Emniyet şalterini asla devre dışı bırakma.
+k: Watch out! ___. :: The floor is wet = Dikkat et! Zemin ıslak. ;; It's hot = Dikkat et! Sıcak. ;; There's a truck behind you = Dikkat et! Arkanda kamyon var. ;; Mind your head = Dikkat et! Başını çarpma.
+k: You must ___ in this area. :: wear a helmet = Bu alanda baret takmalısın. ;; wear safety glasses = Bu alanda koruyucu gözlük takmalısın. ;; stay behind the line = Bu alanda çizginin arkasında durmalısın. ;; have a permit = Bu alanda izin belgen olmalı.
+k: Check that ___. :: there's no voltage = Gerilim olmadığını kontrol et. ;; the valve is closed = Vananın kapalı olduğunu kontrol et. ;; everyone is clear = Herkesin uzakta olduğunu kontrol et. ;; it's locked = Kilitli olduğunu kontrol et.
+i: must ile should farkı can kurtarır | Tavsiye için should, güvenlik kuralı için must. mustn't "yapma" demektir; don't have to ise "gerek yok". Bu ikisini karıştırma.
+r: Kate> Is it safe to open? = Açmak güvenli mi?
++ Not yet. Let me lock it out first. = Henüz değil. Önce kilitleyeyim.
+- Yes, I switched it off. = Kapatmak yetmez, kilitlemeden açma.
+- You don't have to open it. = "Açmana gerek yok" demek. Yasak için You mustn't.
+r: Kate> Can I take my helmet off here? = Burada baretimi çıkarabilir miyim?
++ No, you must wear it in this area. = Hayır, bu alanda takmalısın.
+- No, you don't have to wear it. = Tam tersi: "Takmana gerek yok" demiş oldun.
+- No, you should wear maybe. = Kural net olmalı: must.
+r: Kate> What does the meter say? = Ölçü aleti ne gösteriyor?
++ It reads zero on all phases. = Bütün fazlarda sıfır gösteriyor.
+- It says nothing. = "Ekran boş" anlaşılır. Sıfırsa reads zero.
+- Zero is reading. = It reads zero.
+g: Kendi işyerinden ya da evinden üç kural söyle: You must... Never... Check that...
+
+== m2-02 | Hat durdu! | Arızayı bildirmek | telefon | James
+d: İkinci hat durdu. Vardiya amirini arıyorsun.
+h: Arızanın ne olduğunu, ne zaman başladığını ve ne yaptığını bildirebilirsin.
+James> Control room, James speaking. = Kontrol odası, ben James.
+Sen> Hi James, it's Deniz. Line two has stopped. = Merhaba James, ben Deniz. İkinci hat durdu.
+James> When did that happen? = Ne zaman oldu?
+Sen> About ten minutes ago. The motor tripped. = On dakika kadar önce. Motor attı.
+James> Did you see any error on the screen? = Ekranda hata gördün mü?
+Sen> Yes, it says overload. The motor is very hot. = Evet, aşırı yük diyor. Motor çok sıcak.
+James> Have you checked the belt? = Kayışı kontrol ettin mi?
+Sen> Yes. Something is stuck under it, so the motor can't turn. = Evet. Altına bir şey sıkışmış, o yüzden motor dönemiyor.
+James> Okay. Don't restart it. I'm sending someone. = Tamam. Yeniden başlatma. Birini gönderiyorum.
+Sen> Understood. I'll keep it locked until they arrive. = Anlaşıldı. Gelene kadar kilitli tutarım.
+s: Motor neden durmuş? | Kayışa bir şey sıkışmış | Elektrik kesilmiş | Yağ bitmiş
+k: ___ has stopped. :: Line two = İkinci hat durdu. ;; The pump = Pompa durdu. ;; The fan = Fan durdu. ;; Production = Üretim durdu.
+k: The motor ___. :: tripped = Motor attı. ;; is overheating = Motor aşırı ısınıyor. ;; won't start = Motor çalışmıyor. ;; is making a strange noise = Motor tuhaf bir ses çıkarıyor.
+k: Something is ___. :: stuck under the belt = Kayışın altına bir şey sıkışmış. ;; wrong with the sensor = Sensörde bir sorun var. ;; leaking = Bir şey kaçırıyor. ;; blocking the sensor = Sensörün önünü bir şey kapatıyor.
+k: The screen says ___. :: overload = Ekranda aşırı yük yazıyor. ;; low pressure = Ekranda düşük basınç yazıyor. ;; no signal = Ekranda sinyal yok yazıyor. ;; door open = Ekranda kapı açık yazıyor.
+k: Don't ___ until they arrive. :: restart it = Gelene kadar yeniden başlatma. ;; touch it = Gelene kadar dokunma. ;; move anything = Gelene kadar bir şey oynatma. ;; leave = Gelene kadar ayrılma.
+i: Arıza bildiriminin dört cümlesi | Ne oldu (Line two has stopped), ne zaman (ten minutes ago), belirti (The motor is hot), ne yaptın (I've checked...). Bu sırayla söylersen kimse geri sormaz.
+r: James> What happened? = Ne oldu?
++ The pump tripped and won't restart. = Pompa attı, yeniden çalışmıyor.
+- The pump is finish. = Belirsiz. tripped, stopped, won't start de.
+- The pump fell down. = "Devrildi" demek. "Attı" tripped.
+r: James> When did it start? = Ne zaman başladı?
++ About twenty minutes ago. = Yaklaşık yirmi dakika önce.
+- Since twenty minutes. = Sorulan an, ago ile söylenir.
+- Before twenty minutes. = twenty minutes ago.
+r: James> Have you tried restarting it? = Yeniden başlatmayı denedin mi?
++ No, I've locked it out. It's too hot. = Hayır, kilitledim. Çok sıcak.
+- No, I didn't lock. = Tam tersi. Güvenlik için kilitlediğini söyle.
+- I tried to restarting. = tried restarting it.
+g: Son gördüğün arızayı dört cümleyle anlat: what, when, symptom, action.
+
+== m2-03 | Beni duyuyor musunuz? | Çevrimiçi toplantı açmak | bilgisayar | Emma
+d: Yabancı müşteriyle ilk görüntülü toplantın. Ses gelmiyor.
+h: Toplantıyı açabilir, teknik sorunları çözüp gündeme geçebilirsin.
+Sen> Good morning, everyone. Can you hear me okay? = Herkese günaydın. Beni iyi duyuyor musunuz?
+Emma> We can see you, but we can't hear you. I think you're on mute. = Görüyoruz ama duymuyoruz. Sanırım mikrofonunuz kapalı.
+Sen> Sorry about that. Is it better now? = Kusura bakmayın. Şimdi daha iyi mi?
+Emma> Yes, loud and clear. = Evet, net duyuluyor.
+Sen> Great. Shall we wait for anyone else? = Harika. Bekleyeceğimiz başka biri var mı?
+Emma> No, James can't make it today. Let's start. = Hayır, James bugün katılamıyor. Başlayalım.
+Sen> Okay. I'll share my screen. Can you see the drawing? = Tamam. Ekranımı paylaşıyorum. Çizimi görüyor musunuz?
+Emma> Yes, but could you zoom in a little? = Evet, ama biraz yaklaştırır mısınız?
+Sen> Sure. There are three things on the agenda today. = Tabii. Bugün gündemde üç konu var.
+Emma> Sounds good. Let's begin with the schedule. = Güzel. Takvimle başlayalım.
+s: Başta sorun neymiş? | Deniz'in mikrofonu kapalıymış | Görüntü donmuş | Emma geç kalmış
+k: Can you ___? :: hear me = Beni duyuyor musunuz? ;; see my screen = Ekranımı görüyor musunuz? ;; zoom in a little = Biraz yaklaştırır mısınız? ;; turn your camera on = Kameranızı açar mısınız?
+k: I think you're ___. :: on mute = Sanırım mikrofonunuz kapalı. ;; frozen = Sanırım görüntünüz dondu. ;; breaking up = Sanırım sesiniz kesiliyor. ;; right = Sanırım haklısınız.
+k: Shall we ___? :: start = Başlayalım mı? ;; wait for James = James'i bekleyelim mi? ;; take a short break = Kısa bir ara verelim mi? ;; move on = Devam edelim mi?
+k: There are ___ on the agenda today. :: three things = Bugün gündemde üç konu var. ;; two items = Bugün gündemde iki madde var. ;; several points = Bugün gündemde birkaç başlık var. ;; only four questions = Bugün gündemde yalnızca dört soru var.
+k: Let's begin with ___. :: the schedule = Takvimle başlayalım. ;; the good news = İyi haberle başlayalım. ;; a quick introduction = Kısa bir tanışmayla başlayalım. ;; your questions = Sorularınızla başlayalım.
+i: İlk otuz saniye ezber olsun | Can you hear me, I'll share my screen, Shall we start. Bu üç cümle düşünmeden çıkarsa toplantının kalanı için aklın boşalır.
+r: Emma> Hello? We can't hear you. = Alo? Sizi duymuyoruz.
++ Sorry, I was on mute. Is it better now? = Pardon, mikrofonum kapalıymış. Şimdi daha iyi mi?
+- Sorry, my voice is closed. = "Ses kapalı" için I was on mute.
+- Sorry, I didn't open my voice. = Mikrofon için on mute.
+r: Emma> You're breaking up. = Sesiniz kesiliyor.
++ Let me reconnect. One moment. = Yeniden bağlanayım. Bir dakika.
+- I'm not breaking. = Sesi kesiliyor demek, kırılmak değil.
+- I'm sorry, why? = İlişki değil, bağlantı kopuyor!
+r: Emma> Shall we start? = Başlayalım mı?
++ Yes, let's begin with the schedule. = Evet, takvimle başlayalım.
+- Yes, let's to start. = Let's'ten sonra to yok.
+- Yes, we shall started. = Yes, let's start.
+g: Toplantı açılışını üç kez, her seferinde daha hızlı söyle.
+
+== m2-04 | Bir saniye, orayı anlamadım | Toplantıda söz almak | bilgisayar | Oliver
+d: Müşteri hızlı konuşuyor, bir teknik ayrıntıyı kaçırdın.
+h: Çekinmeden sözü kesip açıklama isteyebilir, anladığını doğrulayabilirsin.
+Oliver> So the valve closes when the level reaches eighty percent. = Yani seviye yüzde seksene gelince vana kapanıyor.
+Sen> Sorry to interrupt. Did you say eighteen or eighty? = Sözünüzü kestim, kusura bakmayın. On sekiz mi dediniz, seksen mi?
+Oliver> Eighty. Eight zero. = Seksen. Sekiz sıfır.
+Sen> Thanks. And what happens if the sensor fails? = Teşekkürler. Peki sensör arızalanırsa ne oluyor?
+Oliver> Good question. The system goes to safe mode. = Güzel soru. Sistem güvenli kipe geçiyor.
+Sen> Could you explain what you mean by "safe mode"? = "Güvenli kip" derken neyi kastettiğinizi açıklar mısınız?
+Oliver> All the valves close, and an alarm goes off. = Bütün vanalar kapanıyor, alarm çalıyor.
+Sen> So, just to confirm: valves closed, alarm on, pump off? = Yani teyit edeyim: vanalar kapalı, alarm açık, pompa duruyor?
+Oliver> Exactly. I'll send you the diagram. = Aynen. Size şemayı gönderirim.
+Sen> That would be very helpful, thank you. = Çok yararlı olur, teşekkürler.
+s: Sensör arızalanırsa ne olur? | Vanalar kapanır, alarm çalar | Pompa hızlanır | Vana yüzde on sekizde kalır
+k: Sorry to interrupt, but ___. :: I have a question = Sözünüzü kestim ama bir sorum var. ;; I didn't catch that = Sözünüzü kestim ama orayı kaçırdım. ;; we're running out of time = Sözünüzü kestim ama vaktimiz azalıyor. ;; which valve do you mean? = Sözünüzü kestim ama hangi vanayı kastediyorsunuz?
+k: What happens if ___? :: the sensor fails = Sensör arızalanırsa ne olur? ;; the power goes out = Elektrik kesilirse ne olur? ;; the pressure drops = Basınç düşerse ne olur? ;; we do nothing = Hiçbir şey yapmazsak ne olur?
+k: Just to confirm, ___. :: the pump is off = Teyit edeyim, pompa kapalı. ;; you need it by Friday = Teyit edeyim, cumaya kadar lazım. ;; we're using twenty-four volts = Teyit edeyim, yirmi dört volt kullanıyoruz. ;; that's three units = Teyit edeyim, üç adet.
+k: Did you say ___? :: eighteen or eighty = On sekiz mi dediniz, seksen mi? ;; Tuesday or Thursday = Salı mı dediniz, perşembe mi? ;; open or closed = Açık mı dediniz, kapalı mı? ;; fifteen or fifty = On beş mi dediniz, elli mi?
+k: Could you explain ___? :: what you mean by that = Bununla neyi kastettiğinizi açıklar mısınız? ;; how it works = Nasıl çalıştığını açıklar mısınız? ;; the last step = Son adımı açıklar mısınız? ;; why it stopped = Neden durduğunu açıklar mısınız?
+i: eighteen ile eighty | -teen'de vurgu sonda ve uzundur: eighTEEN. -ty'de vurgu baştadır: EIGHty. Emin değilsen rakam rakam sor: Eight zero?
+r: Oliver> The tank holds thirty liters. = Tank otuz litre alıyor.
++ Just to confirm, three zero? = Teyit edeyim, üç sıfır mı?
+- Okay, thirteen. = Kontrol etmeden yanlış sayıyı kabul ettin.
+- I don't know. = Bilgiyi doğrula: Just to confirm...
+r: Oliver> Then it goes into a fail-safe state. = Sonra emniyetli duruma geçer.
++ Could you explain what you mean by that? = Bununla neyi kastettiğinizi açıklar mısınız?
+- What is mean fail-safe? = What does fail-safe mean?
+- Yes, yes. = Anlamadan onaylama; sahada pahalıya patlar.
+r: Oliver> Any questions so far? = Buraya kadar soru var mı?
++ Yes, what happens if the power goes out? = Evet, elektrik kesilirse ne olur?
+- Yes, what happens if the power will go out? = if'ten sonra will gelmez: goes out.
+- Yes, if power out, what? = Eksik: What happens if the power goes out?
+g: Bugün duyduğun bir bilgiyi Just to confirm ile başlayarak doğrula.
+
+== m3-01 | Dün, bugün, engel | Günlük durum toplantısı | ofis | Grace
+d: Sabah ekip toplantısı. Herkes bir dakikada durumunu söylüyor.
+h: Ne bittiğini, ne yapacağını ve neyin engellediğini kısaca aktarabilirsin.
+Grace> Morning, all. Deniz, do you want to go first? = Herkese günaydın. Deniz, sen başlamak ister misin?
+Sen> Sure. Yesterday I finished the wiring diagram. = Olur. Dün bağlantı şemasını bitirdim.
+Grace> Nice. Has anyone checked it yet? = Güzel. Kontrol eden oldu mu?
+Sen> Tom's going to review it this morning. Today I'm working on the PLC code. = Tom bu sabah inceleyecek. Bugün PLC kodu üzerinde çalışıyorum.
+Grace> Are you on track for Friday? = Cumaya yetişiyor musun?
+Sen> Almost. I'm still waiting for the sensor list from the client. = Neredeyse. Hâlâ müşteriden sensör listesini bekliyorum.
+Grace> Is that holding you up? = Bu seni tutuyor mu?
+Sen> It will be by tomorrow. Could you give them a nudge? = Yarına kadar gelmezse tutacak. Onları bir dürter misin?
+Grace> I'll call them right after this. = Buradan çıkar çıkmaz ararım.
+Sen> Thanks. That's it from me. = Sağ ol. Benden bu kadar.
+s: Deniz'i ne bekletiyor? | Müşterinin sensör listesi | Tom'un incelemesi | PLC'nin arızası
+k: Yesterday I ___. :: finished the wiring diagram = Dün bağlantı şemasını bitirdim. ;; fixed two bugs = Dün iki hatayı giderdim. ;; tested the new pump = Dün yeni pompayı denedim. ;; met with the supplier = Dün tedarikçiyle görüştüm.
+k: Today I'm working on ___. :: the PLC code = Bugün PLC kodu üzerinde çalışıyorum. ;; the test plan = Bugün test planı üzerinde çalışıyorum. ;; the report = Bugün rapor üzerinde çalışıyorum. ;; the operator screen = Bugün operatör ekranı üzerinde çalışıyorum.
+k: I'm still waiting for ___. :: the sensor list = Hâlâ sensör listesini bekliyorum. ;; approval = Hâlâ onay bekliyorum. ;; the parts to arrive = Hâlâ parçaların gelmesini bekliyorum. ;; an answer = Hâlâ cevap bekliyorum.
+k: We're ___ schedule. :: on = Takvime uygun gidiyoruz. ;; ahead of = Takvimin önündeyiz. ;; two days behind = Takvimin iki gün gerisindeyiz. ;; slightly behind = Takvimin biraz gerisindeyiz.
+k: ___ is holding us up. :: The delivery = Bizi teslimat bekletiyor. ;; Nothing = Bizi bekleten bir şey yok. ;; A missing part = Bizi eksik bir parça bekletiyor. ;; The paperwork = Bizi evrak işi bekletiyor.
+i: Üç cümlelik şablon | Yesterday I + geçmiş. Today I'm + -ing. I'm waiting for + engel. Ayrıntıya girme; soran olursa anlatırsın.
+r: Grace> How's the panel going? = Pano ne durumda?
++ We're on schedule. I'll finish the wiring today. = Takvime uygun gidiyoruz. Kabloları bugün bitiririm.
+- The panel is going nowhere. = "Hiç ilerlemiyor" demek!
+- It goes good. = It's going well.
+r: Grace> Anything blocking you? = Seni engelleyen bir şey var mı?
++ Yes, I'm still waiting for the drawings. = Evet, hâlâ çizimleri bekliyorum.
+- Yes, I'm waiting the drawings. = wait for.
+- No, I'm not blocked anyone. = Sen engelleniyor musun diye soruyor.
+r: Grace> Will it be ready by Friday? = Cumaya hazır olur mu?
++ It should be, if the parts arrive tomorrow. = Parçalar yarın gelirse olması lazım.
+- Yes, 100 percent sure! = Engel varken garanti verme; koşulu söyle.
+- It will ready. = be düştü: It'll be ready.
+g: Bugünkü durumunu üç cümleyle söyle: Yesterday I... Today I'm... I'm waiting for...
+
+== m3-02 | Konu: Teklif isteği | E-posta yazmak | bilgisayar | James
+d: Bir tedarikçiden sürücü için teklif istiyorsun. Yazışmayı sesli okuyorsun.
+h: Kısa ve net bir iş e-postası yazabilir, eksik bilgiyi isteyebilirsin.
+Sen> Dear Mr. Harris, I'm writing to request a quote for twelve frequency drives. = Sayın Harris, on iki adet frekans sürücüsü için teklif istemek üzere yazıyorum.
+James> Thank you for your inquiry. Could you confirm the power rating? = İlginiz için teşekkürler. Güç değerini teyit eder misiniz?
+Sen> Please find the technical data attached. The motors are seven point five kilowatts. = Teknik verileri ekte bulabilirsiniz. Motorlar yedi buçuk kilovat.
+James> Noted. When do you need delivery? = Not ettim. Teslimat ne zaman lazım?
+Sen> We would need them on site no later than the tenth of March. = En geç on Martta sahada olmaları gerekiyor.
+James> The standard lead time is six weeks. = Standart teslim süresi altı hafta.
+Sen> Would it be possible to deliver half of them earlier? = Yarısını daha erken teslim etmeniz mümkün olur mu?
+James> Let me check with our warehouse and get back to you. = Depomuzla görüşüp size döneyim.
+Sen> Thank you. I look forward to hearing from you. = Teşekkürler. Cevabınızı bekliyorum.
+s: Deniz ne istiyor? | On iki sürücü için teklif | Motor tamiri | Fatura
+k: I'm writing to ___. :: request a quote = Teklif istemek üzere yazıyorum. ;; confirm our order = Siparişimizi teyit etmek üzere yazıyorum. ;; ask about the delivery = Teslimatı sormak üzere yazıyorum. ;; report a problem = Bir sorunu bildirmek üzere yazıyorum.
+k: Please find ___ attached. :: the drawing = Çizimi ekte bulabilirsiniz. ;; the technical data = Teknik verileri ekte bulabilirsiniz. ;; our offer = Teklifimizi ekte bulabilirsiniz. ;; the signed contract = İmzalı sözleşmeyi ekte bulabilirsiniz.
+k: Would it be possible to ___? :: deliver earlier = Daha erken teslim etmeniz mümkün olur mu? ;; send us a sample = Bize bir numune göndermeniz mümkün olur mu? ;; reschedule the call = Görüşmeyi ertelemek mümkün olur mu? ;; get a discount = İndirim almak mümkün olur mu?
+k: We need them no later than ___. :: March tenth = En geç on Martta lazım. ;; Friday noon = En geç cuma öğlen lazım. ;; the end of the month = En geç ay sonunda lazım. ;; next week = En geç haftaya lazım.
+k: I look forward to ___. :: hearing from you = Cevabınızı bekliyorum. ;; meeting you = Sizinle tanışmayı dört gözle bekliyorum. ;; working with you = Sizinle çalışmayı dört gözle bekliyorum. ;; your reply = Yanıtınızı dört gözle bekliyorum.
+i: look forward to + -ing | Buradaki to edattır, ardından -ing gelir: hearing from you. Bu kalıp e-postanın son cümlesi olarak her yerde işe yarar.
+r: James> Could you send me the specifications? = Şartnameyi gönderir misiniz?
++ Of course. Please find them attached. = Tabii ki. Ekte bulabilirsiniz.
+- Of course. It's in the additional. = Ek: attached.
+- I add them to you. = I've attached them.
+r: James> The lead time is six weeks. = Teslim süresi altı hafta.
++ Would it be possible to deliver earlier? = Daha erken teslim mümkün olur mu?
+- It's too long! Faster! = Yazışmada emir iş bozar.
+- Is it possible you deliver early? = possible to deliver earlier.
+r: James> I'll get back to you tomorrow. = Yarın size dönerim.
++ Thank you. I look forward to hearing from you. = Teşekkürler. Cevabınızı bekliyorum.
+- I look forward to hear from you. = to'dan sonra -ing: hearing.
+- Why do you come back? = get back to you "cevap vermek" demek.
+g: Bugün göndereceğin bir e-postanın ilk ve son cümlesini İngilizce yaz.
+
+== m3-03 | Devreye alma | Test ve kabul | fabrika | Emma
+d: Yeni makine müşterinin önünde ilk kez çalıştırılacak.
+h: Test adımlarını sırayla anlatabilir, sonucu ve eksikleri kaydedebilirsin.
+Emma> So, are we ready for the acceptance test? = Eee, kabul testine hazır mıyız?
+Sen> Yes. First, we'll run the machine without any product. = Evet. Önce makineyi ürünsüz çalıştıracağız.
+Emma> And after that? = Sonra?
+Sen> Once it's running smoothly, we'll increase the speed step by step. = Düzgün çalışınca hızı adım adım artıracağız.
+Emma> What's the target output? = Hedef üretim ne kadar?
+Sen> Sixty pieces per minute, with less than one percent rejects. = Dakikada altmış parça, yüzde birin altında fire ile.
+Emma> I noticed that the guard door doesn't close properly. = Koruyucu kapının tam kapanmadığını fark ettim.
+Sen> You're right. I'll add it to the punch list, and we'll fix it before handover. = Haklısınız. Eksik listesine ekleyeyim, teslimden önce düzeltiriz.
+Emma> Fine. As long as it's done, we can sign. = Tamam. Yapıldığı sürece imzalayabiliriz.
+Sen> Great. Please stand behind the yellow line. Starting now. = Harika. Lütfen sarı çizginin arkasında durun. Başlatıyorum.
+s: Hangi eksik bulundu? | Koruyucu kapı tam kapanmıyor | Hız çok düşük | Çok fire çıkıyor
+k: First, we'll ___. :: run it without any product = Önce ürünsüz çalıştıracağız. ;; check the wiring = Önce kabloları kontrol edeceğiz. ;; test the emergency stop = Önce acil durdurmayı deneyeceğiz. ;; explain the steps = Önce adımları anlatacağız.
+k: Once ___, we'll increase the speed. :: it's running smoothly = Düzgün çalışınca hızı artıracağız. ;; everyone is ready = Herkes hazır olunca hızı artıracağız. ;; the test is finished = Test bitince hızı artıracağız. ;; the temperature is stable = Sıcaklık sabitlenince hızı artıracağız.
+k: I noticed that ___. :: the door doesn't close = Kapının kapanmadığını fark ettim. ;; the cable is damaged = Kablonun zarar gördüğünü fark ettim. ;; the numbers don't match = Rakamların tutmadığını fark ettim. ;; one screw is missing = Bir vidanın eksik olduğunu fark ettim.
+k: We'll ___ before handover. :: fix it = Teslimden önce düzelteceğiz. ;; train the operators = Teslimden önce operatörleri eğiteceğiz. ;; replace the sensor = Teslimden önce sensörü değiştireceğiz. ;; update the manual = Teslimden önce kılavuzu güncelleyeceğiz.
+k: ___ per minute. :: Sixty pieces = Dakikada altmış parça. ;; Two liters = Dakikada iki litre. ;; Three thousand revolutions = Dakikada üç bin devir. ;; Ten meters = Dakikada on metre.
+i: Sıra sözcükleri yolu gösterir | First, then, once it's running, finally. Müşteri her cümleyi anlamasa da bu sözcüklerden nerede olduğunuzu bilir.
+r: Emma> What's the first step? = İlk adım ne?
++ First, we'll test the emergency stop. = Önce acil durdurmayı deneyeceğiz.
+- Firstly test emergency stop. = Cümle kur: First, we'll test the...
+- First of all is important. = Adımı söyle.
+r: Emma> I noticed a small oil leak. = Küçük bir yağ kaçağı fark ettim.
++ Thank you. I'll add it to the list and fix it today. = Teşekkürler. Listeye ekleyip bugün düzeltirim.
+- It's normal. = Müşterinin bulgusunu geçiştirme, kaydet.
+- I notice too, no problem. = Gördüysen neden söylemedin? Çözümü ver.
+r: Emma> When can we sign? = Ne zaman imzalayabiliriz?
++ Once the list is finished, we can sign. = Liste bitince imzalayabiliriz.
+- When the list will finish, we can sign. = Zaman cümlesinde will olmaz: is finished.
+- Now, please sign. = Eksik varken baskı yapma.
+g: Bildiğin bir işi dört adımda anlat: First... Then... Once... Finally...
+
+== m3-04 | Çizimde bir uyuşmazlık var | Teknik çizim ve şartname | ofis | Tom
+d: Mekanik ekiple çizimi inceliyorsunuz. Bir ölçü tutmuyor.
+h: Uyuşmazlığı gösterip hangi belgenin geçerli olduğunu netleştirebilirsin.
+Sen> Tom, could you look at section B? Something doesn't add up. = Tom, B kesitine bakar mısın? Bir şey tutmuyor.
+Tom> Sure. What's the issue? = Tabii. Sorun ne?
+Sen> According to the drawing, the shaft is twenty-five millimeters. The spec says twenty-four. = Çizime göre mil yirmi beş milimetre. Şartname yirmi dört diyor.
+Tom> Hmm. Which revision are you looking at? = Hmm. Hangi revizyona bakıyorsun?
+Sen> Revision C. It's dated the fourth of May. = C revizyonu. Dört Mayıs tarihli.
+Tom> That's out of date. Revision D came out last week. = O eskimiş. D revizyonu geçen hafta çıktı.
+Sen> Ah, that explains it. What's the tolerance on the new one? = Ha, şimdi anlaşıldı. Yenisinde tolerans ne?
+Tom> Plus or minus zero point zero two. = Artı eksi sıfır virgül sıfır iki.
+Sen> That's tight. Is it really necessary? = Çok dar. Gerçekten gerekli mi?
+Tom> For the bearing, yes. Otherwise it'll wear out within months. = Rulman için evet. Yoksa birkaç ayda aşınır.
+Sen> Understood. I'll make sure everyone's using revision D. = Anlaşıldı. Herkesin D revizyonunu kullanmasını sağlarım.
+s: Uyuşmazlığın nedeni ne? | Eski revizyona bakılması | Yanlış malzeme | Ölçü aletinin bozukluğu
+k: According to ___, it's twenty-five millimeters. :: the drawing = Çizime göre yirmi beş milimetre. ;; the manual = Kılavuza göre yirmi beş milimetre. ;; the supplier = Tedarikçiye göre yirmi beş milimetre. ;; my measurements = Ölçümlerime göre yirmi beş milimetre.
+k: ___ doesn't match the drawing. :: The part = Parça çizime uymuyor. ;; This dimension = Bu ölçü çizime uymuyor. ;; The list = Liste çizime uymuyor. ;; What they sent = Gönderdikleri çizime uymuyor.
+k: Which ___ are you looking at? :: revision = Hangi revizyona bakıyorsun? ;; page = Hangi sayfaya bakıyorsun? ;; section = Hangi kesite bakıyorsun? ;; screen = Hangi ekrana bakıyorsun?
+k: It'll ___ within months. :: wear out = Birkaç ayda aşınır. ;; fail = Birkaç ayda arızalanır. ;; pay for itself = Birkaç ayda kendini amorti eder. ;; be out of date = Birkaç ayda eskir.
+k: I'll make sure ___. :: everyone's using it = Herkesin kullanmasını sağlarım. ;; it's updated = Güncellenmesini sağlarım. ;; they get the message = Mesajı almalarını sağlarım. ;; this doesn't happen again = Bunun tekrarlanmamasını sağlarım.
+i: Suçlu değil, belge göster | "You made a mistake" yerine According to the drawing... de. Belge konuşur, kimse savunmaya geçmez.
+r: Tom> What's the problem? = Sorun ne?
++ This dimension doesn't match the drawing. = Bu ölçü çizime uymuyor.
+- You made a mistake here. = Belgeyi göster, kişiyi suçlama.
+- The dimension isn't match. = doesn't match.
+r: Tom> What's the tolerance? = Tolerans ne?
++ Plus or minus zero point one. = Artı eksi sıfır virgül bir.
+- More or less zero one. = Teknik dilde plus or minus zero point one.
+- I tolerate it. = Teknik terim: ölçü toleransı.
+r: Tom> Are we using the latest revision? = Son revizyonu mu kullanıyoruz?
++ Let me check. I'll make sure everyone has it. = Bakayım. Herkeste olmasını sağlarım.
+- Yes, probably. = Belgede "herhalde" olmaz, kontrol et.
+- The last revision is lost. = latest "en yeni", lost "kayıp".
+g: Bir ölçüyü şöyle söyle: According to the drawing, it's... The tolerance is...
+
+== m4-01 | Üç hafta gecikme | Tedarikçiyle zor görüşme | telefon | Oliver
+d: Kritik bir parça üç hafta gecikecek. Tedarikçiyi arıyorsun.
+h: Etkisini rakamla anlatıp yeni ve bağlayıcı bir plan alabilirsin.
+Oliver> I'm calling with some bad news, I'm afraid. The gearboxes are delayed. = Maalesef kötü haberle arıyorum. Redüktörler gecikecek.
+Sen> By how much? = Ne kadar?
+Oliver> Approximately three weeks. We had a quality issue in casting. = Yaklaşık üç hafta. Dökümde kalite sorunu yaşadık.
+Sen> I appreciate you telling me, but that puts the whole project at risk. = Söylediğiniz için teşekkürler ama bu bütün projeyi riske atıyor.
+Oliver> I understand. What would help you most? = Anlıyorum. Size en çok ne yardımcı olur?
+Sen> We need two units by the fifteenth. The rest can follow. = On beşine kadar iki adet lazım. Gerisi sonra gelebilir.
+Oliver> A partial delivery might be doable. I'd have to check. = Kısmi teslimat yapılabilir belki. Kontrol etmem lazım.
+Sen> Please do. And I'd like a recovery plan in writing by tomorrow. = Lütfen edin. Yarına kadar da yazılı bir telafi planı istiyorum.
+Oliver> That's reasonable. What about the penalty clause? = Makul. Ya ceza maddesi?
+Sen> Let's focus on the solution first. We can discuss that later. = Önce çözüme odaklanalım. Onu sonra konuşuruz.
+s: Deniz ne öneriyor? | Önce iki adet, gerisi sonra | Siparişi iptal | Cezayı hemen ödeme
+k: That puts ___ at risk. :: the whole project = Bu bütün projeyi riske atıyor. ;; the deadline = Bu teslim tarihini riske atıyor. ;; our people = Bu insanlarımızı riske atıyor. ;; the start-up date = Bu devreye alma tarihini riske atıyor.
+k: We need ___ by the fifteenth. :: two units = On beşine kadar iki adet lazım. ;; a clear answer = On beşine kadar net bir cevap lazım. ;; at least half = On beşine kadar en az yarısı lazım. ;; the drawings approved = On beşine kadar çizimlerin onaylanması lazım.
+k: I'd like ___ in writing by tomorrow. :: a recovery plan = Yarına kadar yazılı bir telafi planı istiyorum. ;; that = Yarına kadar bunu yazılı istiyorum. ;; your confirmation = Yarına kadar yazılı teyidinizi istiyorum. ;; the new dates = Yarına kadar yeni tarihleri yazılı istiyorum.
+k: Let's focus on ___ first. :: the solution = Önce çözüme odaklanalım. ;; safety = Önce güvenliğe odaklanalım. ;; the critical parts = Önce kritik parçalara odaklanalım. ;; what we can control = Önce elimizde olana odaklanalım.
+k: The ___ are delayed by three weeks. :: gearboxes = Redüktörler üç hafta gecikecek. ;; parts = Parçalar üç hafta gecikecek. ;; tests = Testler üç hafta gecikecek. ;; payments = Ödemeler üç hafta gecikecek.
+i: Kızgınlık yerine etki | "This is unacceptable" kapıyı kapatır. "That puts the start-up date at risk" etkiyi gösterir, karşındaki çözüm aramaya başlar.
+r: Oliver> We'll be three weeks late. = Üç hafta gecikeceğiz.
++ That puts our start-up at risk. What can you deliver by the fifteenth? = Bu devreye almamızı riske atıyor. On beşine kadar ne teslim edebilirsiniz?
+- This is your problem. = Sorun ikinizin. Etkiyi söyle, soru sor.
+- Okay, no problem. = Büyük sorun! Etkisini söylemezsen önceliğin olmaz.
+r: Oliver> I'll do my best. = Elimden geleni yaparım.
++ Thank you. Could I have that in writing by tomorrow? = Teşekkürler. Yarına kadar yazılı alabilir miyim?
+- Your best is not enough. = Köprüyü yakar. Bağlayıcı söz iste.
+- Okay, bye. = Söz havada kaldı. Yazılı iste.
+r: Oliver> It was out of our control. = Elimizde değildi.
++ I understand. Let's focus on what we can still do. = Anlıyorum. Hâlâ yapabileceğimize odaklanalım.
+- It's always your control. = Suçlama süreyi kısaltmaz.
+- Control it, please. = out of control "elde olmayan" demek.
+g: Bir gecikmeyi iki cümlede anlat: etki + istek.
+
+== m4-02 | Sahne sende | Teknik sunum yapmak | ofis | Maya
+d: Yönetime enerji tasarrufu projeni sunuyorsun.
+h: Sunumu açabilir, grafiği yorumlayabilir, soruyu karşılayabilirsin.
+Sen> Good afternoon. Today I'd like to show you how we can cut our energy use by twenty percent. = İyi günler. Bugün enerji tüketimimizi yüzde yirmi nasıl azaltabileceğimizi göstermek istiyorum.
+Maya> That's a bold claim. = İddialı bir söz.
+Sen> It is, so let me start with the numbers. As you can see, the compressors account for almost half. = Öyle, o yüzden rakamlarla başlayayım. Gördüğünüz gibi neredeyse yarısı kompresörlerden geliyor.
+Maya> And what's the spike on the right? = Peki sağdaki sıçrama ne?
+Sen> Good question. That's the weekend, when nobody is here but the air is still on. = Güzel soru. Hafta sonu; burada kimse yok ama hava hâlâ açık.
+Maya> So we're paying for leaks. = Yani kaçaklara para ödüyoruz.
+Sen> Exactly. Which brings me to my main point: we should install automatic shut-off valves. = Aynen. Bu da beni asıl noktaya getiriyor: otomatik kapama vanaları takmalıyız.
+Maya> What's the payback period? = Geri ödeme süresi ne kadar?
+Sen> Roughly eight months. I'd be happy to take any questions. = Kabaca sekiz ay. Sorularınızı almaktan memnun olurum.
+s: Hafta sonu neden enerji gidiyor? | Hava kaçakları yüzünden | Makineler tam hızda çalıştığı için | Aydınlatma yüzünden
+k: As you can see, ___. :: costs have doubled = Gördüğünüz gibi maliyetler iki katına çıktı. ;; the trend is clear = Gördüğünüz gibi eğilim açık. ;; there's a gap here = Gördüğünüz gibi burada bir boşluk var. ;; the red line is falling = Gördüğünüz gibi kırmızı çizgi düşüyor.
+k: ___ account for almost half. :: The compressors = Neredeyse yarısı kompresörlerden geliyor. ;; Labor costs = Neredeyse yarısı işçilik maliyetinden geliyor. ;; These two parts = Neredeyse yarısı bu iki parçadan geliyor. ;; Human errors = Neredeyse yarısı insan hatasından geliyor.
+k: Which brings me to ___. :: my main point = Bu da beni asıl noktaya getiriyor. ;; the next slide = Bu da beni sonraki slayta getiriyor. ;; the cost = Bu da beni maliyete getiriyor. ;; my question = Bu da beni soruma getiriyor.
+k: We can cut ___ by twenty percent. :: our energy use = Enerji tüketimimizi yüzde yirmi azaltabiliriz. ;; waste = Fireyi yüzde yirmi azaltabiliriz. ;; downtime = Duruş süresini yüzde yirmi azaltabiliriz. ;; the cost = Maliyeti yüzde yirmi azaltabiliriz.
+k: I'd be happy to ___. :: take any questions = Sorularınızı almaktan memnun olurum. ;; share the data = Verileri paylaşmaktan memnun olurum. ;; walk you through it = Size adım adım anlatmaktan memnun olurum. ;; come back to that = Ona yeniden dönmekten memnun olurum.
+i: Sonuçla başla | İş sunumunda sonucu başa koy: We can cut our energy use by twenty percent. Dinleyen neyi beklediğini bilir.
+r: Maya> What does this graph show? = Bu grafik neyi gösteriyor?
++ As you can see, most of the energy goes to compressors. = Gördüğünüz gibi enerjinin çoğu kompresörlere gidiyor.
+- This graph shows graph of energy. = Sonucu söyle, grafiği değil.
+- Like you see, energy compressors. = As you can see + tam cümle.
+r: Maya> How sure are you about the savings? = Tasarruftan ne kadar eminsiniz?
++ It's an estimate, but we've measured it for two months. = Bir tahmin ama iki aydır ölçüyoruz.
+- I'm sure, believe me. = Veriyle cevap ver.
+- I don't sure. = I'm not sure. Ama ölçümünü söyle.
+r: Maya> What about safety? = Ya güvenlik?
++ Good question. I'd be happy to walk you through it. = Güzel soru. Adım adım anlatayım.
+- It's in the next slide, wait. = Kibarca söyle: I'll come to that in a moment.
+- No question now. = Soruyu kovma.
+g: Bir grafiği üç cümlede anlat: As you can see... X accounts for... Which brings me to...
+
+== m4-03 | Asıl neden ne? | Kök neden analizi | fabrika | Ryan
+d: Aynı pompa üçüncü kez arızalandı. Nedenini arıyorsunuz.
+h: Neden sonuç zincirini kurup kanıtla varsayımı ayırabilirsin.
+Ryan> That's the third seal this month. Bad batch, I suppose. = Bu ay üçüncü salmastra. Hatalı parti herhalde.
+Sen> Possibly, but let's not jump to conclusions. What do they have in common? = Olabilir ama hemen sonuca varmayalım. Ortak yanları ne?
+Ryan> They all failed on a Monday morning. = Hepsi pazartesi sabahı arızalandı.
+Sen> Interesting. So it may be related to the start-up rather than the seal itself. = İlginç. Yani salmastranın kendisinden çok, ilk çalıştırmayla ilgili olabilir.
+Ryan> You mean the pump runs dry after the weekend? = Yani hafta sonundan sonra pompa kuru mu çalışıyor?
+Sen> That would explain it. Can we rule out vibration? = Bu durumu açıklar. Titreşimi eleyebilir miyiz?
+Ryan> Yes, the readings were normal every time. = Evet, ölçümler her seferinde normaldi.
+Sen> Then let's look at the suction valve. If it leaks, the line drains by Monday. = O zaman emiş vanasına bakalım. Kaçırıyorsa hat pazartesiye kadar boşalır.
+Ryan> And the dry start burns the seal. That makes sense. = Kuru çalışma da salmastrayı yakar. Mantıklı.
+Sen> Replacing the seal only treats the symptom. We need to fix the valve. = Salmastrayı değiştirmek yalnızca belirtiyi giderir. Vanayı düzeltmemiz lazım.
+s: Asıl neden ne? | Emiş vanasının kaçırması | Kötü salmastra partisi | Titreşim
+k: It may be related to ___. :: the start-up = İlk çalıştırmayla ilgili olabilir. ;; the temperature = Sıcaklıkla ilgili olabilir. ;; the new software = Yeni yazılımla ilgili olabilir. ;; how it was installed = Nasıl monte edildiğiyle ilgili olabilir.
+k: Can we rule out ___? :: vibration = Titreşimi eleyebilir miyiz? ;; human error = İnsan hatasını eleyebilir miyiz? ;; a wiring fault = Bağlantı arızasını eleyebilir miyiz? ;; the sensor = Sensörü eleyebilir miyiz?
+k: Let's not ___. :: jump to conclusions = Hemen sonuca varmayalım. ;; waste time = Vakit kaybetmeyelim. ;; blame anyone = Kimseyi suçlamayalım. ;; change two things at once = Aynı anda iki şeyi değiştirmeyelim.
+k: That would explain ___. :: the noise = Bu, sesi açıklar. ;; why it fails on Mondays = Bu, neden pazartesileri arızalandığını açıklar. ;; everything = Bu her şeyi açıklar. ;; the pressure drop = Bu, basınç düşüşünü açıklar.
+k: ___ only treats the symptom. :: Replacing the seal = Salmastrayı değiştirmek yalnızca belirtiyi giderir. ;; Restarting it = Yeniden başlatmak yalnızca belirtiyi giderir. ;; Adding oil = Yağ eklemek yalnızca belirtiyi giderir. ;; A bigger fuse = Daha büyük sigorta yalnızca belirtiyi giderir.
+i: Kanıt mı, tahmin mi? | Ölçtüysen The readings were normal; tahminse It may be related to. İkisini aynı kesinlikte söylemek yanlış parçayı değiştirtir.
+r: Ryan> It's definitely the motor. = Kesin motordan.
++ Possibly, but let's check the data first. = Olabilir ama önce verilere bakalım.
+- No, you're always wrong. = Kişiye değil iddiaya bak.
+- Yes, change the motor. = Kanıtsız pahalı parça değiştirme.
+r: Ryan> What makes you think it's the valve? = Neden vana olduğunu düşünüyorsun?
++ It only fails after the weekend, so the line may be draining. = Sadece hafta sonundan sonra arızalanıyor, hat boşalıyor olabilir.
+- I feel it. = His değil gözlem söyle.
+- Because of it's the valve. = Because it's...; ama gerekçe hâlâ yok.
+r: Ryan> So we just replace the seal again? = Yani yine salmastrayı mı değiştiriyoruz?
++ That only treats the symptom. Let's find the cause. = O yalnızca belirtiyi giderir. Nedeni bulalım.
+- Yes, every month is okay. = Ayda bir arıza çözüm değil.
+- We must replace the symptom. = Belirti değiştirilmez, neden giderilir.
+g: Tekrarlayan bir sorununu incele: It may be related to... Can we rule out...?
+
+== m4-04 | Neden sizi seçelim? | Mühendis iş görüşmesi | ofis | Grace
+d: Uluslararası bir firmada otomasyon mühendisliği için son görüşmedesin.
+h: Bir projeni sorun, eylem, sonuç sırasıyla anlatabilirsin.
+Grace> Could you walk me through a project you're proud of? = Gurur duyduğunuz bir projeyi anlatır mısınız?
+Sen> Certainly. We had a filling line that stopped about ten times a day. = Elbette. Günde yaklaşık on kere duran bir dolum hattımız vardı.
+Grace> What was your role? = Sizin göreviniz neydi?
+Sen> I led a team of three. I analyzed the alarm history and found one faulty sensor signal. = Üç kişilik bir ekibi yönettim. Alarm geçmişini inceleyip hatalı bir sensör sinyali buldum.
+Grace> And the outcome? = Peki sonuç?
+Sen> We reduced stoppages by eighty percent, and the line paid for the upgrade in four months. = Duruşları yüzde seksen azalttık, hat yenilemenin parasını dört ayda çıkardı.
+Grace> Impressive. What would your colleagues say is your weakness? = Etkileyici. Meslektaşlarınız zayıf yanınız için ne derdi?
+Sen> That I used to do everything myself. I've learned to delegate, though it still takes effort. = Eskiden her şeyi kendim yapardım derlerdi. Görev dağıtmayı öğrendim ama hâlâ çaba istiyor.
+Grace> Why should we choose you? = Neden sizi seçelim?
+Sen> Because I can talk to both the operators and the software team, and that's where projects usually fail. = Çünkü hem operatörlerle hem yazılım ekibiyle konuşabiliyorum, projeler de genelde orada tökezliyor.
+s: Deniz hattı nasıl düzeltmiş? | Hatalı sensör sinyalini bularak | Yeni makine alarak | Ekibi değiştirerek
+k: I led ___. :: a team of three = Üç kişilik bir ekibi yönettim. ;; the installation = Kurulumu yönettim. ;; two projects at once = Aynı anda iki projeyi yönettim. ;; the design work = Tasarım işini yönettim.
+k: We reduced ___ by eighty percent. :: stoppages = Duruşları yüzde seksen azalttık. ;; the error rate = Hata oranını yüzde seksen azalttık. ;; waste = Fireyi yüzde seksen azalttık. ;; the cycle time = Çevrim süresini yüzde seksen azalttık.
+k: Could you walk me through ___? :: a project = Bana bir projeyi anlatır mısınız? ;; your experience = Bana deneyiminizi anlatır mısınız? ;; the process = Bana süreci anlatır mısınız? ;; this drawing = Bana bu çizimi anlatır mısınız?
+k: I've learned to ___. :: delegate = Görev dağıtmayı öğrendim. ;; ask for help early = Erken yardım istemeyi öğrendim. ;; say no = Hayır demeyi öğrendim. ;; listen to operators = Operatörleri dinlemeyi öğrendim.
+k: ___ paid for itself in four months. :: The upgrade = Yenileme parasını dört ayda çıkardı. ;; The robot = Robot parasını dört ayda çıkardı. ;; The new line = Yeni hat parasını dört ayda çıkardı. ;; The training = Eğitim parasını dört ayda çıkardı.
+i: Sorun, ben, sonuç | Görüşmede senin payın sorulur. Eylemi I ile, sonucu We ile söyle ve bir sayı ver.
+r: Grace> What was your role exactly? = Göreviniz tam olarak neydi?
++ I designed the control panel and led the tests. = Kontrol panosunu tasarladım, testleri yönettim.
+- We did everything together. = Senin payını soruyor: I ...
+- I was engineer. = an engineer; ama ne yaptığını söyle.
+r: Grace> What's your biggest weakness? = En zayıf yanınız ne?
++ I used to avoid delegating, but I've learned to share work. = Görev dağıtmaktan kaçınırdım ama iş paylaşmayı öğrendim.
+- I'm a perfectionist. = Ezber cevap, kimse inanmaz. Gerçek bir örnek ver.
+- I don't have weakness. = Herkesin vardır, güven kaybettirir.
+r: Grace> Do you have any questions for us? = Bize sorunuz var mı?
++ Yes, what would success look like in the first six months? = Evet, ilk altı ayda nasıl bir sonuç başarı sayılır?
+- No, thank you. = İlgisiz durur. Mutlaka bir soru hazırla.
+- How many holidays? = İlk soru bu olmasın.
+g: Bir projeni 45 saniyede anlat: sorun, ne yaptın, sayıyla sonuç.

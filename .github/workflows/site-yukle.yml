@@ -16,6 +16,7 @@ on:
       - 'gorsel/**'
       - 'yazi/**'
       - 'egitim/**'
+      - 'ingilizce/**'
       - 'eski/**'
       - '3b/**'
       - 'araclar/**'
