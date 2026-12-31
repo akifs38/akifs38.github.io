@@ -1,7 +1,7 @@
 /* Stat ve kameralar. Maç durumunu yalnız okur (Mac.yaz çıktısı), hiçbir şeyi değiştirmez. */
 import * as T from '../lib/three.module.min.js';
-import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=2';
-import { Adamlar, BUY } from './adam.js?v=2';
+import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=3';
+import { Adamlar, BUY } from './adam.js?v=3';
 import { TAKIM, renk } from './takim.js?v=1';
 import { doku } from './atki.js?v=1';
 const tex = (c, t = 1) => { const d = new T.CanvasTexture(c); d.colorSpace = T.SRGBColorSpace; d.anisotropy = t; return d; }, tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -55,9 +55,9 @@ export class Sahne {
     else { const a = this.t * .06; P.set(Math.sin(a) * 34, 15, Math.cos(a) * 38); B.set(0, 2, 0); hiz = 2; }
     const e = this.kes ? 1 : 1 - Math.exp(-dt * hiz); this.kes = false; v.position.lerp(P, e); o.lerp(B, e); if (Math.abs(v.fov - fov) > .05) { v.fov += (fov - v.fov) * e; } if (this.sarsinti > .01) { this.sarsinti *= Math.exp(-dt * 6); v.position.y += Math.sin(this.t * 71) * this.sarsinti * .25; } v.lookAt(o); v.updateProjectionMatrix();
   }
-  ciz(k, dt, kam, aktif = -1, pas = null) {
+  ciz(k, dt, kam, aktif = -1, pas = null, yard = -1) {
     this.t += dt; const u = this.u; u.uT.value = this.t; this.cos += (this.cosH - this.cos) * Math.min(1, dt * 2.5); u.uC.value = this.cos; const b = this.top, E = this.eski, dx = k[0] - E.x, dz = k[2] - E.z, d = Math.hypot(dx, dz); b.position.set(k[0], Math.max(R * 1.35, k[1] * 1.12), k[2]); if (d > .0005 && d < 2) { b.quaternion.premultiply(Q.setFromAxisAngle(V.set(dz / d, 0, -dx / d), d / (R * 1.35))); } E.set(k[0], k[1], k[2]);
-    this.adam.ciz(k, dt); const h = (m, i) => { m.visible = i >= 0; if (i >= 0) { const j = 3 + i * ALAN; m.position.x = k[j]; m.position.z = k[j + 1]; } }; h(this.halka, aktif); h(this.ref, pas ? pas.n : -1); h(this.ok, aktif); this.pasA.visible = !!pas?.acik; this.pasR.visible = !!pas && !pas.acik; this.ok.position.y = 2.95 + Math.sin(this.t * 5) * .08;
+    this.adam.ciz(k, dt); const h = (m, i) => { m.visible = i >= 0; if (i >= 0) { const j = 3 + i * ALAN; m.position.x = k[j]; m.position.z = k[j + 1]; } }; h(this.halka, aktif); h(this.ref, pas ? pas.n : yard); h(this.ok, aktif); this.pasA.visible = !!pas?.acik; this.pasR.visible = !!pas && !pas.acik; this.ok.position.y = 2.95 + Math.sin(this.t * 5) * .08;
     if (this.kon.visible) { this.konT += dt; if (this.konT > 7) this.kon.visible = false; this.kn.forEach((q, i) => { q.p.addScaledVector(q.v, dt); if (q.p.y < .06) { q.p.y = .06; q.v.set(0, 0, 0); } else { q.a += dt * 7; q.p.x += Math.sin(q.a) * dt * .8; } this.kon.setMatrixAt(i, M.compose(q.p, Q.setFromEuler(EU.set(q.a, q.a * .7, 0)), BIR)); }); this.kon.instanceMatrix.needsUpdate = true; }
     this.kamera(k, dt, kam); if (pas) { /* arkadaş ekranın dışındaysa işaret onun tarafındaki kenarda durur */ const j = 3 + pas.n * ALAN, q = pas.acik ? this.pasA : this.pasR, c = this.k; c.updateMatrixWorld(); q.position.set(k[j], 2.7, k[j + 1]).project(c); const x = cl(q.position.x, -.9, .9), en = this.en || 390, y = cl(q.position.y, -.8, 1 - 2 * ((x + 1) / 2 * en < 290 ? 70 : 26) / (this.boy || 800)); /* sol üstte skor tabelası var */ q.position.set(x, y, q.position.z).unproject(c); const bir = (this.boy || 800) / (2 * Math.tan(c.fov * Math.PI / 360) * c.position.distanceTo(q.position)), en_ = Math.max(.95, 21 / bir); q.scale.set(en_, en_, 1); q.material.opacity = x === cl(x, -.89, .89) ? 1 : .8; }
     const g = this.gun, f = this.od; g.position.set(f.x - 17, 32, f.z + 13); g.target.position.set(f.x, 0, f.z); this.r.render(this.s, this.k);

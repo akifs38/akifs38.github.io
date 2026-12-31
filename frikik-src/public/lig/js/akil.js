@@ -1,5 +1,5 @@
 /* Bilgisayarın oynadığı futbolcular: toplu, topsuz, kaleci. Mac'ın içindeki işlevlerle konuşur, durumu orada durur. */
-import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=2';
+import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=3';
 const yakin = (M, p, t) => { let m = 1e9, en = null; for (const o of M.takim(t)) { const d = uz(o, p); if (d < m) { m = d; en = o; } } return [m, en]; };
 
 /* dizilişteki yeri: topla birlikte kayar */
@@ -16,9 +16,10 @@ export function topsuz(M, p, dt) {
   /* savunma: en yakın basar, ikinci arkasını kapatır, kalanlar adam tutar */
   const kz = -y * L / 2, sira = M.takim(p.t).filter(o => o.i && o.kod !== KOD.dus).map(o => ({ o, d: uz(o, s) + (Math.abs(o.z - kz) > Math.abs(s.z - kz) + .5 ? 3 : 0) })).sort((a, c) => a.d - c.d).findIndex(q => q.o === p), gx = -s.x, gz = kz - s.z, gd = Math.hypot(gx, gz) || 1;
   if (M.elde) return M.git(p, h.x, h.z, kos * .7, dt);
-  if (sira === 0) { const d = uz(p, s), on = p.t && !M.oto ? cl(1.5 - z.kap, .1, 1.1) : .35; if (d < 2.1 && d > 1 && p.k <= 0 && M.r() < .75 * z.kap * dt * (Math.abs(p.z - kz) < CZ + 2 ? .3 : 1)) { p.yon = Math.atan2(b.x + s.vx * .2 - p.x, b.z + s.vz * .2 - p.z); return M.kay(p); } return M.git(p, b.x + s.vx * .22 + gx / gd * on, b.z + s.vz * .22 + gz / gd * on, kos * 1.02, dt); }
+  const pr = !p.t && M.presVar(); if (pr && M.yardimci() === p) { /* preste ikinci adam: topun, ilk basana göre öbür yanına */ const a = M.aktif, ax = b.x - a.x, az = b.z - a.z, ad = Math.hypot(ax, az) || 1, d = uz(p, s), k = d < 2 ? .15 : .75; return M.git(p, b.x + s.vx * .3 + ax / ad * k, b.z + s.vz * .3 + az / ad * k * .5 + (d < 2 ? 0 : .5), kos * 1.04, dt); }
+  if (sira === 0 && !(pr && uz(p, s) > 3)) { const d = uz(p, s), on = p.t && !M.oto ? cl(1.5 - z.kap, .1, 1.1) : .35; if (d < 2.1 && d > 1 && p.k <= 0 && M.r() < .75 * z.kap * dt * (Math.abs(p.z - kz) < CZ + 2 ? .3 : 1)) { p.yon = Math.atan2(b.x + s.vx * .2 - p.x, b.z + s.vz * .2 - p.z); return M.kay(p); } return M.git(p, b.x + s.vx * .22 + gx / gd * on, b.z + s.vz * .22 + gz / gd * on, kos * 1.02, dt); }
   if (sira === 1) return M.git(p, s.x + gx / gd * 4.2, s.z + gz / gd * 4.2, kos, dt);
-  let en = null, m = 9; for (const o of M.takim(1 - p.t)) { if (!o.i || o === s) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; en = o; } } if (en) { const ax = -en.x, az = kz - en.z, ad = Math.hypot(ax, az) || 1; h.x = h.x * .4 + (en.x + ax / ad * 1.8) * .6; h.z = h.z * .4 + (en.z + az / ad * 1.8) * .6; } M.git(p, h.x, h.z, kos * (uz(p, h) > 4 ? 1 : .8), dt);
+  let en = null, m = 9; for (const o of M.takim(1 - p.t)) { if (!o.i || o === s) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; en = o; } } if (en) { const ax = -en.x, az = kz - en.z, ad = Math.hypot(ax, az) || 1; const sik = pr ? .85 : .6, ara = pr ? 1.2 : 1.8; h.x = h.x * (1 - sik) + (en.x + ax / ad * ara) * sik; h.z = h.z * (1 - sik) + (en.z + az / ad * ara) * sik; } M.git(p, h.x, h.z, kos * (uz(p, h) > 4 ? 1 : .8), dt);
 }
 
 export function toplu(M, p, dt) {

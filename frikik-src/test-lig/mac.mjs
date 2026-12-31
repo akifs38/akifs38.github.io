@@ -1,6 +1,6 @@
 /* Maç sınaması, tarayıcı istemez:  node frikik-src/test-lig/mac.mjs [maç sayısı] [denk | kolay | orta | zor]
    Bilgisayar bilgisayara karşı oynar; kurallar, sayılar ve denge ölçülür. */
-import { Mac, W, L, DT, ZOR } from '../public/lig/js/mac.js?v=2';
+import { Mac, W, L, DT, ZOR } from '../public/lig/js/mac.js?v=3';
 const N = +(process.argv[2] || 24), bolum = process.argv[3] || 'hepsi', var_ = b => bolum === b || bolum === 'hepsi'; let kotu = 0; const bak = (ad, x, a, b) => { const ok = x >= a && x <= b; if (!ok) kotu++; console.log(`${ok ? 'tamam' : 'HATA '} ${ad}: ${(+x).toFixed(2)} [${a} … ${b}]`); };
 function oyna(zor, oto, tohum, insan) { const say = {}, M = new Mac({ zor, oto, tohum, olay: (t, v) => { say[t] = (say[t] || 0) + 1; if (t === 'dur') say[v.tur] = (say[v.tur] || 0) + 1; } }); let n = 0, takil = 0, enT = 0, bx = 0, bz = 0, bozuk = 0; while (M.faz !== 'bitti' && n < 60 * 600) { insan?.(M, n); M.adim(DT); n++; const b = M.b; if (![b.x, b.y, b.z, ...M.o.flatMap(p => [p.x, p.z, p.yon])].every(Number.isFinite) || Math.abs(b.x) > W || Math.abs(b.z) > L) bozuk++; if (Math.hypot(b.x - bx, b.z - bz) > .5) { bx = b.x; bz = b.z; takil = 0; } else enT = Math.max(enT, takil += DT); if (!insan) continue; if (M.faz === 'gol' && M.golT > 1) M.golSonu(); if (M.faz === 'devre') M.ikinci(); } return { M, say, n, enT, bozuk }; }
 const topla = (R, f) => R.reduce((s, r) => s + f(r), 0) / R.length;

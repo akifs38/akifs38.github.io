@@ -1,6 +1,6 @@
 /* Futbolcu gövdeleri: parçalar tek seferde çizilir (InstancedMesh), duruş eklem açılarından hesaplanır. Yüz +z'ye bakar. */
 import * as T from '../lib/three.module.min.js';
-import { KOD, ALAN, cl } from './mac.js?v=2';
+import { KOD, ALAN, cl } from './mac.js?v=3';
 import { NO, renk } from './takim.js?v=1';
 export const BUY = 1.28; /* telefonda seçilsin diye gerçeğinden iri */
 const uzuv = (r1, r2, l) => { const g = new T.CapsuleGeometry(1, 1, 3, 7); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), t = cl(.5 - y / 3 * 1, 0, 1), r = r1 + (r2 - r1) * t, u = y > .5 ? (y - .5) * r1 : y < -.5 ? -l + (y + .5) * r2 : -(.5 - y) * l; p.setXYZ(i, p.getX(i) * r, u, p.getZ(i) * r); } g.computeVertexNormals(); return g; };

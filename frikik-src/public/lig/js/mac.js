@@ -1,6 +1,6 @@
 /* Maçın kendisi: saha, top, oyuncular, kurallar. Ekran bilmez, tarayıcısız da çalışır (test/mac.mjs).
    Metre ve saniye. x sahanın eni, z boyu; 0. takım (oyuncunun takımı) -z yönüne, yani ekranda yukarı hücum eder. Sabit adım: DT. */
-import { topsuz, toplu, kaleci } from './akil.js?v=2';
+import { topsuz, toplu, kaleci } from './akil.js?v=3';
 export const W = 34, L = 58, KG = 3.3, KY = 2.4, CX = 9.5, CZ = 9.5, PEN = 7.5, R = .14, DT = 1 / 60, ALAN = 9, BOY = 3 + 12 * ALAN;
 export const KOD = { kos: 0, kay: 1, dus: 2, dal: 3, sevin: 4, tac: 5, el: 6, kafa: 7, uz: 8 };
 export const cl = (x, a, b) => x < a ? a : x > b ? b : x, uz = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -32,7 +32,7 @@ export function topAdim(b, dt) {
 export class Mac {
   /* oto: 0. takımı da bilgisayar oynatır; olay(tür, veri): düdük, vuruş, gol... */
   constructor({ zor = 1, tohum = 1, sure = 90, oto = false, olay = () => { } } = {}) {
-    Object.assign(this, { oto, olay, sure, s: tohum >>> 0 || 1, z: [oto === 2 ? ZOR[zor] : BIZ, ZOR[zor]], t: 0, devre: 1, skor: [0, 0], goller: [], ist: [0, 1].map(() => ({ sut: 0, isabet: 0, top: 0, kurtaris: 0, faul: 0 })), faz: 'dur', girdi: { x: 0, z: 0 }, tampon: null, gel: [], gelT: 0 });
+    Object.assign(this, { oto, olay, sure, s: tohum >>> 0 || 1, z: [oto === 2 ? ZOR[zor] : BIZ, ZOR[zor]], t: 0, devre: 1, skor: [0, 0], goller: [], ist: [0, 1].map(() => ({ sut: 0, isabet: 0, top: 0, kurtaris: 0, faul: 0 })), faz: 'dur', girdi: { x: 0, z: 0, pres: false }, tampon: null, gel: [], gelT: 0 });
     this.b = { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, e: 0, sek: 0 }; this.sahip = null; this.son = null; this.vuran = null; this.elde = false;
     this.o = []; for (let t = 0; t < 2; t++) for (let i = 0; i < 6; i++) this.o.push({ t, i, n: t * 6 + i, x: 0, z: 0, vx: 0, vz: 0, yon: 0, kod: 0, kt: 0, faz: this.r() * 6, k: 0, vur: 9, ek: 0, koru: 0, sers: 0, dus: this.r(), hx: 0, hz: 0, hh: 0 });
     this.aktif = this.o[4]; this.degT = 0; this.alici = null; this.taze = 9; this.isaret = null; this.isaretT = 0; this.santra(this.r() < .5 ? 0 : 1);
@@ -114,6 +114,11 @@ export class Mac {
   sec(p) { if (this.oto || p === this.aktif) return; this.aktif = p; this.degT = 0; }
   enYakin(haric) { if (this.oto) return; let m = 1e9, en = this.aktif; for (const p of this.o.slice(1, 6)) { if (p === haric || p.kod === KOD.dus) continue; const h = this.varis(p), d = Math.hypot(h.x - p.x, h.z - p.z) + (p.z < this.b.z ? 2.5 : 0); if (d < m) { m = d; en = p; } } this.sec(en); }
   degis() { this.enYakin(this.aktif); }
+  /* Pres (basılı tutulur): oyuncumuz topa koşar, en yakın arkadaşı öbür yandan sıkıştırır, kalanlar pas yollarına yaklaşır. Arkada boşluk kalır. */
+  presVar() { return !this.oto && this.girdi.pres && this.faz === 'oyun' && !this.elde && !this.hucum(); }
+  presBasla() { if (!this.presVar()) return; const a = this.aktif, u = p => { const h = this.varis(p); return Math.hypot(h.x - p.x, h.z - p.z) + h.t * 3 + (this.sahip && p.z < this.sahip.z - .5 ? 2 : 0); }; let en = a, m = a.kod === KOD.dus ? 1e9 : u(a) - 1.5; for (const p of this.o.slice(1, 6)) { if (p === a || p.kod === KOD.dus) continue; const d = u(p); if (d < m) { m = d; en = p; } } this.sec(en); }
+  /* basan ikinci oyuncu */
+  yardimci() { if (!this.presVar()) return null; const b = this.b; let en = null, m = 1e9; for (const p of this.o.slice(1, 6)) { if (p === this.aktif || p.kod === KOD.dus) continue; const d = uz(p, b) + (p.z < b.z ? 1.5 : 0) - (p === this.yard ? 1 : 0); if (d < m) { m = d; en = p; } } return this.yard = m < 16 ? en : null; }
   bas(tur, guc = 0) { /* oyuncunun düğmesi */
     if (this.faz === 'dur') { if (this.d.al === this.aktif) this.tampon = { tur, guc, t: 9 }; return; }
     if (this.faz !== 'oyun') return; const p = this.aktif;
@@ -139,6 +144,7 @@ export class Mac {
   insanOyna(p, dt) {
     const i = this.girdi, n = Math.min(1, Math.hypot(i.x, i.z)), b = this.b; if (this.elde && this.sahip === p) { p.vx = p.vz = 0; if (n > .3) p.yon += acFark(p.yon, Math.atan2(i.x, i.z)) * Math.min(1, dt * 10); if (this.tampon) { const q = this.tampon; this.tampon = null; this.pas(p, q.tur !== 'pas'); } return; }
     if (!this.sahip && this.alici === p) { const h = this.varis(p), dx = h.x - p.x, dz = h.z - p.z, d = Math.hypot(dx, dz) || 1, s = Math.min(1, d * 1.6), k = n > .3 ? .3 : 0; const vx = dx / d * s * (1 - k) + i.x * k, vz = dz / d * s * (1 - k) + i.z * k, m = Math.hypot(vx, vz) || 1; return this.hareket(p, vx / m, vz / m, Math.min(1, m) * 7.4, dt); }
+    if (this.presVar()) { const s = this.sahip, h = this.varis(p), u = Math.hypot(b.x - p.x, b.z - p.z), k = cl(u / 8, .06, .45), arka = s ? cl(b.z - p.z + .5, 0, 1.4) : 0, hx = (s ? b.x + s.vx * k : h.x) - p.x, hz = (s ? b.z + s.vz * k + arka : h.z) - p.z, d = Math.hypot(hx, hz) || 1; /* çubuk açıkça ters yöne itilirse çubuk kazanır */ if (n < .4 || (i.x * hx + i.z * hz) / (n * d) > -.35) return this.hareket(p, hx / d, hz / d, Math.min(7.6, d * 6), dt); }
     if (n < .2) { if (this.sahip === p) return this.hareket(p, 0, 0, 0, dt); return topsuz(this, p, dt); }
     this.hareket(p, i.x / n, i.z / n, (n > .82 ? 7.5 : 2.6 + n * 4) * (this.sahip === p ? .93 : 1), dt);
   }
@@ -157,7 +163,7 @@ export class Mac {
   }
   kapma(dt) {
     const s = this.sahip, b = this.b; if (!s || this.elde || s.koru > 0) return;
-    for (const o of this.takim(1 - s.t)) { if (o.k > 0 || o.kod || !o.i && Math.abs(o.z) < L / 2 - CZ) continue; const d = Math.hypot(b.x - o.x, b.z - o.z); if (d > 1.15) continue; const on = (Math.sin(s.yon) * (o.x - s.x) + Math.cos(s.yon) * (o.z - s.z)) / (uz(o, s) || 1), hiz = (on > .4 ? 3.4 : on > -.2 ? 1.7 : .5) * this.z[o.t].kap * (this.insan(o) ? 1.35 : 1) * (o.i ? 1 : 2.5); if (this.r() < hiz * dt) { s.k = .6; s.sers = .5; this.son = o; if (!o.i) return this.tut(o); if (this.r() < .55) return this.al(o); this.birak(); this.sahip = null; const a = o.yon + this.g() * .8; b.vx = Math.sin(a) * 5; b.vz = Math.cos(a) * 5; b.vy = .8; b.e = 0; this.gelT = 0; this.olay('vurus', { p: o, g: .25 }); return; } }
+    const pres = this.presVar(); for (const o of this.takim(1 - s.t)) { if (o.k > 0 || o.kod || !o.i && Math.abs(o.z) < L / 2 - CZ) continue; const d = Math.hypot(b.x - o.x, b.z - o.z); if (d > 1.15) continue; const on = (Math.sin(s.yon) * (o.x - s.x) + Math.cos(s.yon) * (o.z - s.z)) / (uz(o, s) || 1), hiz = (on > .4 ? 3.4 : on > -.2 ? 1.7 : .5) * this.z[o.t].kap * (this.insan(o) ? 1.35 : 1) * (pres && !o.t ? 1.12 : 1) * (o.i ? 1 : 2.5); if (this.r() < hiz * dt) { s.k = .6; s.sers = .5; this.son = o; if (!o.i) return this.tut(o); if (this.r() < .55) return this.al(o); this.birak(); this.sahip = null; const a = o.yon + this.g() * .8; b.vx = Math.sin(a) * 5; b.vz = Math.cos(a) * 5; b.vy = .8; b.e = 0; this.gelT = 0; this.olay('vurus', { p: o, g: .25 }); return; } }
   }
   kayma(p, dt) {
     const b = this.b, y = Math.max(0, 1 - dt * 2.6), ux = Math.sin(p.yon), uz_ = Math.cos(p.yon); p.vx *= y; p.vz *= y; p.x += p.vx * dt; p.z += p.vz * dt; if (p.kt > .95) { p.kod = 0; p.k = Math.max(p.k, .1); return; } if (p.kt > .5 || this.faz !== 'oyun' || this.elde) return;
@@ -187,6 +193,7 @@ export class Mac {
     this.t += dt; if (this.t >= this.sure && (this.faz === 'dur' && this.d.tur !== 'penalti' || this.t > this.sure + 7 || !this.sutCanli && Math.abs(b.z) < L / 2 - 17)) { this.faz = this.devre === 1 ? 'devre' : 'bitti'; this.birak(); this.olay(this.faz); if (this.oto && this.faz === 'devre') this.ikinci(); return; }
     if (this.sahip) this.ist[this.sahip.t].top += dt;
     if (this.faz === 'dur') this.duranTop(dt);
+    if (this.girdi.pres && !this.presOn) this.presBasla(); this.presOn = this.girdi.pres;
     if (!this.oto && this.faz === 'oyun' && this.degT > 1.1 && this.sahip?.t !== 0 && this.alici?.t !== 0) { const h = this.varis(this.aktif); if (this.aktif.kod === KOD.dus || Math.hypot(h.x - this.aktif.x, h.z - this.aktif.z) > 9) this.enYakin(); }
     for (const p of this.o) {
       if (this.faz === 'dur' && p === this.d.al) continue; if (p.kod === KOD.kay) { this.kayma(p, dt); if (this.faz === 'dur') continue; continue; } if (p.kod === KOD.dus) { p.vx *= .9; p.vz *= .9; p.x += p.vx * dt; p.z += p.vz * dt; continue; }
