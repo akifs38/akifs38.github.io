@@ -17,6 +17,8 @@ export interface KeeperInput { x: number; z: number; /** dive target in the goal
 export type SimEvent = { t: 'kick'; power: number } | { t: 'contact'; c: Contact } | { t: 'catch' } | { t: 'result'; r: ShotReport };
 
 const RUN: Record<SetPieceKind, number> = { freekick: 3.3, penalty: 3.6 }, ACC = 5.6;
+/** distance from hips to ball at the touch, speed left at the touch, and the time in which the last stride brakes the run */
+export const REACH = 0.32; const V_HIT = 2.1, BRAKE = 0.28;
 export const SWING = 0.3;
 
 /** One dead ball: a shooter, a goalkeeper and, for free kicks, a wall. The same class runs on the server and in the browser. */
@@ -45,8 +47,11 @@ export class SetPieceSim {
   shoot(raw: unknown): boolean {
     if (this.phase !== Phase.Aim) return false; const c = sanitizeShot(raw as ShotCommand); if (!c) return false; this.pose(c); this.shot = c; this.phase = Phase.RunUp; this.t = 0; return true;
   }
-  /** seconds from the start of the run-up to the strike */
-  get runTime(): number { return Math.sqrt(2 * RUN[this.cfg.kind] / ACC); }
+  /** seconds from the start of the run-up to the strike, a whole number of steps */
+  get runTime(): number { return Math.ceil(Math.sqrt(2 * RUN[this.cfg.kind] / ACC) / DT) * DT - 1e-5; }
+
+  /** speed of the shooter and metres run, seconds after the start: he speeds up, and the last long stride turns the run into the swing */
+  pace(t: number): { v: number; s: number } { const T = this.runTime, a = T - BRAKE, top = (RUN[this.cfg.kind] - REACH - V_HIT * BRAKE / 2) / (a / 2 + BRAKE / 2); t = Math.min(t, T); if (t <= a) return { v: top * t / a, s: top * t * t / a / 2 }; const k = t - a, v = top + (V_HIT - top) * k / BRAKE; return { v, s: top * a / 2 + (top + v) / 2 * k }; }
 
   step(k?: KeeperInput | null): void {
     this.tick++; this.t += DT; const b = this.ball, kp = this.keeper, live = this.phase === Phase.Flight || this.phase === Phase.Done;
@@ -67,7 +72,7 @@ export class SetPieceSim {
   }
 
   private runUp(): void {
-    const c = this.shot, d = RUN[this.cfg.kind] - 0.32, T = this.runTime; this.sv = Math.min(ACC * this.t, 6.4); const s = Math.min(d, 0.5 * ACC * this.t * this.t * d / RUN[this.cfg.kind]); this.sx = this.start.x + Math.sin(this.sf) * s; this.sz = this.start.z + Math.cos(this.sf) * s;
+    const c = this.shot, T = this.runTime, { v, s } = this.pace(this.t); this.sv = v; this.sx = this.start.x + Math.sin(this.sf) * s; this.sz = this.start.z + Math.cos(this.sf) * s;
     if (this.t < T) return;
     // a follower that is not the shooter waits for the server; the shooter sees the error-free kick until the real one arrives
     if (!c) { this.t = T; return; }

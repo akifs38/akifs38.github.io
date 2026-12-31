@@ -58,7 +58,7 @@ src/server   WebSocket ucu ve sıralama deposu
 src/client
   engine/ GameEngine  InputManager  AudioManager  ReplayRecorder  ShotAim
           modes/ SetPieceMode  MatchMode  NetMode      net/ MultiplayerManager  Directory (PHP + WebRTC)
-  view/   GameView  Stadium  Pitch  GoalView  BallView  AthleteView  AnimationController  CameraController  AimView
+  view/   GameView  Stadium  Pitch  GoalView  BallView  AthleteView  AnimationController  StrikePose  strikes  CameraController  AimView
   ui/     React ekranları, maç göstergeleri, dokunmatik kumanda
 ```
 
@@ -97,6 +97,8 @@ Kaleci topun gideceği yeri bilmez: gecikmeli ve hatalı gözlemlerden tahmin ed
 ## Sınama
 
 `npm test`: fizik (sürükleme, Magnus yönü, sekme, direk, file), yedi tekniğin ayrı davranışı, kaleci düzeyleri, baraj, maç kuralları, gecikme, kopma, hile girişimleri, gerçek WebSocket sunucusu.
+
+Vuruşa göz atmak için `npm run dev` açıkken `/dev/strike.html?l=power,curve,match&cam=side` film şeridini, `/dev/strike-check.html` ölçümleri (ayak-top uzaklığı, ayak hızı, destek ayağının kayması) gösterir. Atkı Ligi'nin şeridi `dev/lig-kick.html`: klasörü düz bir dosya sunucusuyla açın.
 
 ## Kaynaklar
 

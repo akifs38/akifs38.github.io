@@ -1,7 +1,7 @@
 /* Stat ve kameralar. Maç durumunu yalnız okur (Mac.yaz çıktısı), hiçbir şeyi değiştirmez. */
 import * as T from '../lib/three.module.min.js';
-import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=3';
-import { Adamlar, BUY } from './adam.js?v=3';
+import { W, L, KG, KY, CX, CZ, PEN, R, ALAN, cl } from './mac.js?v=4';
+import { Adamlar, BUY } from './adam.js?v=4';
 import { TAKIM, renk } from './takim.js?v=1';
 import { doku } from './atki.js?v=1';
 const tex = (c, t = 1) => { const d = new T.CanvasTexture(c); d.colorSpace = T.SRGBColorSpace; d.anisotropy = t; return d; }, tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };

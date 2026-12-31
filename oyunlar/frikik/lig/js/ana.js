@@ -1,6 +1,6 @@
 /* Akış: atkı seç, kulüp, maç, gol tekrarı, sonuç. Mac'ı sabit adımla yürütür, iki adımın arasını çizer. */
-import { Mac, ZOR, DT, BOY, ALAN, W, L, KOD, acFark } from './mac.js?v=3';
-import { Sahne } from './sahne.js?v=5';
+import { Mac, ZOR, DT, BOY, ALAN, W, L, KOD, acFark } from './mac.js?v=4';
+import { Sahne } from './sahne.js?v=6';
 import { Kumanda } from './kumanda.js?v=2';
 import { Ses } from './ses.js?v=1';
 import { doku } from './atki.js?v=1';

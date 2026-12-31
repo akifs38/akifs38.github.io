@@ -1,0 +1,27 @@
+/* Film strip of strikes, driven by the real simulation: strike.html?l=power,curve,match,pass&t=-0.2,0,0.1&cam=side|front|back|game&w=170&h=230&foot=-1 */
+import { Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, Vector3, WebGLRenderer } from 'three';
+import { DT } from '../src/shared/constants.ts';
+import { MatchSim, noInput } from '../src/shared/sim/MatchSim.ts';
+import { Phase, SetPieceSim } from '../src/shared/sim/SetPieceSim.ts';
+import type { TechniqueId } from '../src/shared/systems/ShootingSystem.ts';
+import { loadAthlete } from '../src/client/view/AthleteView.ts';
+import { MatchCast, SetPieceCast } from '../src/client/view/Cast.ts';
+import { DEFAULT_LOOK, KEEPER_LOOK, RIVAL_LOOK } from '../src/client/view/kit.ts';
+import { aimAt } from '../test/lib/aim.ts';
+const q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d), list = (q.get('l') ?? 'power,curve,placed,low').split(','), T = (q.get('t') ?? '-0.3,-0.2,-0.12,-0.06,-0.02,0,0.03,0.08,0.15,0.25,0.4').split(',').map(Number), W = num('w', 170), H = num('h', 230), cam = q.get('cam') ?? 'side', foot = num('foot', 1);
+const r = new WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W * T.length, H * list.length); r.setScissorTest(true); r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap; document.body.append(r.domElement); const A = await loadAthlete(new URL('../public/model/', location.href).href), white = new MeshStandardMaterial({ color: '#fff', roughness: 0.5 });
+list.forEach((name, row) => {
+  const s = new Scene(); s.background = new Color('#8b939c'); s.add(new HemisphereLight('#dfe9f5', '#5a6a4c', 1.7)); const L = new DirectionalLight('#fff4e2', 3), f = new Mesh(new PlaneGeometry(60, 60), new MeshStandardMaterial({ color: '#5f8a4a' })), g = new GridHelper(60, 60, '#79a562', '#79a562'), b = new Mesh(new SphereGeometry(0.11, 20, 14), white), c = new PerspectiveCamera(30, W / H, 0.05, 80); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.position.y = 0.002; b.castShadow = true; s.add(L, L.target, f, g, b);
+  let step: () => number, spot: { x: number; z: number; yaw: number }, ball: () => { x: number; y: number; z: number }; const own = name === 'match' || name === 'pass' || name === 'drive';
+  if (own) {
+    const m = new MatchSim({ seed: 3, seconds: 120, level: 'beginner', sides: ['human', 'human'], perTeam: 2, keepers: [true, true] }), v = new MatchCast(A, s, m, [DEFAULT_LOOK, RIVAL_LOOK], [KEEPER_LOOK, KEEPER_LOOK], 512); const p = m.players[0]!; let hit = -1, n = 0; m.on = e => { if ((e.t === 'kick' || e.t === 'pass') && e.id === 0) hit = n; }; ball = () => m.ball.p; spot = { x: 0, z: 0, yaw: 0 }; for (let i = 0; i < 150; i++) m.step([null, null]); m.recall(); m.players.forEach((o, i) => { if (i) { o.x = i === 1 ? 1.2 : 11; o.z = i === 1 ? -9 : 8 + i; } }); p.x = 0; p.z = 6; m.recall();
+    const press = 45, hold = name === 'pass' ? 2 : name === 'drive' ? 46 : 26; const lead = name === 'pass' ? press + 8 : press + hold + 12; step = () => { n++; const i = noInput(); i.mz = name === 'match' ? -0.75 : -1; if (name === 'pass') i.pass = n > press && n <= press + hold; else i.shoot = n > press && n <= press + hold; m.step([i, noInput()]); v.update(DT, m, 0, c); if (hit < 0) { spot.x = p.x; spot.z = p.z - 0.5; } return hit < 0 ? (n - lead) * DT : (n - hit) * DT; }; 
+  } else {
+    const m = new SetPieceSim({ kind: name === 'penalty' ? 'penalty' : 'freekick', humanKeeper: false, level: 'advanced', seed: 5 }); m.place({ x: num('x', 0), z: num('z', 22), wall: 0 }); const v = new SetPieceCast(A, s, { shooter: DEFAULT_LOOK, keeper: KEEPER_LOOK, wall: RIVAL_LOOK }, 512), id = (name === 'penalty' ? 'placed' : name) as TechniqueId, o = aimAt(m.spot, 2, 1.4, id, { curve: -0.8, outside: 0.7, placed: -0.5 }[id as 'curve'] ?? 0, 0.8); if (foot < 0) o.side *= -1; m.pose(o); for (let i = 0; i < 20; i++) v.update(DT, m, 0, c); m.shoot(o); ball = () => m.ball.p; spot = { x: m.spot.x, z: m.spot.z, yaw: o.yaw }; step = () => { m.step(); v.update(DT, m, 0, c); return m.phase === Phase.RunUp ? m.t - m.runTime : m.phase === Phase.Flight ? m.t : 9; };
+  }
+  let i = 0, guard = 0, t = -9; while (i < T.length && guard++ < 900) {
+    const next = step(); t = next === 9 ? t + DT : next; if (t < T[i]! - 0.004) continue; const F = new Vector3(Math.sin(spot.yaw), 0, -Math.cos(spot.yaw)), R = new Vector3(Math.cos(spot.yaw), 0, Math.sin(spot.yaw)), go = t < 0 ? t * (own ? 4 : 3) : own ? t * 3 : t < 0.5 ? 2.1 * t * (1 - t) : 0.525, o = new Vector3(spot.x, 0, spot.z).addScaledVector(F, go - 0.15), d = num('d', 4.2);
+    c.position.copy(o).setY(1.05); if (cam === 'side') c.position.addScaledVector(R, d); else if (cam === 'left') c.position.addScaledVector(R, -d); else if (cam === 'front') c.position.addScaledVector(F, d).addScaledVector(R, 1.2); else if (cam === 'back') c.position.addScaledVector(F, -d).addScaledVector(R, 0.9); else { c.position.addScaledVector(F, -d * 0.9).addScaledVector(R, d * 0.5).setY(2.2); } c.lookAt(o.setY(0.86)); b.position.copy(ball() as Vector3); L.position.copy(o).add(new Vector3(3, 6, 4)); L.target.position.copy(o); L.target.updateMatrixWorld();
+    const x = i * W, y = H * (list.length - 1 - row); r.setViewport(x, y, W - 2, H - 2); r.setScissor(x, y, W - 2, H - 2); r.render(s, c); i++;
+  }
+}); document.title = 'ok';

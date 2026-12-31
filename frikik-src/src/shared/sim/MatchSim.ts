@@ -93,6 +93,8 @@ export class MatchSim {
   private lunge(p: PlayerController, a: number): void { p.start(a); const v = a === Act.Slide ? Math.max(p.speed, 6.4) : Math.max(p.speed, 3.6), fx = Math.sin(p.face), fz = Math.cos(p.face); p.vx += clamp(fx * v - p.vx, -2.4, 2.4); p.vz += clamp(fz * v - p.vz, -2.4, 2.4); }
   /** power of the shot a player is taking or has just taken, 0-1 */
   power(id: number): number { return this.pend[id]?.[2] ?? 0; }
+  /** heading of the kick or pass a player is playing */
+  heading(id: number): number { return this.pend[id]?.[1] ?? 0; }
   private queue(p: PlayerController, a: number, dir: number, v: number): void { p.start(this.ball.p.y > 1.25 && a === Act.Kick ? Act.Header : a); this.pend[p.id] = [a, dir, v, 1, 0]; }
 
   /** kicks happen when the swinging foot arrives, and only if the ball is still there */

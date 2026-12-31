@@ -1,5 +1,5 @@
 /* Bilgisayarın oynadığı futbolcular: toplu, topsuz, kaleci. Mac'ın içindeki işlevlerle konuşur, durumu orada durur. */
-import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=3';
+import { W, L, KG, KY, CX, CZ, R, DIZ, KOD, cl, uz, acFark } from './mac.js?v=4';
 const yakin = (M, p, t) => { let m = 1e9, en = null; for (const o of M.takim(t)) { const d = uz(o, p); if (d < m) { m = d; en = o; } } return [m, en]; };
 
 /* dizilişteki yeri: topla birlikte kayar */
@@ -24,11 +24,11 @@ export function topsuz(M, p, dt) {
 
 export function toplu(M, p, dt) {
   const z = M.z[p.t], y = M.yon(p.t), gz = y * L / 2, d = Math.hypot(p.x, gz - p.z), [bas, en] = yakin(M, p, 1 - p.t); p.dus -= dt;
-  if (p.dus < 0 && p.koru < .1) {
+  if (p.dus < 0 && p.koru < .1 && !p.kur) {
     p.dus = z.karar * (.7 + M.r() * .7); const aci = Math.atan2(KG, d) * Math.abs(gz - p.z) / d, sutP = d < 7 ? .95 : d < 19 ? (aci * 2.7 - .36) * z.hucum + (bas < 2 ? .08 : 0) : 0;
-    if (M.r() < sutP && acFark(p.yon, Math.atan2(-p.x, gz - p.z)) ** 2 < 2.2) { const kl = M.o[(1 - p.t) * 6]; return M.sut(p, cl(.2 + d * .022 + M.g() * .1, .1, .8), (kl.x > p.x * .1 ? -1 : 1) * (.55 + M.r() * .4)); }
+    if (M.r() < sutP && acFark(p.yon, Math.atan2(-p.x, gz - p.z)) ** 2 < 2.2) { const kl = M.o[(1 - p.t) * 6]; return M.ger(p, 'sut', cl(.2 + d * .022 + M.g() * .1, .1, .8), (kl.x > p.x * .1 ? -1 : 1) * (.55 + M.r() * .4)); }
     let iyi = null, s = bas < 2.2 ? .2 : 1.02; for (const m of M.takim(p.t)) { if (m === p || !m.i && bas > 1.5) continue; const u = uz(m, p); if (u < 4 || u > 27) continue; const bos = Math.min(5, yakin(M, m, 1 - p.t)[0]), q = bos * .16 + (m.z - p.z) * y * .035 - M.kapali(p, m) * 1.1 - (m.i ? 0 : .8) - Math.abs(u - 12) * .015 + (Math.abs(m.z - gz) < 14 ? .25 : 0); if (q > s) { s = q; iyi = m; } }
-    if (iyi && M.r() < .8) { const k = M.kapali(p, iyi) > .5 || uz(iyi, p) > 21; return M.pas(p, k, iyi); }
+    if (iyi && M.r() < .8) { const k = M.kapali(p, iyi) > .5 || uz(iyi, p) > 21; return M.ger(p, k ? 'uzun' : 'pas', 0, 0, iyi); }
   }
   /* sür: kaleye doğru, önündekinin yanından */
   let dx = -p.x * (d < 20 ? 1 : .25), dz = gz - p.z; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n; for (const o of M.takim(1 - p.t)) { const ox = p.x - o.x, oz = p.z - o.z, m = Math.hypot(ox, oz); if (m < 5 && (o.x - p.x) * dx + (o.z - p.z) * dz > -.5) { const k = (5 - m) / 5 * 1.3, yan = ox * dz - oz * dx > 0 ? 1 : -1; dx += dz * yan * k; dz += -dx * yan * k * .4; } } if (Math.abs(p.x) > W / 2 - 2.5) dx -= Math.sign(p.x) * .9; const m = Math.hypot(dx, dz) || 1; M.hareket(p, dx / m, dz / m, 6.75 * z.hiz * (bas > 6 ? 1.02 : 1), dt);
